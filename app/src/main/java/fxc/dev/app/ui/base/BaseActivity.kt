@@ -13,10 +13,7 @@ import androidx.viewbinding.ViewBinding
 import com.foxcode.android.common.nointernet.callbacks.ConnectionCallback
 import com.foxcode.android.common.nointernet.ui.NoInternetDialog
 import fxc.dev.app.R
-import fxc.dev.app.ui.subscription.SubscriptionActivity
-import fxc.dev.common.Fox
 import fxc.dev.fox_tracking.firebase.FirebaseScreenTracker
-import fxc.dev.fox_tracking.tracking
 import kotlinx.coroutines.launch
 
 abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseViewModel> :
@@ -51,9 +48,9 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
 
     override fun onResume() {
         super.onResume()
-        if (this !is SubscriptionActivity) {
-            Fox.tracking.lastScreenBeforeSubscription = this::class.java.simpleName
-        }
+//        if (this !is SubscriptionActivity) {
+//            Fox.tracking.lastScreenBeforeSubscription = this::class.java.simpleName
+//        }
         FirebaseScreenTracker.trackScreen(this::class.java.simpleName) // track screen firebase analytics
     }
 

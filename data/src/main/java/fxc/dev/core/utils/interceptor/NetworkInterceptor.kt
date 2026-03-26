@@ -10,6 +10,10 @@ open class NetworkInterceptor @Inject constructor() : Interceptor {
         val original = chain.request()
         val originalHttpUrl = original.url
 
+        if (originalHttpUrl.encodedPath.contains("articles")) {
+            return chain.proceed(original)
+        }
+
         val url = originalHttpUrl.newBuilder()
             .addQueryParameter("debug", "${NetworkConstant.IS_DEBUG}")
             .build()

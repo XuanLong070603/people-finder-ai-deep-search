@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/dimen_24"
+    android:background="@drawable/bg_card_25">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/dimen_20"
+        android:paddingTop="@dimen/dimen_24"
+        android:paddingBottom="@dimen/dimen_16">
+
+        <ImageView
+            android:id="@+id/ivCoin1"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="@dimen/dimen_0"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.294"
+            tools:src="@drawable/img_coin_sample" />
+
+        <ImageView
+            android:id="@+id/ivEmpty"
+            android:importantForAccessibility="no"
+            android:layout_width="match_parent"
+            app:layout_constraintTop_toTopOf="@id/ivCoin1"
+            app:layout_constraintBottom_toBottomOf="@id/ivCoin1"
+            android:src="@drawable/img_empty_collection"
+            android:layout_height="@dimen/dimen_0"/>
+
+        <ImageView
+            android:id="@+id/ivCoin2"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="@dimen/dimen_0"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintStart_toStartOf="@id/gl2"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.294"
+            tools:src="@drawable/img_coin_sample" />
+
+        <ImageView
+            android:id="@+id/ivCoin3"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="@dimen/dimen_0"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintStart_toStartOf="@id/gl4"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.294"
+            tools:src="@drawable/img_coin_sample" />
+
+        <ImageView
+            android:id="@+id/ivCoin4"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="@dimen/dimen_0"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.294"
+            tools:src="@drawable/img_coin_sample" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.235" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.47" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.706" />
+
+        <TextView
+            android:id="@+id/tvTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textAlignment="center"
+            android:textColor="@color/neutral1"
+            android:textSize="@dimen/dimen_22"
+            app:layout_constraintTop_toBottomOf="@id/ivCoin1"
+            tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+            tools:layout_editor_absoluteX="20dp"
+            tools:text="$170.5-$198.4" />
+
+        <TextView
+            android:id="@+id/tvQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:includeFontPadding="false"
+            android:textAlignment="center"
+            android:textColor="@color/coin3"
+            android:textSize="@dimen/dimen_12"
+            app:layout_constraintTop_toBottomOf="@id/tvTotal"
+            tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+            tools:layout_editor_absoluteX="20dp"
+            tools:text="09 Coins" />
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/divider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16"
+            app:dividerColor="#33FDDD9C"
+            app:layout_constraintTop_toBottomOf="@id/tvQuantity" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_12"
+            app:layout_constraintTop_toBottomOf="@id/divider">
+
+            <ImageButton
+                android:id="@+id/btnMore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_more_horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/neutral7"
+                tools:ignore="ImageContrastCheck,TouchTargetSizeCheck" />
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_bold"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_16"
+                app:layout_constraintEnd_toStartOf="@id/btnMore"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+                tools:text="Susu’s Collection" />
+
+            <TextView
+                android:id="@+id/tvCreate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:includeFontPadding="false"
+                android:textAlignment="viewStart"
+                android:textColor="@color/neutral7"
+                android:textSize="@dimen/dimen_12"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvName"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+                tools:text="Susu’s Collection" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ImageView
+        android:id="@+id/ivSelected"
+        android:layout_width="@dimen/dimen_32"
+        android:layout_height="@dimen/dimen_32"
+        android:layout_margin="@dimen/dimen_12"
+        android:elevation="@dimen/dimen_8"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_checkmark_circle_02"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/coin6"
+        tools:ignore="ImageContrastCheck" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

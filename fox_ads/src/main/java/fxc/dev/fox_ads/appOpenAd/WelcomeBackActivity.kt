@@ -12,14 +12,14 @@ class WelcomeBackActivity : AppCompatActivity() {
     private val adsManager = AdsManager.getInstance()
     private val handler = Handler(Looper.getMainLooper())
     private val showAdRunnable = Runnable {
-        adsManager.appOpenAdUtils.showAdIfAvailable(
-            this,
-            object : OnShowAdCompleteListener {
-                override fun onShowAdComplete() {
-                    finish()
-                }
-            }
-        )
+//        adsManager.appOpenAdUtils.showAdIfAvailable(
+//            this,
+//            object : OnShowAdCompleteListener {
+//                override fun onShowAdComplete() {
+//                    finish()
+//                }
+//            }
+//        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

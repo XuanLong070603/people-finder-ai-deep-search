@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#16181B">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/dimen_16"
+        android:paddingTop="@dimen/dimen_16"
+        android:paddingBottom="@dimen/dimen_24"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_16"
+            android:fontFamily="@font/georgiapro_semibold"
+            android:text="@string/settings"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/dimen_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            android:fontFamily="@font/poppins_semibold"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_left"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TouchTargetSizeCheck,ImageContrastCheck" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_0"
+        android:layout_marginBottom="@dimen/dimen_8"
+        app:layout_constraintBottom_toTopOf="@id/viewNativeAd"
+        app:layout_constraintTop_toBottomOf="@id/cstTitle"
+        app:layout_goneMarginBottom="@dimen/dimen_0">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/lPremium"
+                layout="@layout/layout_premium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_16" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_16"
+                android:layout_marginTop="@dimen/dimen_24"
+                app:cardBackgroundColor="#4D2C2B2A"
+                app:cardCornerRadius="@dimen/dimen_8"
+                app:cardElevation="@dimen/dimen_0"
+                app:strokeColor="#33FDDD9C"
+                app:strokeWidth="@dimen/dimen_1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/dimen_12">
+
+                    <LinearLayout
+                        android:id="@+id/llLanguage"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_48"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/dimen_12"
+                        tools:ignore="UseCompoundDrawables,UselessParent">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/dimen_16"
+                            android:layout_weight="1"
+                            android:drawablePadding="@dimen/dimen_16"
+                            android:fontFamily="@font/poppins"
+                            android:includeFontPadding="false"
+                            android:text="@string/language"
+                            android:textColor="@color/neutral1"
+                            android:textSize="@dimen/dimen_16"
+                            app:drawableStartCompat="@drawable/ic_global"
+                            tools:ignore="SpUsage" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:importantForAccessibility="no"
+                            android:rotation="180"
+                            android:src="@drawable/ic_chevron_left"
+                            app:tint="@color/neutral7" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llShare"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_48"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/dimen_12"
+                        tools:ignore="UseCompoundDrawables,UselessParent">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/dimen_16"
+                            android:layout_weight="1"
+                            android:drawablePadding="@dimen/dimen_16"
+                            android:fontFamily="@font/poppins"
+                            android:includeFontPadding="false"
+                            android:text="@string/share"
+                            android:textColor="@color/neutral1"
+                            android:textSize="@dimen/dimen_16"
+                            app:drawableStartCompat="@drawable/ic_share"
+                            tools:ignore="SpUsage" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:importantForAccessibility="no"
+                            android:rotation="180"
+                            android:src="@drawable/ic_chevron_left"
+                            app:tint="@color/neutral7" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llRate"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_48"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/dimen_12"
+                        tools:ignore="UseCompoundDrawables,UselessParent">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/dimen_16"
+                            android:layout_weight="1"
+                            android:drawablePadding="@dimen/dimen_16"
+                            android:fontFamily="@font/poppins"
+                            android:includeFontPadding="false"
+                            android:text="@string/rate_us"
+                            android:textColor="@color/neutral1"
+                            android:textSize="@dimen/dimen_16"
+                            app:drawableStartCompat="@drawable/ic_star"
+                            tools:ignore="SpUsage" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:importantForAccessibility="no"
+                            android:rotation="180"
+                            android:src="@drawable/ic_chevron_left"
+                            app:tint="@color/neutral7" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llPrivacy"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_48"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/dimen_12"
+                        tools:ignore="UseCompoundDrawables,UselessParent">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/dimen_16"
+                            android:layout_weight="1"
+                            android:drawablePadding="@dimen/dimen_16"
+                            android:fontFamily="@font/poppins"
+                            android:includeFontPadding="false"
+                            android:text="@string/privacy_policy"
+                            android:textColor="@color/neutral1"
+                            android:textSize="@dimen/dimen_16"
+                            app:drawableStartCompat="@drawable/ic_shield"
+                            tools:ignore="SpUsage" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:importantForAccessibility="no"
+                            android:rotation="180"
+                            android:src="@drawable/ic_chevron_left"
+                            app:tint="@color/neutral7" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llTerm"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_48"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/dimen_12"
+                        tools:ignore="UseCompoundDrawables,UselessParent">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/dimen_16"
+                            android:layout_weight="1"
+                            android:drawablePadding="@dimen/dimen_16"
+                            android:fontFamily="@font/poppins"
+                            android:includeFontPadding="false"
+                            android:text="@string/term_of_use"
+                            android:textColor="@color/neutral1"
+                            android:textSize="@dimen/dimen_16"
+                            app:drawableStartCompat="@drawable/ic_book_open"
+                            tools:ignore="SpUsage" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:importantForAccessibility="no"
+                            android:rotation="180"
+                            android:src="@drawable/ic_chevron_left"
+                            app:tint="@color/neutral7" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
+        android:id="@+id/viewNativeAd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:native_ad_layout="@layout/layout_large_native_ads" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

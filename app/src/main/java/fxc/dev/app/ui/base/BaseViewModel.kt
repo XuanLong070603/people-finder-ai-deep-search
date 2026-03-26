@@ -9,13 +9,16 @@ import javax.inject.Inject
 
 @HiltViewModel
 open class BaseViewModel
-    @Inject
-    constructor() : ViewModel() {
-        val hasPurchased by lazy {
-            Fox.premium.getSubscribedStateFlow()
-        }
+@Inject
+constructor() : ViewModel() {
+    val isSubscribed: Boolean
+        get() = Fox.premium.isSubscribed()
 
-        val nativeAdsFlow by lazy {
-            Fox.ads.nativeAdUtils.nativeAdsFlow
-        }
+    val hasPurchased by lazy {
+        Fox.premium.getSubscribedStateFlow()
     }
+
+    val nativeAdsFlow by lazy {
+        Fox.ads.nativeAdUtils.nativeAdsFlow
+    }
+}

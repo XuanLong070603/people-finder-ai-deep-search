@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/dimen_12"
+    android:minHeight="@dimen/dimen_56"
+    app:cardBackgroundColor="#121212"
+    app:cardCornerRadius="@dimen/dimen_12"
+    app:cardElevation="@dimen/dimen_10"
+    app:strokeColor="#0DFFFFFF"
+    app:strokeWidth="@dimen/dimen_1">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/dimen_16">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivLanguage"
+            android:layout_width="@dimen/dimen_20"
+            android:layout_height="@dimen/dimen_20"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearance="@style/ShapeAppearance.MyApp.MediumComponent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyApp.CornerSize50Percent"
+            tools:src="@drawable/ic_english" />
+
+        <TextView
+            android:id="@+id/tvLanguage"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:layout_marginEnd="@dimen/dimen_12"
+            android:fontFamily="@font/poppins"
+            android:includeFontPadding="false"
+            android:textColor="#fff"
+            android:textSize="@dimen/dimen_16"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/ivSelect"
+            app:layout_constraintStart_toEndOf="@id/ivLanguage"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TextContrastCheck,TextSizeCheck"
+            tools:text="English" />
+
+        <ImageView
+            android:id="@+id/ivSelect"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_checkbox"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ImageContrastCheck" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

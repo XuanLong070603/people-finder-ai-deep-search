@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.main.collection.history.HistoryFragment">
+
+    <TextView
+        android:id="@+id/tvAllHistoryCoins"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginTop="@dimen/dimen_24"
+        android:fontFamily="@font/inter_bold"
+        android:includeFontPadding="false"
+        android:textAlignment="viewStart"
+        android:textColor="@color/neutral1"
+        android:textSize="@dimen/dimen_18"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="SpUsage,TextSizeCheck"
+        tools:text="@string/all_coins_s" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvHistory"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_0"
+        android:layout_marginTop="@dimen/dimen_24"
+        android:paddingHorizontal="@dimen/dimen_16"
+        android:layout_marginBottom="@dimen/dimen_8"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/viewNativeAd"
+        app:layout_constraintTop_toBottomOf="@id/tvAllHistoryCoins"
+        app:layout_goneMarginBottom="@dimen/dimen_0"
+        tools:listitem="@layout/item_coin" />
+
+    <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
+        android:id="@+id/viewNativeAd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:native_ad_layout="@layout/layout_large_native_ads2" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

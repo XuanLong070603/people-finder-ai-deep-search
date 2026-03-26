@@ -4,9 +4,11 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.bundleOf
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
@@ -15,17 +17,16 @@ import fxc.dev.common.premium.IPremiumManager
 import fxc.dev.fox_ads.AdsManager
 import fxc.dev.fox_ads.PrepareLoadingAdsDialog
 import fxc.dev.fox_ads.base.BaseAdUtils
+import fxc.dev.fox_ads.extensions.hideStatusBar
+import fxc.dev.fox_ads.extensions.restoreStatusBar
 import fxc.dev.fox_ads.extensions.trackAdRevenueOnPaid
 import fxc.dev.fox_ads.ump.GoogleMobileAdsConsentManager
-import fxc.dev.fox_tracking.EventKeyConstants
-import fxc.dev.fox_tracking.AdTypeConstants
 import fxc.dev.fox_tracking.AdEventConstants
+import fxc.dev.fox_tracking.AdTypeConstants
+import fxc.dev.fox_tracking.EventKeyConstants
 import fxc.dev.fox_tracking.EventTypeConstants
 import fxc.dev.fox_tracking.ITrackingManager
 import timber.log.Timber
-import androidx.core.os.bundleOf
-import fxc.dev.fox_ads.extensions.hideStatusBar
-import fxc.dev.fox_ads.extensions.restoreStatusBar
 
 class InterstitialAdUtils internal constructor(
     private val interstitialAdId: String,
@@ -33,23 +34,42 @@ class InterstitialAdUtils internal constructor(
     private val adsManager: AdsManager,
     private val premiumManager: IPremiumManager,
     private val trackingManager: ITrackingManager,
-    private val googleMobileAdsConsentManager: GoogleMobileAdsConsentManager
+    private val googleMobileAdsConsentManager: GoogleMobileAdsConsentManager,
+    private val type: InterstitialType,
+    private val autoReload: Boolean = false,
+    private val tag: String = ""
 ) : BaseAdUtils(premiumManager, trackingManager) {
     private var mInterstitialAd: InterstitialAd? = null
     private var mAdIsLoading: Boolean = false
     private var isStartShowingAd = false
+    private var isPendingShowAd = false
+    private var isLoadFailed: Boolean = false
     private var prepareLoadingAdsDialog: PrepareLoadingAdsDialog? = null
+    private var autoRetryCount = MAX_AUTO_RETRY_COUNT
+    private var hasNetworkPending = false
+    private var logCount = Triple(0, 0, 0) // loaded, showed, failed
 
-    internal fun loadAd() {
-        if (!appAllowShowAd) {
-            Timber.d("App not allow to show ad.")
-            return
+    fun loadAd() {
+        when {
+            isAdAvailable() -> {
+                logTag("Interstitial ad is available.")
+                return
+            }
+
+            !appAllowShowAd -> {
+                logTag("App not allow to show ad.")
+                return
+            }
+
+            !googleMobileAdsConsentManager.canRequestAds -> {
+                logTag("Mobile Ads consent manager cannot request ads.")
+                return
+            }
         }
 
-        if (!googleMobileAdsConsentManager.canRequestAds) {
-            Timber.d("Mobile Ads consent manager cannot request ads.")
-            return
-        }
+        isLoadFailed = false
+
+        inc(InterstitialLogType.LOADED)
 
         InterstitialAd.load(
             context,
@@ -58,24 +78,67 @@ class InterstitialAdUtils internal constructor(
             object : InterstitialAdLoadCallback() {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
                     Timber.e("Ad failed to load, domain: ${adError.domain}, code: ${adError.code}, message: ${adError.message}.")
+                    inc(InterstitialLogType.FAILED)
+
                     mInterstitialAd = null
                     mAdIsLoading = false
+                    isLoadFailed = true
+
+                    when (adError.code) {
+                        AdRequest.ERROR_CODE_NETWORK_ERROR, AdRequest.ERROR_CODE_INTERNAL_ERROR -> {
+                            hasNetworkPending = true
+                            logTag("Network error → wait for network")
+                        }
+
+                        AdRequest.ERROR_CODE_NO_FILL -> {
+                            autoRetryCount = 0
+                        }
+                    }
+
+                    if (autoReload && autoRetryCount > 0 && !hasNetworkPending) {
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            loadAd()
+                            autoRetryCount--
+                        }, 3000)
+                    }
                 }
 
                 override fun onAdLoaded(interstitialAd: InterstitialAd) {
-                    Timber.d("Ad was loaded.")
+                    logTag("Ad was loaded.")
                     mInterstitialAd = interstitialAd
+                    mInterstitialAd?.setImmersiveMode(true)
                     mInterstitialAd?.trackAdRevenueOnPaid(trackingManager)
                     mAdIsLoading = true
                 }
-            }
+            },
         )
     }
 
+    fun retryOnNetworkAvailable() {
+        if (!hasNetworkPending) {
+            logTag("No pending interstitial for network retry")
+            return
+        }
+
+        logTag("Network available → retry interstitial load")
+
+        if (autoReload && autoRetryCount > 0) {
+            loadAd()
+        }
+
+        hasNetworkPending = false
+    }
+
+    fun isAdAvailable(): Boolean = mInterstitialAd != null
+
+    fun isLoadFail(): Boolean = isLoadFailed
+
+    fun isPending(): Boolean = isPendingShowAd
+
     fun showAd(
         activity: AppCompatActivity,
-        onAdsShowed: (() -> Unit)? = null,
-        onAdsClosed: (message: String) -> Unit
+        onAdsShowed: () -> Unit,
+        onAdsClosed: (Boolean) -> Unit,
     ) {
         /**
          * Trong 1 vài trường hợp, hàm showInterstitial được gọi liên tục khi chưa trả về callback
@@ -85,43 +148,46 @@ class InterstitialAdUtils internal constructor(
          */
         if (isStartShowingAd) return
 
+        if (isPendingShowAd) {
+            logTag("Skip show ad with pending show ad.")
+            onAdsClosed(false)
+            return
+        }
+
         if (!appAllowShowAd) {
-            Timber.d("App not allow to show ad.")
-            onAdsClosed("App not allow to show ad.")
+            logTag("App not allow to show ad.")
+            onAdsClosed(false)
             return
         }
 
         if (mInterstitialAd != null) {
             /**
-             * Kiểm tra xem có được phép show interstitial ad sau khi đã show app open ad hay không
-             * Mặc định sẽ là 60 giây sau khi show app open ad thì sẽ được show interstitial ad
-             */
-            if (System.currentTimeMillis() - adsManager.getLastTimeShowOpenAd() < adsManager.getTimeIntervalShowFullAd().inWholeMilliseconds) {
-                Timber.d("Skip show ad with time interval show full ad.")
-                onAdsClosed.invoke("Skip show ad with time interval show full ad.")
-                return
-            }
-
-            /**
              * Kiểm tra xem có được phép show interstitial ad giữa các lần với nhau hay không
              * Mặc định sẽ là 30 giây sau khi show interstitial ad thì sẽ được show interstitial ad tiếp theo
              */
             if (System.currentTimeMillis() - adsManager.getLastTimeShowInterstitialAd() < adsManager.getTimeIntervalShowInterstitialAd().inWholeMilliseconds) {
-                Timber.d("Skip show ad with time interval show interstitial ad.")
-                onAdsClosed.invoke("Skip show ad with time interval show full ad.")
+                logTag("Skip show ad with time interval show interstitial ad.")
+                onAdsClosed(false)
                 return
             }
 
             mInterstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {
-                    Timber.d("Ad dismissed full screen content.")
+                    logTag("Ad dismissed full screen content.")
                     mInterstitialAd = null
                     isStartShowingAd = false
                     adsManager.updateIsShowingFullScreenAd(false)
                     adsManager.updateLastTimeShowInterstitialAd(System.currentTimeMillis())
+                    if (type != InterstitialType.OPEN) {
+                        loadAd()
+                    } else {
+                        if (autoReload) {
+                            autoRetryCount = MAX_AUTO_RETRY_COUNT
+                            loadAd()
+                        }
+                    }
+                    onAdsClosed(true)
                     activity.restoreStatusBar()
-                    onAdsClosed("Ad dismissed full screen content.")
-                    loadAd()
                 }
 
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
@@ -129,16 +195,25 @@ class InterstitialAdUtils internal constructor(
                     mInterstitialAd = null
                     isStartShowingAd = false
                     adsManager.updateIsShowingFullScreenAd(false)
+                    onAdsClosed(false)
+                    if (type != InterstitialType.OPEN) {
+                        loadAd()
+                    } else {
+                        if (autoReload) {
+                            autoRetryCount = MAX_AUTO_RETRY_COUNT
+                            loadAd()
+                        }
+                    }
                     activity.restoreStatusBar()
-                    onAdsClosed("Ad failed to show full screen content: ${adError.message}")
-                    loadAd()
                 }
 
                 override fun onAdShowedFullScreenContent() {
-                    Timber.d("Ad showed fullscreen content.")
+                    logTag("Ad showed fullscreen content.")
+                    inc(InterstitialLogType.SHOWED)
+
                     isStartShowingAd = false
+                    onAdsShowed()
                     activity.hideStatusBar()
-                    onAdsShowed?.invoke()
                 }
 
                 override fun onAdClicked() {
@@ -174,50 +249,79 @@ class InterstitialAdUtils internal constructor(
                 }
             }
 
-            if (ProcessLifecycleOwner
-                    .get()
-                    .lifecycle.currentState
-                    .isAtLeast(Lifecycle.State.RESUMED)
-            ) {
-                adsManager.updateIsShowingFullScreenAd(true)
+            val delayTime = if (type == InterstitialType.BACKGROUND) 500L else 0L
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (ProcessLifecycleOwner
+                        .get()
+                        .lifecycle.currentState
+                        .isAtLeast(Lifecycle.State.RESUMED)
+                ) {
+                    adsManager.updateIsShowingFullScreenAd(true)
 
-                try {
-                    if (prepareLoadingAdsDialog != null && prepareLoadingAdsDialog!!.isShowing) prepareLoadingAdsDialog!!.dismiss()
-                    prepareLoadingAdsDialog = PrepareLoadingAdsDialog(activity)
-                    prepareLoadingAdsDialog?.show()
-                } catch (e: Exception) {
-                    prepareLoadingAdsDialog = null
-                    e.printStackTrace()
-                }
-
-                Handler(Looper.getMainLooper()).postDelayed({
-                    if (activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                        Handler(Looper.getMainLooper()).postDelayed(
-                            {
-                                if (prepareLoadingAdsDialog != null && prepareLoadingAdsDialog!!.isShowing && !activity.isDestroyed) prepareLoadingAdsDialog!!.dismiss()
-                            },
-                            1000
-                        )
-                        isStartShowingAd = true
-                        if (mInterstitialAd != null) {
-                            mInterstitialAd!!.show(activity)
-                        } else {
-                            adsManager.updateIsShowingFullScreenAd(false)
-                            onAdsClosed("Interstitial ad wasn't ready yet.")
-                        }
-                    } else {
-                        if (prepareLoadingAdsDialog != null && prepareLoadingAdsDialog!!.isShowing && !activity.isDestroyed) prepareLoadingAdsDialog!!.dismiss()
-                        adsManager.updateIsShowingFullScreenAd(false)
-                        onAdsClosed("Activity life cycle is not valid.")
+                    try {
+                        if (prepareLoadingAdsDialog != null && prepareLoadingAdsDialog!!.isShowing) prepareLoadingAdsDialog!!.dismiss()
+                        prepareLoadingAdsDialog = PrepareLoadingAdsDialog(activity)
+                        prepareLoadingAdsDialog?.show()
+                    } catch (e: Exception) {
+                        prepareLoadingAdsDialog = null
+                        e.printStackTrace()
                     }
-                }, 500)
-            } else {
-                onAdsClosed("Activity life cycle is not valid.")
-            }
+
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        if (activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                            Handler(Looper.getMainLooper()).postDelayed(
+                                {
+                                    if (prepareLoadingAdsDialog != null && prepareLoadingAdsDialog!!.isShowing && !activity.isDestroyed) prepareLoadingAdsDialog!!.dismiss()
+                                },
+                                1000,
+                            )
+                            isStartShowingAd = true
+                            if (mInterstitialAd != null) {
+                                mInterstitialAd!!.show(activity)
+                            } else {
+                                adsManager.updateIsShowingFullScreenAd(false)
+                                onAdsClosed(false)
+                            }
+                        } else {
+                            if (prepareLoadingAdsDialog != null && prepareLoadingAdsDialog!!.isShowing && !activity.isDestroyed) prepareLoadingAdsDialog!!.dismiss()
+                            adsManager.updateIsShowingFullScreenAd(false)
+                            onAdsClosed(false)
+                        }
+                    }, 500)
+                } else {
+                    onAdsClosed(false)
+                }
+            }, delayTime)
         } else {
-            Timber.d("The interstitial ad wasn't ready yet.")
+            logTag("The interstitial ad wasn't ready yet.")
             loadAd()
-            onAdsClosed("Interstitial ad wasn't ready yet.")
+            onAdsClosed(false)
         }
+    }
+
+    fun setPendingShowAd(isPending: Boolean) {
+        isPendingShowAd = isPending
+    }
+
+    fun logTag(string: String) {
+        if (tag.isNotBlank()) {
+            Timber.d("$tag: $string")
+        }
+    }
+
+    fun inc(type: InterstitialLogType) {
+        logCount = when (type) {
+            InterstitialLogType.LOADED -> logCount.copy(first = logCount.first + 1)
+            InterstitialLogType.SHOWED -> logCount.copy(second = logCount.second + 1)
+            InterstitialLogType.FAILED -> logCount.copy(third = logCount.third + 1)
+        }
+    }
+
+    fun getLogCount(): Triple<Int, Int, Int> = logCount
+
+    fun getTag(): String = tag
+
+    companion object {
+        const val MAX_AUTO_RETRY_COUNT = 10
     }
 }

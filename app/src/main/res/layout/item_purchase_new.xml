@@ -1,82 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/mcvAnnual"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/dimen_12"
-    app:cardBackgroundColor="#BF222223"
-    app:cardCornerRadius="@dimen/dimen_10">
+    android:layout_height="wrap_content">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/mcvAnnual"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/dimen_16"
-        android:paddingVertical="@dimen/dimen_10"
-        android:weightSum="2">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dimen_8"
+        app:cardBackgroundColor="#40000000"
+        app:cardCornerRadius="@dimen/dimen_12"
+        app:cardElevation="@dimen/dimen_0"
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="#FAAF18">
 
-        <LinearLayout
-            android:id="@+id/lnLayout"
-            android:layout_width="0dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginBottom="@dimen/dimen_5"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            app:layout_constraintEnd_toEndOf="@+id/guideline"
-            app:layout_constraintStart_toStartOf="parent">
+            android:orientation="horizontal"
+            android:padding="@dimen/dimen_16">
+
+            <ImageView
+                android:id="@+id/ivCheck"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_checkbox"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
 
             <TextView
                 android:id="@+id/tvNameProduct"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_12"
+                android:fontFamily="@font/sf_prodisplay_bold"
                 android:gravity="start"
-                android:text="@string/annual"
-                android:textAllCaps="true"
-                android:textColor="@android:color/black"
-                android:textSize="20sp" />
+                android:includeFontPadding="false"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_14"
+                app:layout_constraintStart_toEndOf="@id/ivCheck"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+                tools:text="Yearly" />
 
-            <androidx.cardview.widget.CardView
+            <TextView
+                android:id="@+id/tvDescription"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_2"
+                android:fontFamily="@font/sf_prodisplay_regular"
+                android:includeFontPadding="false"
+                android:text="@string/auto_renewable_cancel_anytime"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/dimen_12"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tvPer"
+                app:layout_constraintStart_toStartOf="@id/tvNameProduct"
+                app:layout_constraintTop_toBottomOf="@id/tvNameProduct"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+            <TextView
+                android:id="@+id/tvMoney"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/sf_prodisplay_bold"
+                android:gravity="end"
+                android:includeFontPadding="false"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_18"
+                app:layout_constraintBottom_toBottomOf="@id/tvNameProduct"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvNameProduct"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+                tools:text="$4.00/month" />
+
+            <TextView
+                android:id="@+id/tvPer"
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                app:cardBackgroundColor="@android:color/black"
-                app:cardCornerRadius="@dimen/dimen_8"
-                app:layout_constraintStart_toStartOf="parent">
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/sf_prodisplay_regular"
+                android:includeFontPadding="false"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/dimen_12"
+                app:layout_constraintBottom_toBottomOf="@id/tvDescription"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvDescription"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+                tools:text="per year" />
 
-                <TextView
-                    android:id="@+id/tvDescription"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:paddingHorizontal="@dimen/dimen_10"
-                    android:paddingVertical="@dimen/dimen_5"
-                    android:text="@string/_3_day_free_trial"
-                    android:textColor="@android:color/white" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            </androidx.cardview.widget.CardView>
+    </com.google.android.material.card.MaterialCardView>
 
-        </LinearLayout>
+    <TextView
+        android:id="@+id/tvBest"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dimen_20"
+        android:layout_marginEnd="@dimen/dimen_20"
+        android:background="@drawable/bg_best_choice"
+        android:elevation="@dimen/dimen_12"
+        android:fontFamily="@font/sf_prodisplay_regular"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="@dimen/dimen_8"
+        android:text="@string/most_popular"
+        android:textColor="#000"
+        android:textSize="@dimen/dimen_12"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="SpUsage,TextSizeCheck" />
 
-        <TextView
-            android:id="@+id/tvMoney"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            android:textColor="@android:color/black"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/guideline"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="$4.00/month" />
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.5" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

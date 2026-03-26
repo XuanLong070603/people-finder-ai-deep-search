@@ -1,6 +1,8 @@
 package fxc.dev.fox_ads.nativeAd
 
 import android.app.Activity
+import androidx.annotation.StringRes
+import androidx.core.os.bundleOf
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdLoader
 import com.google.android.gms.ads.LoadAdError
@@ -12,27 +14,26 @@ import fxc.dev.fox_ads.base.BaseAdUtils
 import fxc.dev.fox_ads.extensions.trackAdRevenueOnPaid
 import fxc.dev.fox_ads.ump.GoogleMobileAdsConsentManager
 import fxc.dev.fox_tracking.AdEventConstants
-import fxc.dev.fox_tracking.EventKeyConstants
 import fxc.dev.fox_tracking.AdTypeConstants
+import fxc.dev.fox_tracking.EventKeyConstants
 import fxc.dev.fox_tracking.EventTypeConstants
 import fxc.dev.fox_tracking.ITrackingManager
 import timber.log.Timber
-import androidx.core.os.bundleOf
 
 class SingleNativeAdUtils internal constructor(
     private val premiumManager: IPremiumManager,
     private val trackingManager: ITrackingManager,
-    private val googleMobileAdsConsentManager: GoogleMobileAdsConsentManager
+    private val googleMobileAdsConsentManager: GoogleMobileAdsConsentManager,
 ) : BaseAdUtils(premiumManager, trackingManager) {
     fun loadAd(
         activity: Activity,
-        adId: String,
+        @StringRes adId: Int,
+        numberOfAdsToLoad: Int = 1,
         onLoadFailed: () -> Unit,
-        onAdLoaded: (NativeAd) -> Unit
+        onAdLoaded: (NativeAd) -> Unit,
     ) {
         if (!appAllowShowAd) {
             Timber.d("App not allow to show ad.")
-            onLoadFailed()
             return
         }
 
@@ -93,23 +94,26 @@ class SingleNativeAdUtils internal constructor(
         }
 
         val adLoader = AdLoader
-            .Builder(activity, adId)
+            .Builder(activity, activity.resources.getString(adId))
+            .withAdListener(adListener)
+            .withNativeAdOptions(nativeAdOptions)
             .forNativeAd { ad ->
                 Timber.d("Loaded nativeAd = $ad.")
                 ad.trackAdRevenueOnPaid(trackingManager)
-
-                // If this callback occurs after the activity is destroyed, you must call
-                // destroy and return or you may get a memory leak.
                 if (activity.isDestroyed || activity.isFinishing || activity.isChangingConfigurations) {
                     ad.destroy()
                     return@forNativeAd
                 }
-
                 onAdLoaded(ad)
-            }.withAdListener(adListener)
-            .withNativeAdOptions(nativeAdOptions)
+            }
             .build()
 
-        adLoader.loadAd(defaultAdRequest)
+        if (numberOfAdsToLoad > 1) {
+            repeat(numberOfAdsToLoad) {
+                adLoader.loadAd(defaultAdRequest)
+            }
+        } else {
+            adLoader.loadAd(defaultAdRequest)
+        }
     }
 }

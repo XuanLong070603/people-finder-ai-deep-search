@@ -1,33 +1,172 @@
 package fxc.dev.app.ui.main
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.Insets
+import androidx.core.view.isVisible
+import androidx.lifecycle.asLiveData
+import dagger.hilt.android.AndroidEntryPoint
+import fxc.dev.app.R
 import fxc.dev.app.databinding.ActivityMainBinding
+import fxc.dev.app.extensions.fadeStartActivity
+import fxc.dev.app.extensions.gone
+import fxc.dev.app.extensions.gotoSettingPermission
+import fxc.dev.app.extensions.safeClickListener
+import fxc.dev.app.extensions.showMessageConfirm
+import fxc.dev.app.extensions.visible
 import fxc.dev.app.ui.base.BaseActivity
+import fxc.dev.app.ui.scan.ScanActivity
+import fxc.dev.app.ui.search.SearchActivity
+import fxc.dev.app.ui.setting.SettingActivity
+import fxc.dev.app.ui.subscription.SubscriptionActivity
+import fxc.dev.app.ui.tip.TipActivity
+import fxc.dev.app.utils.AppPref
+import fxc.dev.app.widgets.dialog.ExitDialog
 
+@AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
+
     override val viewModel: MainVM by viewModels()
 
-    private val requestPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-            Toast.makeText(
-                this,
-                "Notification permission is granted = $isGranted",
-                Toast.LENGTH_SHORT
-            ).show()
+    private val cameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            showNextScreen()
+        } else {
+            showMessageConfirm(
+                getString(R.string.rationale_camera), listenerYes = {
+                    gotoSettingPermission()
+                }
+            )
         }
+    }
+
+    private val pagerAdapter by lazy(LazyThreadSafetyMode.NONE) {
+        MainViewpagerAdapter(this)
+    }
+
+    private val requestPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted -> }
 
     override fun setupViewBinding(inflater: LayoutInflater) = ActivityMainBinding.inflate(inflater)
 
     override fun init(savedInstanceState: Bundle?) {
+        onBackPressedDispatcher.addCallback(this) {
+            ExitDialog(this@MainActivity).show()
+        }
+        initView()
+        initListener()
+        bindVM()
         askNotificationPermission()
+    }
+
+    override fun applyInsets(insets: Insets) {
+        super.applyInsets(insets)
+        binding.root.setPadding(insets.left, insets.top, insets.right, 0)
+    }
+
+    private fun initView() {
+        binding.vpMain.apply {
+            adapter = pagerAdapter
+            offscreenPageLimit = 4
+            isUserInputEnabled = false
+        }
+    }
+
+    private fun initListener() {
+        binding.ivPremium.safeClickListener {
+            startActivity(Intent(this, SubscriptionActivity::class.java))
+        }
+
+        binding.btnSearch.safeClickListener {
+            showInterstitialAd {
+                startActivity(Intent(this, SearchActivity::class.java))
+            }
+        }
+
+        binding.btnSetting.safeClickListener {
+            showInterstitialBackwardAd {
+                startActivity(Intent(this, SettingActivity::class.java))
+            }
+        }
+
+        binding.btnScan.safeClickListener {
+            checkPermissionScan()
+        }
+
+        binding.bottomNavView.setOnItemSelectedListener {
+            when (it.itemId) {
+                R.id.itemHome -> {
+                    binding.vpMain.setCurrentItem(0, false)
+                    binding.root.setBackgroundResource(R.drawable.bg_home)
+                    binding.btnSearch.visible()
+                    true
+                }
+
+                R.id.itemDummy -> {
+                    false
+                }
+
+                R.id.itemCoinCollection -> {
+                    binding.vpMain.setCurrentItem(2, false)
+                    binding.root.setBackgroundResource(R.drawable.bg_main)
+                    binding.btnSearch.gone()
+                    true
+                }
+
+                else -> false
+            }
+        }
+    }
+
+    private fun bindVM() {
+        viewModel.hasPurchased.asLiveData().observe(this) {
+            binding.ivPremium.isVisible = !it
+        }
+    }
+
+    fun checkPermissionScan() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            == PackageManager.PERMISSION_GRANTED
+        ) {
+            showNextScreen()
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    private fun showNextScreen() {
+        if (viewModel.isSubscribed || AppPref.isFirstContainAdClick) {
+            fadeStartActivity(
+                Intent(
+                    this,
+                    ScanActivity::class.java
+                )
+            )
+            AppPref.isFirstContainAdClick = false
+        } else {
+            showInterstitialAd {
+                startActivity(
+                    Intent(
+                        this,
+                        TipActivity::class.java
+                    )
+                )
+            }
+        }
+    }
+
+    fun goToCollection(){
+        binding.bottomNavView.selectedItemId = R.id.itemCoinCollection
     }
 
     private fun askNotificationPermission() {

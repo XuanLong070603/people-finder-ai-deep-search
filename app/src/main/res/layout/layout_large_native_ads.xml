@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dimen_277"
+    android:layoutDirection="ltr"
+    app:cardCornerRadius="@dimen/dimen_0"
+    app:cardElevation="@dimen/dimen_0">
+
+    <com.google.android.gms.ads.nativead.NativeAdView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#282A2D">
+
+            <TextView
+                android:id="@+id/tvAd"
+                android:layout_width="@dimen/dimen_18"
+                android:layout_height="@dimen/dimen_18"
+                android:background="@drawable/bg_large_tv_ad_native_ad"
+                android:fontFamily="@font/inter_semibold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="@string/ad"
+                android:textColor="#107FE0"
+                android:textSize="@dimen/dimen_12"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardview_media"
+                android:layout_width="@dimen/dimen_200"
+                android:layout_height="@dimen/dimen_200"
+                android:layout_marginTop="@dimen/dimen_12"
+                app:cardBackgroundColor="@color/transparent"
+                app:cardCornerRadius="@dimen/dimen_6"
+                app:cardElevation="@dimen/dimen_0"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <com.google.android.gms.ads.nativead.MediaView
+                    android:id="@+id/ad_media"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/ad_headline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_16"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:layout_marginEnd="@dimen/dimen_8"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="-3dp"
+                android:maxLines="1"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_14"
+                app:fontFamily="@font/inter_medium"
+                app:layout_constraintEnd_toStartOf="@id/ad_call_to_action"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardview_media"
+                tools:ignore="SpUsage,TextSizeCheck"
+                tools:text="Atoms: The official atomic habits app" />
+
+            <TextView
+                android:id="@+id/ad_body"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_1"
+                android:layout_marginBottom="@dimen/dimen_12"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="-3dp"
+                android:lines="2"
+                android:maxLines="2"
+                android:textColor="@color/neutral6"
+                android:textSize="@dimen/dimen_12"
+                app:fontFamily="@font/inter_medium"
+                app:layout_constraintBottom_toTopOf="@id/ad_call_to_action"
+                app:layout_constraintEnd_toEndOf="@+id/ad_headline"
+                app:layout_constraintStart_toStartOf="@id/ad_headline"
+                app:layout_constraintTop_toBottomOf="@+id/ad_headline"
+                app:layout_constraintVertical_bias="0"
+                tools:ignore="SpUsage,TextSizeCheck"
+                tools:text="Atoms is the only app built on scientifically-backed laws of habit change" />
+
+            <TextView
+                android:id="@+id/ad_call_to_action"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dimen_45"
+                android:layout_marginEnd="@dimen/dimen_16"
+                android:background="@drawable/bg_install_ad_large_native_ads"
+                android:fontFamily="@font/inter_semibold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:minWidth="@dimen/dimen_159"
+                android:text="@string/install"
+                android:textAllCaps="true"
+                android:textColor="@color/neutral13"
+                android:textSize="@dimen/dimen_14"
+                app:layout_constraintBottom_toBottomOf="@id/ad_body"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/ad_headline"
+                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.gms.ads.nativead.NativeAdView>
+
+</com.google.android.material.card.MaterialCardView>

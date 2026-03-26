@@ -1,9 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#28BE8C</color>
+    <color name="colorPrimary">#FAAF18</color>
     <color name="colorPrimaryVariant">#0F8760</color>
-    <color name="colorSecondary">#E58934</color>
+    <color name="colorSecondary">#FFC44F</color>
     <color name="colorSecondaryVariant">#001d3d</color>
     <color name="colorAccent">#ffc300</color>
     <color name="colorBackgroundPrimary">#fcfbf5</color>
+    <color name="transparent">#00000000</color>
+    <color name="coin3">#FDDD9C</color>
+    <color name="coin5">#FBBD42</color>
+    <color name="coin6">#FAAF18</color>
+    <color name="coin7">#D59514</color>
+    <color name="coin8">#B27C11</color>
+    <color name="coin10">#704F0B</color>
+    <color name="neutral1">#FFFFFF</color>
+    <color name="neutral3">#F6F6F6</color>
+    <color name="neutral6">#C6C6C5</color>
+    <color name="neutral7">#989897</color>
+    <color name="neutral9">#585756</color>
+    <color name="neutral10">#3C3C3A</color>
+    <color name="neutral11">#353533</color>
+    <color name="neutral12">#2C2B2A</color>
+    <color name="neutral13">#262626</color>
+    <color name="grade_fr">#D2212B</color>
+    <color name="grade_g">#FF611D</color>
+    <color name="grade_f">#F2BA03</color>
+    <color name="grade_vf">#089D39</color>
+    <color name="grade_ms">#00716B</color>
+    <color name="grade_na">#BDBDBD</color>
 </resources>

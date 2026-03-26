@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/dimen_16"
+        android:paddingTop="@dimen/dimen_16"
+        android:paddingBottom="@dimen/dimen_24"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_16"
+            android:fontFamily="@font/georgiapro_semibold"
+            android:text="@string/coin_scan_tips"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/dimen_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            android:fontFamily="@font/poppins_semibold"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_left"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TouchTargetSizeCheck,ImageContrastCheck" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsvTips"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginTop="@dimen/dimen_12"
+        android:layout_marginBottom="@dimen/dimen_26"
+        app:layout_constraintBottom_toTopOf="@+id/btnGotIt"
+        app:layout_constraintTop_toBottomOf="@+id/cstTitle">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/imgStep1"
+                android:layout_width="@dimen/dimen_28"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_step1_step2_coin"
+                app:layout_constraintBottom_toBottomOf="@+id/tvTitleStep2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvTitleStep1"
+                tools:ignore="ImageContrastCheck" />
+
+            <TextView
+                android:id="@+id/tvTitleStep1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/dimen_17"
+                android:ellipsize="end"
+                android:fontFamily="@font/inter_medium"
+                android:gravity="center_vertical"
+                android:lines="2"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                android:text="@string/place_your_coin_in_the_center_of_the_frame_and_take_a_photo_both_sides"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_14"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/imgStep1"
+                tools:ignore="SpUsage,TextSizeCheck" />
+
+            <ImageView
+                android:id="@+id/imgCoinStep1"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/dimen_100"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:importantForAccessibility="no"
+                android:src="@drawable/img_coin_step1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/tvTitleStep1"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleStep1"
+                tools:ignore="ImageContrastCheck" />
+
+            <TextView
+                android:id="@+id/tvTitleStep2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/dimen_17"
+                android:layout_marginTop="@dimen/dimen_21"
+                android:ellipsize="end"
+                android:fontFamily="@font/inter_medium"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:importantForAccessibility="no"
+                android:lines="2"
+                android:maxLines="2"
+                android:text="@string/make_sure_the_coin_is_not_too_blurry_and_too_dark"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_14"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/imgStep1"
+                app:layout_constraintTop_toBottomOf="@+id/imgCoinStep1"
+                tools:ignore="SpUsage,TextSizeCheck" />
+
+            <ImageView
+                android:id="@+id/imgCoinStep2"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/dimen_100"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:importantForAccessibility="no"
+                android:src="@drawable/img_coin_step2"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/tvTitleStep2"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleStep2" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGotIt"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_48"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginBottom="@dimen/dimen_19"
+        android:fontFamily="@font/inter_extra_bold"
+        android:includeFontPadding="false"
+        android:insetTop="@dimen/dimen_0"
+        android:insetBottom="@dimen/dimen_0"
+        android:letterSpacing="0"
+        android:text="@string/got_it"
+        android:textAllCaps="false"
+        android:textColor="@color/coin10"
+        android:textSize="@dimen/dimen_16"
+        app:backgroundTint="@color/coin5"
+        app:cornerRadius="@dimen/dimen_6"
+        app:layout_constraintBottom_toTopOf="@id/viewNativeAd"
+        tools:ignore="SpUsage,TextSizeCheck,VisualLintButtonSize"
+        tools:layout_editor_absoluteX="16dp" />
+
+    <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
+        android:id="@+id/viewNativeAd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:native_ad_layout="@layout/layout_large_native_ads" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

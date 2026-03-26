@@ -3,8 +3,8 @@ package fxc.dev.fox_ads
 import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.view.ViewGroup
+import androidx.core.graphics.drawable.toDrawable
 
 class PrepareLoadingAdsDialog(
     context: Context
@@ -12,7 +12,7 @@ class PrepareLoadingAdsDialog(
     init {
         setContentView(R.layout.dialog_prepare_loading_ads)
         window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         setCanceledOnTouchOutside(false)
         setCancelable(false)
     }

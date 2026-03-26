@@ -4,125 +4,174 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_main"
     tools:context=".ui.subscription.SubscriptionActivity">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="wrap_content">
 
             <ImageView
-                android:id="@+id/ivClose"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:layout_marginTop="42dp"
-                android:layout_marginBottom="12dp"
-                android:src="@drawable/ic_cancel"
-                tools:ignore="ContentDescription" />
-
-            <TextView
-                android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
-                android:text="@string/unlimited_access_to_all_feature"
-                android:textColor="@android:color/black"
-                android:textSize="34sp"
-                android:textStyle="bold" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvProducts"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clipToPadding="false"
-                android:minHeight="300dp"
-                android:nestedScrollingEnabled="false"
-                android:orientation="vertical"
-                android:overScrollMode="never"
-                android:paddingHorizontal="16dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="4"
-                tools:listitem="@layout/item_purchase_new" />
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_subscription" />
 
             <LinearLayout
-                android:id="@+id/layoutLoading"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:visibility="gone"
-                tools:visibility="visible">
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-                <ProgressBar
+                <ImageButton
+                    android:id="@+id/ivClose"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_16"
+                    android:layout_marginTop="@dimen/dimen_60"
+                    android:background="@color/transparent"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_x"
+                    tools:ignore="ContentDescription,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_230"
+                    android:fontFamily="@font/poppins_bold"
+                    android:gravity="center"
+                    android:text="@string/upgrade_to_premium"
+                    android:textColor="#FAAF18"
+                    android:textSize="@dimen/dimen_26"
+                    tools:ignore="SpUsage,TextSizeCheck" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/loading_products"
-                    android:textColor="@android:color/black"
-                    android:textSize="14sp" />
+                    android:layout_marginHorizontal="@dimen/dimen_60"
+                    android:layout_marginBottom="@dimen/dimen_12"
+                    android:fontFamily="@font/poppins"
+                    android:gravity="center"
+                    android:text="@string/by_this_upgrade_you_will_get_all_features_and_remove_all_ads"
+                    android:textColor="@color/neutral3"
+                    android:textSize="@dimen/dimen_14"
+                    tools:ignore="SpUsage,TextSizeCheck" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvProducts"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:minHeight="@dimen/dimen_250"
+                    android:nestedScrollingEnabled="false"
+                    android:orientation="vertical"
+                    android:overScrollMode="never"
+                    android:paddingHorizontal="16dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_purchase_new" />
+
+                <LinearLayout
+                    android:id="@+id/layoutLoading"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ProgressBar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/loading_products"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        tools:ignore="TextContrastCheck" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnContinue"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_48"
+                    android:layout_marginHorizontal="16dp"
+                    android:background="@drawable/bg_btn_premium_start"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:insetTop="@dimen/dimen_0"
+                    android:insetBottom="@dimen/dimen_0"
+                    android:letterSpacing="0"
+                    android:text="@string/start_now"
+                    android:textAllCaps="false"
+                    android:textColor="#000"
+                    android:textSize="@dimen/dimen_18"
+                    app:backgroundTint="@null"
+                    app:cornerRadius="@dimen/dimen_30"
+                    tools:ignore="SpUsage,VisualLintButtonSize,TextSizeCheck,TextContrastCheck" />
+
+                <TextView
+                    android:id="@+id/tvContinue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_16"
+                    android:text="@string/continue_with_limited_version"
+                    android:textAlignment="center"
+                    android:textColor="@color/neutral7"
+                    android:textSize="@dimen/dimen_12"
+                    tools:ignore="SpUsage" />
+
+                <LinearLayout
+                    android:id="@+id/lnTermAndPolicy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvTermsOfUse"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="16dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:text="@string/term_of_use"
+                        android:textColor="@color/neutral7" />
+
+                    <TextView
+                        android:id="@+id/tvPrivacy"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="16dp"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="@string/privacy_policy"
+                        android:textColor="@color/neutral7" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvPolicy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:paddingBottom="6dp"
+                    android:text="@string/policy_text"
+                    android:textColor="@color/neutral7"
+                    tools:ignore="VisualLintLongText" />
 
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btnContinue"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="24dp"
-                android:text="@string/continue_str"
-                android:textAllCaps="false"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:backgroundTint="@null" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <LinearLayout
-                android:id="@+id/lnTermAndPolicy"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:id="@+id/tvTermsOfUse"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="16dp"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:text="@string/term_of_use"
-                    android:textColor="@android:color/black" />
-
-                <TextView
-                    android:id="@+id/tvPrivacy"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="16dp"
-                    android:layout_weight="1"
-                    android:gravity="end"
-                    android:text="@string/privacy_policy"
-                    android:textColor="@android:color/black" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvPolicy"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:paddingBottom="6dp"
-                android:text="@string/policy_text"
-                android:textColor="@android:color/black" />
-
-        </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
 

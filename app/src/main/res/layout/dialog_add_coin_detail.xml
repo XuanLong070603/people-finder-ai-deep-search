@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:orientation="vertical">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/ivDrag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_8"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rect_bottom_sheet"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ImageContrastCheck" />
+
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/dimen_16"
+            android:background="@color/transparent"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_close"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/neutral9"
+            tools:ignore="ImageContrastCheck,TouchTargetSizeCheck" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/dimen_8"
+        android:layout_marginBottom="@dimen/dimen_20"
+        android:layout_weight="1">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:fontFamily="@font/inter_bold"
+                android:text="@string/coin_detail"
+                android:textAlignment="center"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_19"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="SpUsage,TextSizeCheck"
+                tools:layout_editor_absoluteX="24dp" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cstImage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:layout_marginTop="@dimen/dimen_20"
+                app:layout_constraintTop_toBottomOf="@id/tvTitle">
+
+                <ImageView
+                    android:id="@+id/imgFront"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="@dimen/dimen_6"
+                    android:background="@drawable/bg_iv_dash"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/dimen_12"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toStartOf="@+id/imgReverse"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/img_coin_sample" />
+
+                <ImageView
+                    android:id="@+id/imgReverse"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="@dimen/dimen_6"
+                    android:background="@drawable/bg_iv_dash"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/dimen_12"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/imgFront"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/img_coin_sample" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_52"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:layout_marginTop="@dimen/dimen_20"
+                android:background="@drawable/bg_item_add_coin"
+                android:fontFamily="@font/inter_bold"
+                android:includeFontPadding="false"
+                android:padding="@dimen/dimen_16"
+                android:textAlignment="viewStart"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_14"
+                app:layout_constraintTop_toBottomOf="@id/cstImage"
+                tools:ignore="SpUsage,TextSizeCheck,VisualLintBounds"
+                tools:layout_editor_absoluteX="24dp"
+                tools:text="1 Dollar, America, 2012-2022" />
+
+            <LinearLayout
+                android:id="@+id/llYearPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:layout_marginTop="@dimen/dimen_12"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/tvName"
+                tools:ignore="VisualLintBounds">
+
+                <TextView
+                    android:id="@+id/tvYear"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/dimen_52"
+                    android:layout_marginEnd="@dimen/dimen_6"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_item_add_coin"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/inter_bold"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:padding="@dimen/dimen_16"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_14"
+                    app:drawableEndCompat="@drawable/ic_chevron_right_20"
+                    app:layout_constraintTop_toBottomOf="@id/cstImage"
+                    tools:ignore="SpUsage,TextSizeCheck"
+                    tools:text="2017" />
+
+                <TextView
+                    android:id="@+id/tvPrice"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/dimen_52"
+                    android:layout_marginStart="@dimen/dimen_6"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_item_add_coin"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/inter_bold"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:padding="@dimen/dimen_16"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_14"
+                    app:drawableEndCompat="@drawable/ic_chevron_right_20"
+                    app:layout_constraintTop_toBottomOf="@id/cstImage"
+                    tools:ignore="SpUsage,TextSizeCheck"
+                    tools:text="$79.5-$82.4" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llGrade"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_52"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:layout_marginTop="@dimen/dimen_12"
+                android:background="@drawable/bg_item_add_coin"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/dimen_16"
+                app:layout_constraintTop_toBottomOf="@id/llYearPrice"
+                tools:ignore="VisualLintBounds">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/dimen_6"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/inter_medium"
+                    android:includeFontPadding="false"
+                    android:text="@string/grade"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_13"
+                    app:layout_constraintTop_toBottomOf="@id/cstImage"
+                    tools:ignore="SpUsage,TextSizeCheck" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/mcvGrade"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/dimen_12"
+                    app:cardBackgroundColor="@color/grade_na"
+                    app:cardCornerRadius="@dimen/dimen_6"
+                    app:cardElevation="@dimen/dimen_0"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/tvGrade"
+                        android:layout_width="@dimen/dimen_52"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:includeFontPadding="false"
+                        android:paddingVertical="@dimen/dimen_2"
+                        android:textAlignment="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/dimen_13"
+                        app:layout_constraintTop_toBottomOf="@id/cstImage"
+                        tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+                        tools:text="@string/n_a" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right_20"
+                    tools:ignore="ImageContrastCheck" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llDate"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_52"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:layout_marginTop="@dimen/dimen_12"
+                android:background="@drawable/bg_item_add_coin"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/dimen_16"
+                app:layout_constraintTop_toBottomOf="@id/llGrade"
+                tools:ignore="VisualLintBounds">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/dimen_6"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/inter_medium"
+                    android:includeFontPadding="false"
+                    android:text="@string/date_acquired"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_14"
+                    app:layout_constraintTop_toBottomOf="@id/cstImage"
+                    tools:ignore="SpUsage,TextSizeCheck" />
+
+                <TextView
+                    android:id="@+id/tvDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/dimen_12"
+                    android:fontFamily="@font/inter_bold"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_13"
+                    app:layout_constraintTop_toBottomOf="@id/cstImage"
+                    tools:ignore="SpUsage,TextSizeCheck"
+                    tools:text="07-11-2025" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right_20"
+                    tools:ignore="ImageContrastCheck" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvDesc"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_52"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:layout_marginTop="@dimen/dimen_12"
+                android:background="@drawable/bg_item_add_coin"
+                android:fontFamily="@font/inter_medium"
+                android:includeFontPadding="false"
+                android:padding="@dimen/dimen_16"
+                android:text="@string/description_text"
+                android:textColor="@color/neutral1"
+                android:textSize="@dimen/dimen_14"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/llDate"
+                tools:ignore="SpUsage,TextSizeCheck,VisualLintBounds" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnContinue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_24"
+        android:layout_marginBottom="@dimen/dimen_6"
+        android:fontFamily="@font/inter_extra_bold"
+        android:includeFontPadding="false"
+        android:insetTop="@dimen/dimen_0"
+        android:insetBottom="@dimen/dimen_0"
+        android:letterSpacing="0"
+        android:text="@string/continue_str"
+        android:textAllCaps="false"
+        android:textColor="#000000"
+        android:textSize="@dimen/dimen_16"
+        app:backgroundTint="@color/coin6"
+        app:cornerRadius="@dimen/dimen_16"
+        tools:ignore="SpUsage,TextSizeCheck,VisualLintButtonSize,VisualLintBounds" />
+
+</LinearLayout>

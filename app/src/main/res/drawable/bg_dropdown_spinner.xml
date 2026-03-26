@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:exitFadeDuration="@android:integer/config_mediumAnimTime">
+    <item android:state_pressed="true" android:drawable="@android:color/black" />
+    <item android:state_selected="true" android:drawable="@android:color/black" />
+    <item>
+        <inset android:insetTop="@dimen/dimen_3" android:insetBottom="@dimen/dimen_100">
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/dimen_8"/>
+                <solid android:color="#000" />
+            </shape>
+        </inset>
+    </item>
+</selector>

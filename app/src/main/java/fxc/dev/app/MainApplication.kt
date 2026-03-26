@@ -1,12 +1,16 @@
 package fxc.dev.app
 
 import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.bundleOf
 import com.chibatching.remotekonfig.RemoteKonfig
 import com.google.firebase.Firebase
 import com.google.firebase.messaging.messaging
 import dagger.hilt.android.HiltAndroidApp
+import fxc.dev.app.ui.scan.ScanActivity
 import fxc.dev.app.ui.splash.SplashActivity
+import fxc.dev.app.ui.start.StartActivity
+import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.app.utils.AdjustTokenConstants
 import fxc.dev.app.utils.AdsConstants
 import fxc.dev.app.utils.AppKonfig
@@ -20,18 +24,24 @@ import fxc.dev.fox_billing.model.IAPProduct
 import fxc.dev.fox_billing.model.IAPProductType
 import fxc.dev.fox_tracking.EventTypeConstants
 import fxc.dev.fox_tracking.tracking
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import timber.log.Timber
 import kotlin.time.Duration.Companion.milliseconds
 
 @HiltAndroidApp
 class MainApplication : Application() {
+
+    private val _isFetchedRemoteConfig = MutableStateFlow(false)
+    val isFetchedRemoteConfig = _isFetchedRemoteConfig.asStateFlow()
+
     override fun onCreate() {
         super.onCreate()
         instance = this
-
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         configureFrameworks()
         trackingFirstOpenApp()
-        initFcm()
+        //initFcm()
 
         RemoteKonfig
             .initialize {
@@ -39,6 +49,10 @@ class MainApplication : Application() {
                 registerModels(AppKonfig)
             }.addOnSuccessListener {
                 Fox.ads.updateTimeIntervalShowInterstitialAd(AppKonfig.delayShowInternalInterstitial.milliseconds)
+                _isFetchedRemoteConfig.value = true
+            }.addOnFailureListener {
+                Fox.ads.updateTimeIntervalShowInterstitialAd(AppKonfig.delayShowInternalInterstitial.milliseconds)
+                _isFetchedRemoteConfig.value = true
             }
     }
 
@@ -68,11 +82,6 @@ class MainApplication : Application() {
                     productType = IAPProductType.Subscription,
                     productId = resources.getString(R.string.billing_sub_year),
                     adjustTrackingId = AdjustTokenConstants.YEARLY_PURCHASED_KEY
-                ),
-                IAPProduct(
-                    productType = IAPProductType.InApp,
-                    productId = resources.getString(R.string.billing_inapp_onetime),
-                    adjustTrackingId = AdjustTokenConstants.ONETIME_PURCHASED_KEY
                 )
             )
         )
@@ -80,7 +89,10 @@ class MainApplication : Application() {
         Fox.ads.configure(
             adsConstants = AdsConstants,
             disableAppOpenAdActivities = listOf(
-                SplashActivity::class.java
+                SplashActivity::class.java,
+                SubscriptionActivity::class.java,
+                StartActivity::class.java,
+                ScanActivity::class.java
             )
         )
     }

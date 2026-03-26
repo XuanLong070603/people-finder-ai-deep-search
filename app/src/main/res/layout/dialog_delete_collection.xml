@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_main"
+    android:layout_width="match_parent"
+    android:layout_margin="@dimen/dimen_38"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/neutral13"
+    app:cardCornerRadius="@dimen/dimen_12"
+    app:cardElevation="0dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/dimen_28"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dimen_32"
+            android:layout_marginTop="@dimen/dimen_8"
+            android:text="@string/delete_collection_question"
+            android:textAlignment="center"
+            android:textColor="@color/neutral1"
+            android:textSize="@dimen/dimen_23"
+            app:fontFamily="@font/inter_bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+        <TextView
+            android:id="@+id/tvBody"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_4"
+            android:fontFamily="@font/inter_regular"
+            android:lineSpacingExtra="@dimen/dimen_3"
+            android:text="@string/are_you_sure_you_want_to_delete_this_collection"
+            android:textAlignment="center"
+            android:textColor="@color/neutral6"
+            android:textSize="@dimen/dimen_14"
+            app:layout_constraintEnd_toEndOf="@id/tvTitle"
+            app:layout_constraintStart_toStartOf="@id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+        <LinearLayout
+            android:id="@+id/llButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dimen_32"
+            android:layout_marginTop="@dimen/dimen_28"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/tvBody">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/dimen_4"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/neutral10"
+                app:cardCornerRadius="@dimen/dimen_12"
+                app:cardElevation="0dp">
+
+                <Button
+                    android:id="@+id/btnCancel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/inter_semibold"
+                    android:text="@string/no"
+                    android:textAllCaps="false"
+                    android:textColor="@color/neutral7"
+                    android:textSize="@dimen/dimen_16"
+                    tools:ignore="SpUsage,TextSizeCheck,VisualLintButtonSize,TextContrastCheck" />
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_4"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/coin6"
+                app:cardCornerRadius="@dimen/dimen_12"
+                app:cardElevation="0dp">
+
+                <Button
+                    android:id="@+id/btnConfirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/inter_semibold"
+                    android:text="@string/yes"
+                    android:textAllCaps="false"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/dimen_16"
+                    tools:ignore="SpUsage,TextContrastCheck,TextSizeCheck,VisualLintButtonSize" />
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>
+

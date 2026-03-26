@@ -114,6 +114,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.livedata.ktx)
     implementation(libs.androidx.lifecycle.extensions)
     implementation(libs.androidx.lifecycle.process)
+    implementation(libs.androidx.window.manager)
 
     // Play service
     implementation(libs.play.review)
@@ -147,4 +148,11 @@ dependencies {
     implementation(libs.timber)
     implementation(libs.material)
     implementation(libs.glide)
+    implementation(libs.dotsindicator)
+    implementation(libs.shrimmer)
+    implementation(libs.cameraCore)
+    implementation(libs.camera2)
+    implementation(libs.camera.view)
+    implementation(libs.camera.lifecycle)
+
 }

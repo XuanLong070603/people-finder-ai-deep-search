@@ -1,13 +1,21 @@
 package fxc.dev.app.extensions
 
+import android.app.Dialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.provider.Settings
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import android.view.Window
+import androidx.core.graphics.drawable.toDrawable
 import fxc.dev.app.R
 import timber.log.Timber
 import androidx.core.net.toUri
+import fxc.dev.app.databinding.DialogDeleteCollectionBinding
 
 fun Context.openAppSystemSettings() {
     startActivity(
@@ -98,4 +106,43 @@ fun Context.openWebPage(url: String, noActivityFound: () -> Unit = {}) {
     } catch (e: Exception) {
         noActivityFound()
     }
+}
+
+fun Context.showDeleteCollectionDialog(
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit = {}
+) {
+    val dialog = Dialog(this)
+    val binding = DialogDeleteCollectionBinding.inflate(LayoutInflater.from(this))
+
+    dialog.apply {
+        requestWindowFeature(Window.FEATURE_NO_TITLE)
+        setContentView(binding.root)
+        setCancelable(true)
+        window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
+    }
+
+    binding.btnCancel.setOnClickListener {
+        onCancel.invoke()
+        dialog.dismiss()
+    }
+
+    binding.btnConfirm.setOnClickListener {
+        onConfirm.invoke()
+        dialog.dismiss()
+    }
+
+    dialog.show()
+
+    val margin = 38.dpToPx(this)
+    val displayMetrics = resources.displayMetrics
+    val screenWidth = displayMetrics.widthPixels
+
+    val width = screenWidth - margin * 2
+
+    dialog.window?.setLayout(
+        width,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+    )
+    dialog.window?.setGravity(Gravity.CENTER)
 }

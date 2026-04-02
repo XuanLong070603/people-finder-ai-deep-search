@@ -4,6 +4,7 @@ object EventTypeConstants {
     const val ADJUST = "adjust"
     const val FIREBASE = "firebase"
     const val FACEBOOK = "facebook"
+    const val TIKTOK = "tiktok"
     const val APPSFLYER = "appsflyer"
     const val IN_HOUSE = "in_house"
 }

@@ -79,6 +79,8 @@ class MainApplication : Application() {
             application = this,
             applicationId = BuildConfig.APPLICATION_ID,
             adjustTokenConstants = AdjustTokenConstants,
+            tiktokAppId = getString(R.string.tiktok_app_id),
+            tiktokAccessToken = getString(R.string.tiktok_access_token),
             firebaseConstants = FirebaseConstants,
             appsFlyerId = resources.getString(R.string.app_flyer_id),
             trackingUrl = resources.getString(R.string.tracking_domain_url)

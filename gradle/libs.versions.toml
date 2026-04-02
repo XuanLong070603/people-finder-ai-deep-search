@@ -81,6 +81,7 @@ applovin = "13.6.0.0"
 pangle = "7.9.1.1.0"
 skeletonlayout = "5.0.0"
 shrimer = "0.5.0"
+tiktokBusiness = "1.6.0"
 truetimeAndroid = "3.5"
 
 [libraries]
@@ -182,6 +183,7 @@ remote-konfig = { module = "com.github.chibatching:remote-konfig", version.ref =
 shrimmer = { module = "com.facebook.shimmer:shimmer", version.ref = "shrimer" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+tiktok-business = { group = "com.github.tiktok", name = "tiktok-business-android-sdk", version.ref = "tiktokBusiness" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 eventBus = { module = "org.greenrobot:eventbus", version.ref = "eventBus" }
 adjust = { module = "com.adjust.sdk:adjust-android", version.ref = "adjust" }

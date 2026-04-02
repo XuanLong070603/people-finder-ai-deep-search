@@ -53,9 +53,9 @@ class FacebookEventTracking internal constructor(
     }
 
     override fun logCustomEvent(event: Bundle) {
-        val firebaseBundle = event.getString(EventTypeConstants.FACEBOOK)
-        if (firebaseBundle?.isNotEmpty() == true) {
-            getLogger().logEvent(firebaseBundle)
+        val eventName = event.getString(EventTypeConstants.FACEBOOK)
+        if (eventName?.isNotEmpty() == true) {
+            getLogger().logEvent(eventName)
         }
     }
 

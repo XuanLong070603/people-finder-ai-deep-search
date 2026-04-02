@@ -50,4 +50,8 @@
     // thay id khi submit
     <string name="facebook_client_token" translatable="false">56789</string>
     // thay id khi submit
+
+    <!-- Tiktok -->
+    <string name="tiktok_app_id" translatable="false"></string> // thay id khi submit
+    <string name="tiktok_access_token" translatable="false"></string> // thay id khi submit
 </resources>

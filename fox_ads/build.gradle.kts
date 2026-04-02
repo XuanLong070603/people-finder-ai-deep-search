@@ -29,7 +29,9 @@ dependencies {
     implementation(libs.gms.adsIdentifier)
     implementation(libs.ump)
     implementation(libs.facebook.mediation)
-    implementation(libs.pangle)
+    implementation(libs.pangle) {
+        exclude(group = "com.pangle.global", module = "tiktok-business-android-sdk-comp")
+    }
     implementation(libs.mintegral)
     implementation(libs.applovin)
     implementation(libs.facebook.mediation)

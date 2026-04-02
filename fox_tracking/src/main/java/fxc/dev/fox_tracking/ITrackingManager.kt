@@ -39,6 +39,8 @@ abstract class ITrackingManager internal constructor() {
         application: Application,
         applicationId: String,
         adjustTokenConstants: IAdjustTokenConstants,
+        tiktokAppId: String,
+        tiktokAccessToken: String,
         firebaseConstants: IFirebaseConstants,
         appsFlyerId: String,
         trackingUrl: String

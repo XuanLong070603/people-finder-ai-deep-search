@@ -8,6 +8,7 @@ import fxc.dev.fox_tracking.facebook.FacebookEventTracking
 import fxc.dev.fox_tracking.firebase.FirebaseEventTracking
 import fxc.dev.fox_tracking.firebase.IFirebaseConstants
 import fxc.dev.fox_tracking.inHouse.InHouseEventTracking
+import fxc.dev.fox_tracking.tiktok.TiktokEventTracking
 
 /**
  * TrackingManager is a class that manages event tracking and provides methods for logging purchase events and custom events.
@@ -20,6 +21,8 @@ class TrackingManager private constructor() : ITrackingManager() {
         application: Application,
         applicationId: String,
         adjustTokenConstants: IAdjustTokenConstants,
+        tiktokAppId: String,
+        tiktokAccessToken: String,
         firebaseConstants: IFirebaseConstants,
         appsFlyerId: String,
         trackingUrl: String
@@ -28,6 +31,8 @@ class TrackingManager private constructor() : ITrackingManager() {
             application,
             applicationId,
             adjustTokenConstants,
+            tiktokAppId,
+            tiktokAccessToken,
             firebaseConstants,
             appsFlyerId,
             trackingUrl
@@ -37,6 +42,7 @@ class TrackingManager private constructor() : ITrackingManager() {
         add(InHouseEventTracking(applicationId, trackingUrl))
         add(FirebaseEventTracking(firebaseConstants))
         add(FacebookEventTracking(application))
+        add(TiktokEventTracking(application, tiktokAppId, tiktokAccessToken))
     }
 
     companion object {

@@ -5,24 +5,32 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class PremiumManager private constructor() : IPremiumManager {
-    private val _subscribedStateTrigger = MutableStateFlow(value = isSubscribed())
+    private val subscribedStateTrigger = MutableStateFlow(value = isSubscribed())
 
     override fun updateUnlockByCodeState(isUnlocked: Boolean) {
         PremiumPrefs.isUnlockByCode = isUnlocked
-        _subscribedStateTrigger.tryEmit(isSubscribed())
+        subscribedStateTrigger.tryEmit(isSubscribed())
     }
 
     override fun updateSubscribedState(isSubscribed: Boolean) {
         PremiumPrefs.isSubscribed = isSubscribed
-        _subscribedStateTrigger.tryEmit(isSubscribed())
+        subscribedStateTrigger.tryEmit(isSubscribed())
+    }
+
+    override fun updateSubscribeAdsState(isSubscribedAds: Boolean) {
+        PremiumPrefs.isSubscribeAds = isSubscribedAds
     }
 
     override fun isSubscribed(): Boolean {
         return PremiumPrefs.isSubscribed || PremiumPrefs.isUnlockByCode
     }
 
+    override fun isSubscribedAds(): Boolean {
+        return PremiumPrefs.isSubscribeAds
+    }
+
     override fun getSubscribedStateFlow(): StateFlow<Boolean> {
-        return _subscribedStateTrigger.asStateFlow()
+        return subscribedStateTrigger.asStateFlow()
     }
 
     companion object {

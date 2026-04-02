@@ -74,7 +74,7 @@
     <string name="scan">Scan</string>
     <string name="add_a_coin">Add a coin</string>
     <string name="unlock_unlimited_scans">Unlock Unlimited Scans!</string>
-    <string name="reward_message">Identify this coin with unlimited scans and enjoy an ad-free experience by upgrading to Premium. Or, watch a short ad to unlock one free scan now.</string>
+    <string name="reward_message_coin">Identify this coin with unlimited scans and enjoy an ad-free experience by upgrading to Premium. Or, watch a short ad to unlock one free scan now.</string>
     <string name="upgrade_premium">Upgrade Premium</string>
     <string name="watch_ads">Watch Video</string>
     <string name="no_ads_available">No ads available, try again later</string>
@@ -189,4 +189,106 @@
     <string name="invalid_url">Invalid link.</string>
     <string name="the_link_you_re_about_to_open_leads_to_an_external_website_that_is_not_operated_or_controlled_by_this_app_we_are_not_responsible_for_the_content_security_or_policies_of_external_websites">The link you\'re about to open leads to an external website that is not operated or controlled by this app. We are not responsible for the content, security, or policies of external websites.</string>
     <string name="all_countries">All Countries</string>
+    <string name="percent" translatable="false">%</string>
+    <string name="microtesla" translatable="false">µT</string>
+    <string name="x" translatable="false">X</string>
+    <string name="y" translatable="false">Y</string>
+    <string name="z" translatable="false">Z</string>
+    <string name="s" translatable="false">s</string>
+    <item name="tag_typing_job" type="id" />
+    <item name="tag_typing_dots_job" type="id" />
+    <string name="two_dot" translatable="false">:</string>
+    <string name="price_per" translatable="false">%s / %s</string>
+    <string name="what_do_you_want_to_search">What do you want to search?</string>
+    <string name="search_stamp">Search Stamp</string>
+    <string name="search_coin">Search Coin</string>
+    <string name="series">Series</string>
+    <string name="catalog_codes">Catalog Codes</string>
+    <string name="themes">Themes</string>
+    <string name="expiry_date">Expiry Date</string>
+    <string name="designers">Designers</string>
+    <string name="printers">Printers</string>
+    <string name="emission">Emission</string>
+    <string name="perforation">Perforation</string>
+    <string name="printing">Printing</string>
+    <string name="paper">Paper</string>
+    <string name="colors">Colors</string>
+    <string name="watermark">Watermark</string>
+    <string name="print_run">Print Run</string>
+    <string name="score">Score</string>
+    <string name="descriptions">Descriptions</string>
+    <string name="coin_collection">Coin Collection</string>
+    <string name="stamp_collection">Stamp Collection</string>
+    <string name="history_coin">History Coin</string>
+    <string name="tap_button_below_to_add_your_first_stamp">Tap button below to add your first stamp</string>
+    <string name="add_a_stamp">Add a stamp</string>
+    <string name="stamp_scan_tips">Stamp Scan Tips</string>
+    <string name="place_your_stamp_in_the_center_of_the_frame_and_take_a_photo_both_sides">Place your stamp in the center of the frame, and take a photo both sides</string>
+    <string name="make_sure_stamp_is_not_too_blury_and_dark">Make sure stamp is not too blury and dark</string>
+    <string name="take_a_photo_in_the_front_side_of_your_stamp">Take a photo in the front side of your stamp</string>
+    <string name="reward_message_stamp">Identify this stamp with unlimited scans and enjoy an ad-free experience by upgrading to Premium. Or, watch a short ad to unlock one free scan now.</string>
+    <string name="metal_detected">Metal Detected</string>
+    <string name="metal_detector">Metal Detector</string>
+    <string name="metal_detect_by">Metal Detect By</string>
+    <string name="gauge_view">Gauge View</string>
+    <string name="detection_result_in_gauge_view">Detection Result in Gauge View</string>
+    <string name="camera">Camera</string>
+    <string name="detection_result_in_using_camera_view">Detection Result in Using Camera View</string>
+    <string name="axis_detail">Axis Detail</string>
+    <string name="detection_result_in_gauge_axis_detail">Detection Result in Gauge Axis Detail</string>
+    <string name="signal_graph">Signal Graph</string>
+    <string name="detection_result_in_signal_graph_view">Detection Result in Signal Graph View</string>
+    <string name="current">Current</string>
+    <string name="baseline">Baseline</string>
+    <string name="no_metal_detected">No Metal Detected</string>
+    <string name="total_value_s_t">Total Value %s µT</string>
+    <string name="camera_unavailable_please_try_again">Camera unavailable, please try again.</string>
+    <string name="image_saved_successfully">Image saved successfully!</string>
+    <string name="signal_level">Signal Level</string>
+    <string name="note_x_y_z_show_magnetic_field_on_three_axes_of_your_phone_sensor">Note: X, Y, Z show magnetic field on three axes of your phone sensor.</string>
+    <string name="emf_signal">EMF Signal</string>
+    <string name="reset">Reset</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="tutorial">Tutorial</string>
+    <string name="step_1_metal_detector">Step 1: Start Scanning</string>
+    <string name="step_2_metal_detector">Step 2: Scan by Camera</string>
+    <string name="step_3_metal_detector">Step 3: Read The Results</string>
+    <string name="desc_1_metal_detector">"Select a mode in Metal Detect By and move your phone slowly to scan the area. "</string>
+    <string name="desc_2_metal_detector">You can select Camera Mode to scan and view results through the camera.</string>
+    <string name="desc_3_metal_detector">Check the meter — higher µT values indicate nearby metal.</string>
+    <string name="no_magnet_sensor_message">This device does not support a magnetometer sensor. The metal detector feature is not available.</string>
+    <string name="your_result">Your Result</string>
+    <string name="reward_message_everything">Identify anything with unlimited scans and enjoy an ad-free experience by upgrading to Premium. Or, watch a short ad to unlock one free scan now.</string>
+    <string name="ask_any_question_any_time">Ask any question. Any time!</string>
+    <string name="ask_any_question_des">Scan anything with unlimited scans, questions and enjoy an ad-free experience by upgrading to Premium. Or, watch a short ad to ask this question now.</string>
+    <string name="deep_explore">Deep Explore</string>
+    <string name="hi_there">Hi there!</string>
+    <string name="ask_us_any_question_to_explore_more_anytime">Ask us any question to explore more anytime! 🪄</string>
+    <string name="type_to_ask_anything">Type to ask anything</string>
+    <string name="type_your_message_to_start_chatting">Type your message to start chatting</string>
+    <string name="character_limit_reached_desc">The content is too long and may be truncated. You should split it into smaller parts to help the bot respond more accurately.</string>
+    <string name="an_error_occurred_please_try_again_later">An error occurred. Please try again later.</string>
+    <string name="typing">Typing %s</string>
+    <string name="just">Just</string>
+    <string name="i_ll_miss_the_offer">I’ll miss the offer</string>
+    <string name="take_this_deal">Take this deal</string>
+    <string name="purchase_load_failed_please_try_again_later">Purchase load failed. Please try again later.</string>
+    <string name="mini_scan_pack">Mini Scan Pack</string>
+    <string name="remove_all_ads_for_1_day">Remove all ads for 1 day</string>
+    <string name="no_elements_found">No elements found!</string>
+    <string name="the_pictured_can_t_be_identified_your_photo_may_be_blurry_or_may_not_contain_any_elements_please_retake">The pictured can\\\'t be identified. Your photo may be blurry or may not contain any elements. Please retake.</string>
+    <string name="ai_deep_explore">AI Deep Explore</string>
+    <string name="available_after_successful_scan">Available after successful scan</string>
+    <string name="add_to_my_collection">Add to my collection</string>
+    <string name="scan_again">Scan Again</string>
+    <string name="country_s">Country: %1$s</string>
+    <string name="issued_on_s">Issued on: %1$s</string>
+    <string name="remove_from_collection">Remove from collection</string>
+    <string name="this_feature_is_not_available_please_restart_your_app_with_better_internet_connection">This feature is not available. Please restart your app with better internet connection.</string>
+    <string name="limit_reached_message_premium">You have reached the limit of the number of times you can scan for today. Try again tomorrow.</string>
+    <string name="info_amp_description_new"><![CDATA[Info & Description]]></string>
+    <string name="free_trial">%1$s Days Free Trial then</string>
+    <string name="your_history_is_empty">Your history is empty!</string>
+
 </resources>

@@ -56,6 +56,7 @@ koin = "3.5.0"
 leakCanary = "2.11"
 lint = "31.1.2"
 material = "1.10.0"
+mpandroidchart = "v3.1.0"
 multidex = "2.0.1"
 okhttp = "4.10.0"
 playReview = "2.0.2"
@@ -79,6 +80,7 @@ applovin = "13.6.0.0"
 pangle = "7.9.1.1.0"
 skeletonlayout = "5.0.0"
 shrimer = "0.5.0"
+truetimeAndroid = "3.5"
 
 [libraries]
 accompanist-flowlayout = { group = "com.google.accompanist", name = "accompanist-flowlayout", version.ref = "accompanist" }
@@ -163,6 +165,7 @@ koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
 leakCanary = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakCanary" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "mpandroidchart" }
 multidex = { group = "androidx.multidex", name = "multidex", version.ref = "multidex" }
 okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
 play-review = { group = "com.google.android.play", name = "review-ktx", version.ref = "playReview" }
@@ -187,6 +190,7 @@ pangle = { module = "com.google.ads.mediation:pangle", version.ref = "pangle" }
 mintegral = { module = "com.google.ads.mediation:mintegral", version.ref = "mintegral" }
 applovin = { module = "com.google.ads.mediation:applovin", version.ref = "applovin" }
 skeletonlayout = { module = "com.faltenreich:skeletonlayout", version.ref = "skeletonlayout" }
+truetime-android = { module = "com.github.instacart:truetime-android", version.ref = "truetimeAndroid" }
 
 # Dependencies of the included build-logic
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "androidGradlePlugin" }

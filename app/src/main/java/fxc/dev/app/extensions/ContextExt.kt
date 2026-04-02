@@ -11,6 +11,7 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
+import androidx.annotation.ColorRes
 import androidx.core.graphics.drawable.toDrawable
 import fxc.dev.app.R
 import timber.log.Timber
@@ -145,4 +146,8 @@ fun Context.showDeleteCollectionDialog(
         ViewGroup.LayoutParams.WRAP_CONTENT
     )
     dialog.window?.setGravity(Gravity.CENTER)
+}
+
+fun Context.resourceColor(@ColorRes res: Int): Int {
+    return resources.getColor(res, theme)
 }

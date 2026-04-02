@@ -14,12 +14,12 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import fxc.dev.app.R
 import fxc.dev.app.databinding.DialogAddCoinDetailBinding
-import fxc.dev.app.extensions.loadImage
+import fxc.dev.app.extensions.loadCircleImage
 import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.widgets.dialog.choose_year.ChooseYearDialog
 import fxc.dev.app.widgets.dialog.grade_coin.GradeCoin
 import fxc.dev.app.widgets.dialog.grade_coin.GradeCoinDialog
-import fxc.dev.core.domain.model.CollectionCoin
+import fxc.dev.core.domain.model.coin.CollectionCoin
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.apply
@@ -68,9 +68,9 @@ class AddCoinDetailDialog(
     }
 
     private fun initView() {
-        binding.imgFront.loadImage(coin.detail.images[0])
+        binding.imgFront.loadCircleImage(coin.detail.images[0])
 
-        binding.imgReverse.loadImage(coin.detail.images[1])
+        binding.imgReverse.loadCircleImage(coin.detail.images[1])
 
         binding.tvName.text = coin.title
 

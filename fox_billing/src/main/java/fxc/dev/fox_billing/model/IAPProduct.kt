@@ -5,6 +5,7 @@ import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.ProductDetails
 import fxc.dev.fox_billing.extensions.biggestPrice
 import fxc.dev.fox_billing.extensions.biggestSubscriptionOfferDetailsToken
+import fxc.dev.fox_tracking.entity.PurchaseTracking
 import java.time.Period
 import java.time.format.DateTimeParseException
 
@@ -24,7 +25,8 @@ data class IAPProduct(
     val productId: String,
     val consumable: Boolean = false,
     var productDetails: ProductDetails? = null,
-    val adjustTrackingId: String
+    val adjustTrackingId: String,
+    val periods: PurchaseTracking.Periods
 ) {
     init {
         if (productType == IAPProductType.Subscription && consumable) {

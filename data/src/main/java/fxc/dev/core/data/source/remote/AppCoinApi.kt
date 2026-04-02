@@ -1,6 +1,6 @@
 package fxc.dev.core.data.source.remote
 
-import fxc.dev.core.domain.model.ArticleDetail
+import fxc.dev.core.domain.model.article.ArticleDetail
 import fxc.dev.core.domain.model.response.ArticleResponse
 import fxc.dev.core.domain.model.response.CoinResponse
 import retrofit2.http.GET

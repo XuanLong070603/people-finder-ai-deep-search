@@ -5,9 +5,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import fxc.dev.app.ui.base.BaseViewModel
 import fxc.dev.app.utils.LanguageUtils
 import fxc.dev.app.utils.state.LocalState
-import fxc.dev.core.domain.model.Article
-import fxc.dev.core.domain.model.Collection
-import fxc.dev.core.domain.model.CollectionCoin
+import fxc.dev.core.domain.model.article.Article
+import fxc.dev.core.domain.model.coin.Collection
+import fxc.dev.core.domain.model.coin.CollectionCoin
 import fxc.dev.core.domain.repository.LocalRepository
 import fxc.dev.core.domain.repository.RemoteRepository
 import kotlinx.coroutines.flow.MutableStateFlow

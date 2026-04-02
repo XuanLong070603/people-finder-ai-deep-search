@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/dimen_16"
+        android:paddingTop="@dimen/dimen_16"
+        android:paddingBottom="@dimen/dimen_24"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            android:fontFamily="@font/poppins_semibold"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_left"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/neutral7"
+            tools:ignore="SpUsage,TouchTargetSizeCheck,ImageContrastCheck" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.facebook.shimmer.ShimmerFrameLayout
+        android:id="@+id/sflLoading"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_0"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cstTitle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <include layout="@layout/item_stamp_detail_shimmer" />
+
+        </LinearLayout>
+
+    </com.facebook.shimmer.ShimmerFrameLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsDetail"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cstTitle">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/dimen_64"
+            android:paddingBottom="@dimen/dimen_8">
+
+            <LinearLayout
+                android:id="@+id/lnTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/dimen_16">
+
+                    <ImageView
+                        android:id="@+id/imgFront"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card_25"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/dimen_12"
+                        android:scaleType="fitCenter"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:src="@drawable/img_stamp_sample" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/frameTitleBackground"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_16"
+                android:layout_marginTop="@dimen/dimen_12"
+                android:background="@drawable/bg_title_detail"
+                android:orientation="vertical"
+                android:padding="@dimen/dimen_12"
+                app:layout_constraintTop_toBottomOf="@+id/lnTop">
+
+                <TextView
+                    android:id="@+id/tvStampName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_bold"
+                    android:textColor="@color/neutral1"
+                    android:textSize="18dp"
+                    tools:ignore="SpUsage" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    tools:ignore="UseCompoundDrawables">
+
+                    <TextView
+                        android:id="@+id/tvStampCountry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/dimen_4"
+                        android:fontFamily="@font/inter_medium"
+                        android:textColor="@color/neutral1"
+                        android:textSize="12dp"
+                        tools:ignore="SpUsage,TextSizeCheck"
+                        tools:text="Country: United States of America" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvStampIssuedOn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_4"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="@color/neutral1"
+                    android:textSize="12dp"
+                    tools:ignore="SpUsage,TextSizeCheck"
+                    tools:text="Issued on: 1960-06-02" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvStampSize"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/dimen_12"
+                        android:background="@drawable/bg_item_detail"
+                        android:fontFamily="@font/inter_semibold"
+                        android:paddingHorizontal="@dimen/dimen_8"
+                        android:paddingVertical="@dimen/dimen_4"
+                        android:textColor="@color/coin5"
+                        android:textSize="12dp"
+                        tools:ignore="SpUsage,TextSizeCheck"
+                        tools:text="40 x 25 mm" />
+
+                    <TextView
+                        android:id="@+id/tvStampYear"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_item_detail"
+                        android:fontFamily="@font/inter_semibold"
+                        android:paddingHorizontal="@dimen/dimen_8"
+                        android:paddingVertical="@dimen/dimen_4"
+                        android:textColor="@color/coin5"
+                        android:textSize="12dp"
+                        tools:ignore="SpUsage,TextSizeCheck"
+                        tools:text="1960" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddCollection"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_38"
+                    android:layout_marginVertical="@dimen/dimen_12"
+                    android:fontFamily="@font/inter_semibold"
+                    android:includeFontPadding="false"
+                    android:insetTop="@dimen/dimen_0"
+                    android:insetBottom="@dimen/dimen_0"
+                    android:letterSpacing="0"
+                    android:stateListAnimator="@null"
+                    android:text="@string/add_to_my_collection"
+                    android:textAllCaps="false"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/dimen_16"
+                    app:cornerRadius="@dimen/dimen_6"
+                    tools:ignore="SpUsage,TextSizeCheck,TouchTargetSizeCheck,VisualLintButtonSize" />
+
+            </LinearLayout>
+
+            <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
+                android:id="@+id/viewNativeAd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_16"
+                app:layout_constraintTop_toBottomOf="@+id/frameTitleBackground"
+                app:native_ad_layout="@layout/layout_large_native_ads2" />
+
+            <TextView
+                android:id="@+id/tvOrigin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_16"
+                android:layout_marginTop="@dimen/dimen_16"
+                android:fontFamily="@font/inter_semibold"
+                android:text="@string/info_amp_description"
+                android:textColor="@color/neutral1"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/viewNativeAd"
+                tools:ignore="TextContrastCheck" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cslFeatureContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/dimen_16"
+                android:background="@drawable/bg_title_detail"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvOrigin">
+
+                <TableLayout
+                    android:id="@+id/tblFeatureContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/dimen_8"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/frameScanAgain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        app:cardBackgroundColor="#151515"
+        app:cardCornerRadius="@dimen/dimen_6"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/tvScanAgain"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_48"
+            android:layout_marginHorizontal="@dimen/dimen_16"
+            android:layout_marginVertical="@dimen/dimen_16"
+            android:fontFamily="@font/inter_extra_bold"
+            android:gravity="center"
+            android:insetTop="@dimen/dimen_0"
+            android:insetBottom="@dimen/dimen_0"
+            android:letterSpacing="0"
+            android:text="@string/scan_again"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="@dimen/dimen_16"
+            app:backgroundTint="@color/coin6"
+            app:cornerRadius="@dimen/dimen_6"
+            tools:ignore="SpUsage,TextSizeCheck,VisualLintButtonSize" />
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

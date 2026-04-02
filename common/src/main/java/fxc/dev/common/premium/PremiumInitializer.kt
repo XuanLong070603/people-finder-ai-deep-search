@@ -13,6 +13,6 @@ class PremiumInitializer : Initializer<IPremiumManager> {
     }
 
     override fun dependencies(): MutableList<Class<out Initializer<*>>> = mutableListOf(
-        KotprefInitializer::class.java
+        KotprefInitializer::class.java,
     )
 }

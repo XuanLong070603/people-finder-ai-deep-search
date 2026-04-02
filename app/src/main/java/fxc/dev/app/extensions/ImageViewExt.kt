@@ -7,14 +7,29 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import fxc.dev.app.R
-import kotlin.text.replace
 
-fun ImageView.loadImage(imageString: String?) {
+fun ImageView.loadCircleImage(imageString: String?) {
     Glide.with(this)
         .load(imageString)
         .transition(DrawableTransitionOptions.withCrossFade())
         .circleCrop()
         .error(R.drawable.ic_circle_flag)
+        .into(this)
+}
+
+fun ImageView.loadImage(imageString: String?) {
+    Glide.with(this)
+        .load(imageString)
+        .transition(DrawableTransitionOptions.withCrossFade())
+        .error(R.drawable.ic_circle_flag)
+        .into(this)
+}
+
+fun ImageView.loadImageStamp(imageString: String?) {
+    Glide.with(this)
+        .load(imageString)
+        .transition(DrawableTransitionOptions.withCrossFade())
+        .error(R.drawable.img_default_stamp)
         .into(this)
 }
 
@@ -57,6 +72,6 @@ fun ImageView.toggleImages(imageString1: String, imageString2: String) {
     }
 }
 
-fun ImageView.loadImage(uri: Uri) {
+fun ImageView.loadCircleImage(uri: Uri) {
     Glide.with(this).load(uri).into(this)
 }

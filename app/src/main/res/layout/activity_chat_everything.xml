@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main">
+
+    <LinearLayout
+        android:id="@+id/llTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/dimen_16"
+        android:paddingVertical="@dimen/dimen_8"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/dimen_24"
+            android:layout_height="@dimen/dimen_24"
+            android:background="@color/transparent"
+            android:importantForAccessibility="no"
+            android:rotation="180"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/neutral7"
+            tools:ignore="TouchTargetSizeCheck,ImageContrastCheck" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_16"
+            android:layout_weight="1"
+            android:fontFamily="@font/inter_semibold"
+            android:includeFontPadding="false"
+            android:text="@string/deep_explore"
+            android:textColor="@color/neutral1"
+            android:textSize="@dimen/dimen_20"
+            tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/llTitle">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cstDeepExplore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginHorizontal="@dimen/dimen_16"
+                android:layout_marginTop="@dimen/dimen_33"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="343:116"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/ivDeepBack"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleX="-1"
+                    android:src="@drawable/bg_deep_explore" />
+
+                <TextView
+                    android:id="@+id/tvHi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_16"
+                    android:layout_marginTop="@dimen/dimen_24"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/hi_there"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_20"
+                    app:layout_constraintEnd_toStartOf="@id/ivGirl"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="SpUsage,TextSizeCheck" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_4"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/inter_semibold"
+                    android:maxLines="3"
+                    android:text="@string/ask_us_any_question_to_explore_more_anytime"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_12"
+                    app:layout_constraintEnd_toStartOf="@id/ivGirl"
+                    app:layout_constraintStart_toStartOf="@id/tvHi"
+                    app:layout_constraintTop_toBottomOf="@id/tvHi"
+                    tools:ignore="SpUsage,TextSizeCheck" />
+
+                <ImageView
+                    android:id="@+id/ivGirl"
+                    android:layout_width="@dimen/dimen_152"
+                    android:layout_height="@dimen/dimen_152"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/bg_girl"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    tools:ignore="VisualLintBounds,ImageContrastCheck" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvChatSample"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_12"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:paddingHorizontal="@dimen/dimen_16"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@id/cstDeepExplore"
+            tools:itemCount="2"
+            tools:listitem="@layout/item_chat_sample" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvChat"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginVertical="@dimen/dimen_8"
+            android:background="@color/transparent"
+            android:clipToPadding="false"
+            android:importantForAccessibility="no"
+            android:paddingHorizontal="@dimen/dimen_16"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toTopOf="@id/flInput"
+            app:layout_constraintTop_toBottomOf="@id/rvChatSample"
+            tools:listitem="@layout/item_chat_everything_ai" />
+
+        <FrameLayout
+            android:id="@+id/flInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/dimen_8"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mcvInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_24"
+                android:layout_marginBottom="@dimen/dimen_12"
+                app:cardBackgroundColor="@color/transparent"
+                app:cardCornerRadius="@dimen/dimen_12"
+                app:cardElevation="@dimen/dimen_0"
+                app:strokeWidth="@dimen/dimen_0">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_28"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dimen_16"
+                    android:paddingVertical="@dimen/dimen_12">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/dimen_12"
+                        android:layout_weight="1"
+                        android:inputType="text"
+                        app:boxBackgroundMode="none"
+                        app:hintEnabled="false"
+                        app:startIconDrawable="@null"
+                        app:startIconTint="@null">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edtChat"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:descendantFocusability="beforeDescendants"
+                            android:hint="@string/type_to_ask_anything"
+                            android:imeOptions="actionNone"
+                            android:inputType="textMultiLine"
+                            android:maxLength="2000"
+                            android:maxLines="5"
+                            android:paddingVertical="@dimen/dimen_0"
+                            android:paddingStart="@dimen/dimen_0"
+                            android:paddingEnd="@dimen/dimen_0"
+                            android:textColor="@color/neutral1"
+                            android:textColorHint="@color/neutral1"
+                            android:textSize="@dimen/dimen_14"
+                            tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck,TouchTargetSizeCheck,VisualLintTextFieldSize" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnSend"
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:background="@color/transparent"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sent"
+                        tools:ignore="TouchTargetSizeCheck,ImageContrastCheck" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

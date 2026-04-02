@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import fxc.dev.app.databinding.ItemPriceBinding
 import fxc.dev.app.extensions.safeClickListener
-import fxc.dev.core.domain.model.Pricing
+import fxc.dev.core.domain.model.coin.Pricing
 import java.util.concurrent.Executors
 import kotlin.run
 

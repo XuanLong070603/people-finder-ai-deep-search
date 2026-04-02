@@ -2,27 +2,32 @@ package fxc.dev.app
 
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.bundleOf
 import com.chibatching.remotekonfig.RemoteKonfig
 import com.google.firebase.Firebase
 import com.google.firebase.messaging.messaging
+import com.instacart.library.truetime.TrueTime
 import dagger.hilt.android.HiltAndroidApp
-import fxc.dev.app.ui.scan.ScanActivity
+import fxc.dev.app.ui.metal.camera.CameraActivity
+import fxc.dev.app.ui.scan.ScanCoinActivity
+import fxc.dev.app.ui.scan.ScanStampActivity
 import fxc.dev.app.ui.splash.SplashActivity
 import fxc.dev.app.ui.start.StartActivity
 import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.app.utils.AdjustTokenConstants
 import fxc.dev.app.utils.AdsConstants
 import fxc.dev.app.utils.AppKonfig
-import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.AppUtils
 import fxc.dev.app.utils.FirebaseConstants
+import fxc.dev.app.utils.TrueTimeProvider
 import fxc.dev.common.Fox
+import fxc.dev.common.premium
+import fxc.dev.common.timeAccess
+import fxc.dev.common.timeAccess.TimeAccessManager
 import fxc.dev.fox_ads.ads
 import fxc.dev.fox_billing.billing
 import fxc.dev.fox_billing.model.IAPProduct
 import fxc.dev.fox_billing.model.IAPProductType
-import fxc.dev.fox_tracking.EventTypeConstants
+import fxc.dev.fox_tracking.entity.PurchaseTracking
 import fxc.dev.fox_tracking.tracking
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,9 +45,8 @@ class MainApplication : Application() {
         instance = this
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         configureFrameworks()
-        trackingFirstOpenApp()
-        //initFcm()
-
+        initFcm()
+        initTrueTime()
         RemoteKonfig
             .initialize {
                 minimumFetchIntervalInSeconds = if (BuildConfig.DEBUG) 0L else 3600L
@@ -54,6 +58,20 @@ class MainApplication : Application() {
                 Fox.ads.updateTimeIntervalShowInterstitialAd(AppKonfig.delayShowInternalInterstitial.milliseconds)
                 _isFetchedRemoteConfig.value = true
             }
+    }
+
+    private fun initTrueTime() {
+        // set true time
+        Thread {
+            try {
+                TrueTime.build().initialize()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }.start()
+        val provider = TrueTimeProvider()
+        TimeAccessManager.initialize(this, provider)
+        updateState()
     }
 
     private fun configureFrameworks() {
@@ -70,19 +88,29 @@ class MainApplication : Application() {
             iapProducts = listOf(
                 IAPProduct(
                     productType = IAPProductType.Subscription,
-                    productId = resources.getString(R.string.billing_sub_week),
-                    adjustTrackingId = AdjustTokenConstants.WEEKLY_PURCHASED_KEY
-                ),
-                IAPProduct(
-                    productType = IAPProductType.Subscription,
-                    productId = resources.getString(R.string.billing_sub_month),
-                    adjustTrackingId = AdjustTokenConstants.MONTHLY_PURCHASED_KEY
+                    productId = getString(R.string.billing_sub_week),
+                    adjustTrackingId = AdjustTokenConstants.WEEKLY_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.WEEKLY
                 ),
                 IAPProduct(
                     productType = IAPProductType.Subscription,
                     productId = resources.getString(R.string.billing_sub_year),
-                    adjustTrackingId = AdjustTokenConstants.YEARLY_PURCHASED_KEY
-                )
+                    adjustTrackingId = AdjustTokenConstants.YEARLY_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.YEARLY
+                ),
+                IAPProduct(
+                    productType = IAPProductType.Subscription,
+                    productId = resources.getString(R.string.billing_sub_sale_off),
+                    adjustTrackingId = AdjustTokenConstants.SALE_OFF_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.YEARLY
+                ),
+                IAPProduct(
+                    productType = IAPProductType.InApp,
+                    productId = getString(R.string.billing_sub_mini_scan_pack),
+                    true,
+                    adjustTrackingId = AdjustTokenConstants.MINIPACK_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.MINI
+                ),
             )
         )
 
@@ -92,7 +120,9 @@ class MainApplication : Application() {
                 SplashActivity::class.java,
                 SubscriptionActivity::class.java,
                 StartActivity::class.java,
-                ScanActivity::class.java
+                ScanCoinActivity::class.java,
+                ScanStampActivity::class.java,
+                CameraActivity::class.java
             )
         )
     }
@@ -100,7 +130,7 @@ class MainApplication : Application() {
     private fun initFcm() {
         val countryCode = AppUtils.getCountryCodeFromNetwork(this)
         val topic =
-            "AppID" + if (countryCode.isNotEmpty()) "-$countryCode" else "" // Ví dụ: A123-vn hoặc A123 nếu countryCode is empty
+            "a285" + if (countryCode.isNotEmpty()) "-$countryCode" else "" // Ví dụ: A123-vn hoặc A123 nếu countryCode is empty
         Timber.d("$TAG Subscribing to topic: $topic")
         Firebase.messaging.subscribeToTopic(topic)
             .addOnCompleteListener { task ->
@@ -112,12 +142,11 @@ class MainApplication : Application() {
             }
     }
 
-    private fun trackingFirstOpenApp() {
-        if (!AppPref.hadTrackFirstTimeOpen) {
-            Fox.tracking.logCustomEvent(
-                bundleOf(EventTypeConstants.ADJUST to AdjustTokenConstants.FIRST_OPEN_ADJUST_KEY)
-            )
-            AppPref.hadTrackFirstTimeOpen = true
+    private fun updateState() {
+        if (!Fox.timeAccess.hasActiveAccess()) {
+            Fox.premium.updateSubscribeAdsState(false)
+        } else {
+            Fox.premium.updateSubscribeAdsState(true)
         }
     }
 

@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@drawable/bg_main"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="@dimen/dimen_8"
+        app:layout_constraintBottom_toTopOf="@id/viewNativeAd"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginBottom="@dimen/dimen_0">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cstTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/dimen_16"
+                android:paddingTop="@dimen/dimen_16"
+                android:paddingBottom="@dimen/dimen_24"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_16"
+                    android:fontFamily="@font/georgiapro_semibold"
+                    android:text="@string/gauge_view"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/dimen_24"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/btnBack"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="SpUsage,TextSizeCheck" />
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_left"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="SpUsage,TouchTargetSizeCheck,ImageContrastCheck" />
+
+                <ImageButton
+                    android:id="@+id/btnVolume"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:layout_marginEnd="@dimen/dimen_6"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_volume_slash"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/btnPremium"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="SpUsage,TouchTargetSizeCheck,ImageContrastCheck" />
+
+
+                <ImageButton
+                    android:id="@+id/btnPremium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:importantForAccessibility="no"
+                    android:translationY="-5dp"
+                    android:translationX="10dp"
+                    android:src="@drawable/ic_diamond"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="SpUsage,TouchTargetSizeCheck,ImageContrastCheck" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mcvDetect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/dimen_16"
+                app:cardCornerRadius="@dimen/dimen_8"
+                app:cardBackgroundColor="@color/transparent"
+                app:cardElevation="@dimen/dimen_0"
+                app:layout_constraintTop_toBottomOf="@id/cstTitle">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:background="@drawable/bg_card_27"
+                    android:layout_height="wrap_content">
+
+                    <fxc.dev.app.widgets.MagneticGaugeView
+                        android:id="@+id/magneticGaugeView"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_0"
+                        app:layout_constraintDimensionRatio="319:203"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="TextSizeCheck" />
+
+                    <TextView
+                        android:id="@+id/tvTotalValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/dimen_16"
+                        android:fontFamily="@font/inter_bold"
+                        android:includeFontPadding="false"
+                        android:textAlignment="center"
+                        android:layout_marginTop="@dimen/dimen_16"
+                        android:textColor="@color/neutral1"
+                        android:textSize="@dimen/dimen_20"
+                        app:layout_constraintTop_toBottomOf="@id/magneticGaugeView"
+                        tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
+                        tools:layout_editor_absoluteX="16dp"
+                        tools:text="Total Value 75 µT" />
+
+                    <TextView
+                        android:id="@+id/tvDetected"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/dimen_16"
+                        android:layout_marginBottom="@dimen/dimen_24"
+                        android:fontFamily="@font/inter_semibold"
+                        android:textAlignment="center"
+                        android:textColor="#089D39"
+                        android:textSize="@dimen/dimen_14"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvTotalValue"
+                        tools:ignore="SpUsage,TextSizeCheck"
+                        tools:text="@string/metal_detected" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mcvValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/dimen_16"
+                app:cardCornerRadius="@dimen/dimen_8"
+                app:cardBackgroundColor="@color/transparent"
+                app:cardElevation="@dimen/dimen_0"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/mcvDetect">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_card_22"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dimen_52"
+                    android:paddingVertical="@dimen/dimen_16">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tvValueCurrent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/oswald_bold"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/neutral1"
+                            android:textSize="@dimen/dimen_30"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="SpUsage"
+                            tools:text="62.7" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_medium"
+                            android:includeFontPadding="false"
+                            android:text="@string/current"
+                            android:textColor="@color/neutral6"
+                            android:textSize="@dimen/dimen_14"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/tvValueCurrent"
+                            tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="@dimen/dimen_1"
+                        android:layout_height="@dimen/dimen_24"
+                        app:dividerColor="#33FDDD9C" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tvValueBaseline"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/oswald_bold"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/neutral1"
+                            android:textSize="@dimen/dimen_30"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="SpUsage"
+                            tools:text="28.5" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_medium"
+                            android:includeFontPadding="false"
+                            android:text="@string/baseline"
+                            android:textColor="@color/neutral6"
+                            android:textSize="@dimen/dimen_14"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/tvValueBaseline"
+                            tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
+        android:id="@+id/viewNativeAd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:native_ad_layout="@layout/layout_large_native_ads" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

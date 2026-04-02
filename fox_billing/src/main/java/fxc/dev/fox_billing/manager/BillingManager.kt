@@ -21,9 +21,9 @@ import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.consumePurchase
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
+import fxc.dev.common.Fox
 import fxc.dev.common.premium.IPremiumManager
-import fxc.dev.common.utils.connectivity.ConnectivityObserver
-import fxc.dev.common.utils.connectivity.NetworkObserver
+import fxc.dev.common.timeAccess
 import fxc.dev.fox_billing.extensions.biggestSubscriptionOfferDetailsToken
 import fxc.dev.fox_billing.manager.BillingManager.RetryPolicies.connectionRetryPolicy
 import fxc.dev.fox_billing.manager.BillingManager.RetryPolicies.resetConnectionRetryPolicyCounter
@@ -39,8 +39,6 @@ import fxc.dev.fox_billing.model.priceAmountMicros
 import fxc.dev.fox_billing.model.priceCurrencyCode
 import fxc.dev.fox_tracking.ITrackingManager
 import fxc.dev.fox_tracking.entity.PurchaseTracking
-import java.util.concurrent.atomic.AtomicInteger
-import kotlin.math.pow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -53,12 +51,14 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.math.pow
 
 class BillingManager private constructor(
     private val applicationContext: Context,
     private val trackingManager: ITrackingManager,
     private val premiumManager: IPremiumManager,
-    private val externalScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val externalScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
 ) : IBillingManager(),
     DefaultLifecycleObserver,
     PurchasesUpdatedListener,
@@ -66,7 +66,6 @@ class BillingManager private constructor(
     private lateinit var mBillingClient: BillingClient
     private var mIapProducts = emptyList<IAPProduct>()
     private var mIapProductMap = mapOf<String, IAPProduct>()
-    private val networkObserver by lazy { NetworkObserver(applicationContext) }
 
     private val _iapProductsFlow = MutableStateFlow<List<IAPProduct>>(emptyList())
     val iapProductsFlow = _iapProductsFlow.asStateFlow()
@@ -75,25 +74,10 @@ class BillingManager private constructor(
         MutableSharedFlow<List<Purchase>>(extraBufferCapacity = Int.MAX_VALUE)
     val nonConsumePurchasesFlow = _nonConsumePurchasesFlow.asSharedFlow()
 
+    private val ownedPurchasesCache = mutableListOf<Purchase>()
+
     init {
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
-
-        externalScope.launch {
-            networkObserver.observe()
-                .collect { status ->
-                    when (status) {
-                        ConnectivityObserver.Status.Available -> {
-                            if (isConnected() && mIapProductMap.isEmpty()) {
-                                val pricedProducts = queryProductDetails()
-                                productDetailsUpdated(pricedProducts)
-                                _iapProductsFlow.emit(pricedProducts)
-                            }
-                        }
-
-                        else -> {}
-                    }
-                }
-        }
     }
 
     /**
@@ -113,7 +97,7 @@ class BillingManager private constructor(
             .newBuilder(applicationContext)
             .setListener(this)
             .enablePendingPurchases(
-                PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
+                PendingPurchasesParams.newBuilder().enableOneTimeProducts().build(),
             ).build()
 
         connectToGooglePlayBillingService()
@@ -138,7 +122,7 @@ class BillingManager private constructor(
                                 ?: ""
                         setOfferToken(selectedOfferToken)
                     }
-                }.build()
+                }.build(),
         )
 
         val billingFlowParams = BillingFlowParams
@@ -188,7 +172,12 @@ class BillingManager private constructor(
             BillingClient.BillingResponseCode.OK -> {
                 Timber.d("On purchases updated: OK")
                 if (!purchases.isNullOrEmpty()) {
-                    externalScope.launch { handlePurchases(purchases = purchases.toSet(), isRestore = false) }
+                    externalScope.launch {
+                        handlePurchases(
+                            purchases = purchases.toSet(),
+                            isRestore = false
+                        )
+                    }
                 }
             }
 
@@ -233,7 +222,8 @@ class BillingManager private constructor(
         val pricedProducts = mutableListOf<IAPProduct>()
 
         if (productSubscriptions.isNotEmpty()) {
-            val productDetailsResult = productSubscriptions.queryProductDetails(BillingClient.ProductType.SUBS)
+            val productDetailsResult =
+                productSubscriptions.queryProductDetails(BillingClient.ProductType.SUBS)
             if (productDetailsResult.billingResult.isOk() && productDetailsResult.productDetailsList != null) {
                 val productWithDetails = productSubscriptions
                     .joinBy(productDetailsResult.productDetailsList!!) { it.first.productId == it.second.productId }
@@ -243,7 +233,8 @@ class BillingManager private constructor(
         }
 
         if (productInApps.isNotEmpty()) {
-            val productDetailsResult = productInApps.queryProductDetails(BillingClient.ProductType.INAPP)
+            val productDetailsResult =
+                productInApps.queryProductDetails(BillingClient.ProductType.INAPP)
             if (productDetailsResult.billingResult.isOk() && productDetailsResult.productDetailsList != null) {
                 val productWithDetails = productInApps
                     .joinBy(productDetailsResult.productDetailsList!!) { it.first.productId == it.second.productId }
@@ -274,7 +265,7 @@ class BillingManager private constructor(
             QueryProductDetailsParams
                 .newBuilder()
                 .setProductList(queryProductList)
-                .build()
+                .build(),
         )
     }
 
@@ -285,7 +276,7 @@ class BillingManager private constructor(
             QueryPurchasesParams
                 .newBuilder()
                 .setProductType(BillingClient.ProductType.INAPP)
-                .build()
+                .build(),
         )
         if (inAppResult.billingResult.isOk()) {
             purchasesResult.addAll(inAppResult.purchasesList)
@@ -297,7 +288,7 @@ class BillingManager private constructor(
             QueryPurchasesParams
                 .newBuilder()
                 .setProductType(BillingClient.ProductType.SUBS)
-                .build()
+                .build(),
         )
         if (subsResult.billingResult.isOk()) {
             purchasesResult.addAll(subsResult.purchasesList)
@@ -326,9 +317,11 @@ class BillingManager private constructor(
         handleNonConsumablePurchases(nonConsumables, isRestore)
     }
 
-    private suspend fun handleNonConsumablePurchases(purchases: List<Purchase>, isRestore: Boolean) {
+    private suspend fun handleNonConsumablePurchases(
+        purchases: List<Purchase>,
+        isRestore: Boolean
+    ) {
         val acknowledgedNonConsumablePurchases = mutableListOf<Purchase>()
-
         purchases.forEach { purchase ->
             if (purchase.isPurchased()) {
                 if (!purchase.isAcknowledged) {
@@ -350,8 +343,34 @@ class BillingManager private constructor(
 
         Timber.d("Handle non consumable purchases: $acknowledgedNonConsumablePurchases")
 
+        ownedPurchasesCache.clear()
+        ownedPurchasesCache.addAll(acknowledgedNonConsumablePurchases)
+
         premiumManager.updateSubscribedState(acknowledgedNonConsumablePurchases.isNotEmpty())
         _nonConsumePurchasesFlow.emit(acknowledgedNonConsumablePurchases)
+    }
+
+    fun getHighestPriorityOwnedIapProduct(): IAPProduct? {
+        if (mIapProducts.isEmpty() || ownedPurchasesCache.isEmpty()) {
+            return null
+        }
+
+        val productMap = mIapProducts.associateBy { it.productId }
+
+        val ownedProducts = ownedPurchasesCache
+            .flatMap { it.products }
+            .distinct()
+            .mapNotNull(productMap::get)
+
+        if (ownedProducts.isEmpty()) return null
+
+        val periodPriority = PurchaseTracking.Periods.entries.toTypedArray()
+            .mapIndexed { index, period -> period to index }
+            .toMap()
+
+        return ownedProducts.minByOrNull { product ->
+            periodPriority[product.periods] ?: Int.MAX_VALUE
+        }
     }
 
     private suspend fun acknowledgePurchase(purchase: Purchase): Boolean {
@@ -359,7 +378,7 @@ class BillingManager private constructor(
             AcknowledgePurchaseParams
                 .newBuilder()
                 .setPurchaseToken(purchase.purchaseToken)
-                .build()
+                .build(),
         )
         return if (ackPurchaseResult.isOk()) {
             Timber.d("Acknowledge purchase: OK $purchase")
@@ -371,14 +390,51 @@ class BillingManager private constructor(
     }
 
     private suspend fun handleConsumablePurchases(purchases: List<Purchase>, isRestore: Boolean) {
+        val acknowledgedPurchases = mutableListOf<Purchase>()
         purchases.forEach { purchase ->
-            if (purchase.isPurchased()) {
-                consumePurchase(purchase)
-                productOwned(getPurchaseInfo(purchase), isRestore)
-            } else if (purchase.isPending()) {
-                productPurchasePending(getPurchaseInfo(purchase))
+            val purchaseInfo = getPurchaseInfo(purchase)
+            val productId = purchase.products.firstOrNull().orEmpty()
+            val product = mIapProductMap[productId]
+            val isConsumable = product?.isConsumable == true
+
+            when {
+                purchase.isPurchased() -> {
+                    if (isConsumable) {
+                        val quantity = purchase.quantity.takeIf { it > 0 } ?: 1
+                        awardTimeAccessForPurchase(1 * quantity)
+                        consumePurchase(purchase)
+                        if (!isRestore) logConsumablePurchaseEvent(purchase)
+                        Timber.d("handleConsumablePurchases: Consumed purchase $productId")
+                    }
+                    productOwned(purchaseInfo, isRestore)
+                    acknowledgedPurchases.add(purchase)
+                    Timber.d("handleConsumablePurchases: Purchase successful $productId")
+                }
+
+                purchase.isPending() -> {
+                    productPurchasePending(purchaseInfo)
+                    Timber.d("handleConsumablePurchases: Purchase pending for $productId")
+                }
+
+                else -> {
+                    Timber.d("handleConsumablePurchases: Ignored purchase with state=${purchase.purchaseState}")
+                }
             }
         }
+        if (acknowledgedPurchases.isNotEmpty()) {
+            val purchaseCount = acknowledgedPurchases.size
+            Timber.d("handleConsumablePurchases: Total purchases processed = $purchaseCount")
+            _nonConsumePurchasesFlow.emit(acknowledgedPurchases)
+            premiumManager.updateSubscribeAdsState(true)
+        }
+    }
+
+    private fun awardTimeAccessForMinutes(minutes: Int) {
+        Fox.timeAccess.extendAccessForMinutes(minutes)
+    }
+
+    private fun awardTimeAccessForPurchase(times: Int) {
+        Fox.timeAccess.extendAccess(times)
     }
 
     private suspend fun consumePurchase(purchase: Purchase) {
@@ -386,12 +442,30 @@ class BillingManager private constructor(
             ConsumeParams
                 .newBuilder()
                 .setPurchaseToken(purchase.purchaseToken)
-                .build()
+                .build(),
         )
         if (consumeResult.billingResult.isOk()) {
             Timber.d("Consume purchase: OK $purchase")
         } else {
             Timber.d("Consume purchase: ${consumeResult.billingResult.debugMessage}")
+        }
+    }
+
+    private fun logConsumablePurchaseEvent(purchase: Purchase) {
+        mIapProductMap[purchase.products[0]]?.let { product ->
+            val purchaseTracking = PurchaseTracking(
+                productId = product.productId,
+                price = (product.priceAmountMicros() ?: 0).times(purchase.quantity),
+                currencyCode = product.priceCurrencyCode().toString(),
+                contentType = product.productType.contentType(),
+                periods = product.periods,
+                orderId = purchase.orderId,
+                signature = purchase.signature,
+                purchaseToken = purchase.purchaseToken,
+                purchaseTime = purchase.purchaseTime,
+                adjustTrackingId = product.adjustTrackingId
+            )
+            trackingManager.logPurchaseEvent(purchaseTracking)
         }
     }
 
@@ -407,7 +481,7 @@ class BillingManager private constructor(
         purchase.purchaseToken,
         purchase.signature,
         purchase.products[0],
-        purchase.accountIdentifiers
+        purchase.accountIdentifiers,
     )
 
     private fun launchBillingFlow(activity: Activity, params: BillingFlowParams) {
@@ -433,7 +507,7 @@ class BillingManager private constructor(
                 signature = purchase.signature,
                 purchaseToken = purchase.purchaseToken,
                 purchaseTime = purchase.purchaseTime,
-                adjustTrackingId = product.adjustTrackingId
+                adjustTrackingId = product.adjustTrackingId,
             )
             trackingManager.logPurchaseEvent(purchaseTracking)
         }
@@ -447,31 +521,33 @@ class BillingManager private constructor(
 
     private fun BillingResult.isRecoverableError(): Boolean = this.responseCode in setOf(
         BillingClient.BillingResponseCode.ERROR,
-        BillingClient.BillingResponseCode.SERVICE_DISCONNECTED
+        BillingClient.BillingResponseCode.SERVICE_DISCONNECTED,
     )
 
     private fun BillingResult.isNonrecoverableError(): Boolean = this.responseCode in setOf(
         BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
         BillingClient.BillingResponseCode.BILLING_UNAVAILABLE,
-        BillingClient.BillingResponseCode.DEVELOPER_ERROR
+        BillingClient.BillingResponseCode.DEVELOPER_ERROR,
     )
 
     private fun BillingResult.isTerribleFailure(): Boolean = this.responseCode in setOf(
         BillingClient.BillingResponseCode.ITEM_UNAVAILABLE,
         BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED,
         BillingClient.BillingResponseCode.ITEM_NOT_OWNED,
-        BillingClient.BillingResponseCode.USER_CANCELED
+        BillingClient.BillingResponseCode.USER_CANCELED,
     )
 
-    private fun Purchase.isPurchased(): Boolean = this.purchaseState == Purchase.PurchaseState.PURCHASED
+    private fun Purchase.isPurchased(): Boolean =
+        this.purchaseState == Purchase.PurchaseState.PURCHASED
 
     private fun Purchase.isPending(): Boolean = this.purchaseState == Purchase.PurchaseState.PENDING
 
-    private fun IAPProduct.isProductReady(): Boolean = mIapProductMap.contains(this.productId) && this.productDetails != null
+    private fun IAPProduct.isProductReady(): Boolean =
+        mIapProductMap.contains(this.productId) && this.productDetails != null
 
     private fun <T : Any, U : Any> List<T>.joinBy(
         collection: List<U>,
-        filter: (Pair<T, U>) -> Boolean
+        filter: (Pair<T, U>) -> Boolean,
     ): List<Pair<T, U?>> = map { t ->
         val filtered = collection.firstOrNull { filter(Pair(t, it)) }
         Pair(t, filtered)
@@ -520,7 +596,7 @@ class BillingManager private constructor(
         fun taskExecutionRetryPolicy(
             billingClient: BillingClient,
             listener: BillingClientStateListener,
-            task: () -> Unit
+            task: () -> Unit,
         ) {
             val scope = CoroutineScope(Job() + Dispatchers.Default)
             scope.launch {
@@ -550,13 +626,13 @@ class BillingManager private constructor(
         internal fun initialize(
             applicationContext: Context,
             trackingManager: ITrackingManager,
-            premiumManager: IPremiumManager
+            premiumManager: IPremiumManager,
         ): BillingManager {
             if (instance != null) throw AssertionError("You already initialized me")
             return BillingManager(
                 applicationContext,
                 trackingManager,
-                premiumManager
+                premiumManager,
             ).also { instance = it }
         }
     }

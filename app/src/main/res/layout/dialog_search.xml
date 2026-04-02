@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/transparent">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="@dimen/dimen_24"
+        app:cardBackgroundColor="@color/neutral13"
+        app:cardCornerRadius="@dimen/dimen_16"
+        app:cardElevation="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/dimen_40"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/googlesans_bold"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/dimen_16"
+                    android:text="@string/what_do_you_want_to_search"
+                    android:textAlignment="center"
+                    android:textColor="@color/neutral1"
+                    android:textSize="@dimen/dimen_18"
+                    tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/dimen_16"
+                    android:paddingTop="@dimen/dimen_24"
+                    android:paddingBottom="@dimen/dimen_40">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSearchStamp"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_48"
+                        android:layout_marginTop="@dimen/dimen_12"
+                        android:fontFamily="@font/googlesans_bold"
+                        android:includeFontPadding="false"
+                        android:insetTop="@dimen/dimen_0"
+                        android:insetBottom="@dimen/dimen_0"
+                        android:letterSpacing="0"
+                        android:text="@string/search_stamp"
+                        android:textAllCaps="false"
+                        android:textColor="@color/coin10"
+                        android:textSize="@dimen/dimen_14"
+                        app:backgroundTint="@color/coin2"
+                        app:cornerRadius="@dimen/dimen_6"
+                        app:icon="@drawable/ic_search_stamp"
+                        app:iconGravity="textStart"
+                        app:iconPadding="@dimen/dimen_8"
+                        app:iconTint="@color/coin10"
+                        app:layout_constraintTop_toBottomOf="@id/btnSearchCoin"
+                        tools:ignore="SpUsage,TextContrastCheck,VisualLintButtonSize,TextSizeCheck" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSearchCoin"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_48"
+                        android:fontFamily="@font/googlesans_bold"
+                        android:includeFontPadding="false"
+                        android:insetTop="@dimen/dimen_0"
+                        android:insetBottom="@dimen/dimen_0"
+                        android:letterSpacing="0"
+                        android:text="@string/search_coin"
+                        android:textAllCaps="false"
+                        android:textColor="@color/coin10"
+                        android:textSize="@dimen/dimen_14"
+                        app:backgroundTint="@color/coin5"
+                        app:cornerRadius="@dimen/dimen_6"
+                        app:icon="@drawable/ic_search_coin"
+                        app:iconGravity="textStart"
+                        app:iconPadding="@dimen/dimen_8"
+                        app:iconTint="@color/coin10"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SpUsage,TextContrastCheck,VisualLintButtonSize,TextSizeCheck" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

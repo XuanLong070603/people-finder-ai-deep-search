@@ -21,7 +21,7 @@ import fxc.dev.common.premium
 import fxc.dev.fox_ads.ads
 import kotlin.system.exitProcess
 
-class ExitDialog (private val activity: ComponentActivity) : Dialog(activity) {
+class ExitDialog(private val activity: ComponentActivity) : Dialog(activity) {
     private lateinit var binding: DialogExitBinding
 
     private var lastTimeLoadNativeAd = 0L
@@ -38,7 +38,7 @@ class ExitDialog (private val activity: ComponentActivity) : Dialog(activity) {
 
     override fun onStart() {
         super.onStart()
-        if (!Fox.premium.isSubscribed()) {
+        if (!Fox.premium.isSubscribed() && !Fox.premium.isSubscribedAds()) {
             loadNativeAd(NativeAdIdUtils.hasMediaId)
             binding.viewNativeAd.visible()
         } else {

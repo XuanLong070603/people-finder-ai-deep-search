@@ -6,8 +6,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import fxc.dev.core.domain.model.Collection
-import fxc.dev.core.domain.model.CollectionCoin
+import fxc.dev.core.domain.model.coin.CollectionCoin
+import fxc.dev.core.domain.model.coin.Collection
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -31,7 +31,7 @@ interface CoinDao {
     suspend fun getCollectionById(collectionId: Long): Collection?
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun insertCollection(collection: Collection)
+    suspend fun insertCollection(collection: Collection) : Long
 
     @Update
     suspend fun updateCollection(collection: Collection)

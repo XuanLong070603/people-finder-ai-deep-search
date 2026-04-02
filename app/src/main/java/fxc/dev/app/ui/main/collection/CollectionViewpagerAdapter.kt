@@ -2,8 +2,8 @@ package fxc.dev.app.ui.main.collection
 
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import fxc.dev.app.ui.main.collection.history.HistoryFragment
 import fxc.dev.app.ui.main.collection.my_collection.MyCollectionFragment
+import fxc.dev.app.ui.main.collection.stamp_collection.StampCollectionFragment
 import kotlin.to
 
 class CollectionViewpagerAdapter(
@@ -12,7 +12,7 @@ class CollectionViewpagerAdapter(
 
     private val fragmentsCreators: Map<Int, () -> Fragment> = mapOf(
         MY_COLLECTION to { MyCollectionFragment() },
-        HISTORY to { HistoryFragment() },
+        STAMP_COLLECTION to { StampCollectionFragment() },
     )
 
     override fun getItemCount() = fragmentsCreators.size
@@ -23,6 +23,6 @@ class CollectionViewpagerAdapter(
 
     companion object {
         private const val MY_COLLECTION = 0
-        private const val HISTORY = 1
+        private const val STAMP_COLLECTION = 1
     }
 }

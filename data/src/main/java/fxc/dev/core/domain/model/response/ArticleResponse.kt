@@ -1,7 +1,7 @@
 package fxc.dev.core.domain.model.response
 
 import com.google.gson.annotations.SerializedName
-import fxc.dev.core.domain.model.Article
+import fxc.dev.core.domain.model.article.Article
 
 data class ArticleResponse(
     @SerializedName("data")

@@ -14,6 +14,7 @@ import androidx.core.graphics.Insets
 import androidx.core.view.isVisible
 import androidx.lifecycle.asLiveData
 import dagger.hilt.android.AndroidEntryPoint
+import fxc.dev.app.BuildConfig
 import fxc.dev.app.R
 import fxc.dev.app.databinding.ActivityMainBinding
 import fxc.dev.app.extensions.fadeStartActivity
@@ -23,13 +24,25 @@ import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.extensions.showMessageConfirm
 import fxc.dev.app.extensions.visible
 import fxc.dev.app.ui.base.BaseActivity
-import fxc.dev.app.ui.scan.ScanActivity
-import fxc.dev.app.ui.search.SearchActivity
+import fxc.dev.app.ui.metal.MetalActivity
+import fxc.dev.app.ui.scan.ScanCoinActivity
+import fxc.dev.app.ui.scan.ScanEverythingActivity
+import fxc.dev.app.ui.scan.ScanObject
+import fxc.dev.app.ui.scan.ScanStampActivity
 import fxc.dev.app.ui.setting.SettingActivity
 import fxc.dev.app.ui.subscription.SubscriptionActivity
-import fxc.dev.app.ui.tip.TipActivity
+import fxc.dev.app.ui.tip.TipCoinActivity
+import fxc.dev.app.ui.tip.TipStampActivity
 import fxc.dev.app.utils.AppPref
+import fxc.dev.app.utils.DeviceUtils
+import fxc.dev.app.utils.helper.IapPriceResolver
 import fxc.dev.app.widgets.dialog.ExitDialog
+import fxc.dev.app.widgets.dialog.ScanDialog
+import fxc.dev.common.utils.inAppUpdate.checkInAppUpdate
+import fxc.dev.common.Fox
+import fxc.dev.core.domain.model.request.UpdateDeviceAppRequest
+import fxc.dev.fox_billing.billing
+import fxc.dev.fox_tracking.entity.PurchaseTracking
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
@@ -40,7 +53,9 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
-            showNextScreen()
+            pendingScanObject?.let {
+                showNextScreen(it)
+            }
         } else {
             showMessageConfirm(
                 getString(R.string.rationale_camera), listenerYes = {
@@ -57,15 +72,21 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
     private val requestPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted -> }
 
+    private var pendingScanObject: ScanObject? = null
+
+    private val billingManager by lazy { Fox.billing }
+
     override fun setupViewBinding(inflater: LayoutInflater) = ActivityMainBinding.inflate(inflater)
 
     override fun init(savedInstanceState: Bundle?) {
         onBackPressedDispatcher.addCallback(this) {
             ExitDialog(this@MainActivity).show()
         }
+        checkInAppUpdate()
         initView()
         initListener()
         bindVM()
+        postDeviceId()
         askNotificationPermission()
     }
 
@@ -84,13 +105,15 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
 
     private fun initListener() {
         binding.ivPremium.safeClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java))
+            showSaleOffInApp(
+                applyExtra = {
+                    it.putExtra(SubscriptionActivity.IS_OPEN_FUNCTION, false)
+                }
+            )
         }
 
         binding.btnSearch.safeClickListener {
-            showInterstitialAd {
-                startActivity(Intent(this, SearchActivity::class.java))
-            }
+            showSearchDialog()
         }
 
         binding.btnSetting.safeClickListener {
@@ -100,7 +123,7 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
         }
 
         binding.btnScan.safeClickListener {
-            checkPermissionScan()
+            ScanDialog(this).show()
         }
 
         binding.bottomNavView.setOnItemSelectedListener {
@@ -134,22 +157,27 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
         }
     }
 
-    fun checkPermissionScan() {
+    fun checkPermissionScan(scanObject: ScanObject) {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
             == PackageManager.PERMISSION_GRANTED
         ) {
-            showNextScreen()
+            showNextScreen(scanObject)
         } else {
+            pendingScanObject = scanObject
             cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
     }
 
-    private fun showNextScreen() {
+    private fun showNextScreen(scanObject: ScanObject) {
         if (viewModel.isSubscribed || AppPref.isFirstContainAdClick) {
             fadeStartActivity(
                 Intent(
                     this,
-                    ScanActivity::class.java
+                    when (scanObject) {
+                        ScanObject.COIN -> ScanCoinActivity::class.java
+                        ScanObject.STAMP -> ScanStampActivity::class.java
+                        ScanObject.EVERYTHING -> ScanEverythingActivity::class.java
+                    }
                 )
             )
             AppPref.isFirstContainAdClick = false
@@ -158,15 +186,74 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
                 startActivity(
                     Intent(
                         this,
-                        TipActivity::class.java
+                        when (scanObject) {
+                            ScanObject.COIN -> TipCoinActivity::class.java
+                            ScanObject.STAMP -> TipStampActivity::class.java
+                            ScanObject.EVERYTHING -> ScanEverythingActivity::class.java
+                        }
                     )
                 )
             }
         }
     }
 
-    fun goToCollection(){
+    fun goToCollection() {
         binding.bottomNavView.selectedItemId = R.id.itemCoinCollection
+    }
+
+    fun goToMetalDetector(){
+        startActivity(Intent(this, MetalActivity::class.java).apply {
+            if (viewModel.isShowGuideMetalDetector) {
+                putExtra(MetalActivity.IS_SHOW_GUIDE, true)
+                viewModel.isShowGuideMetalDetector = false
+            }
+        })
+    }
+
+    private fun postDeviceId() {
+        val period = when {
+            viewModel.isSubscribed -> {
+                billingManager
+                    .getHighestPriorityOwnedIapProduct()
+                    ?.periods
+                    ?.value
+                    ?: PurchaseTracking.Periods.ONE_TIME.value
+            }
+
+            viewModel.isSubscribedAds -> {
+                PurchaseTracking.Periods.MINI.value
+            }
+
+            else -> {
+                PurchaseTracking.Periods.FREE.value
+            }
+        }
+
+        viewModel.logDevice(
+            DeviceUtils.getLogDeviceRequest(this, period)
+        ) {
+            if (it.isExistedApp && it.purchaseType != period){
+                val packageAmount = billingManager
+                    .getHighestPriorityOwnedIapProduct()
+                    ?.productId
+                    ?.let { id-> IapPriceResolver.resolveUsd(this, id) }
+                    ?: 0.0
+
+                viewModel.updateLogDevice(
+                    this,
+                    UpdateDeviceAppRequest(
+                        appID = BuildConfig.APPLICATION_ID,
+                        purchaseType = period,
+                        packageAmount = packageAmount
+                    )
+                ){
+                    viewModel.getDeviceIdsUsage(this)
+                }
+            }
+            else{
+                viewModel.getDeviceIdsUsage(this)
+            }
+        }
     }
 
     private fun askNotificationPermission() {

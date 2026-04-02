@@ -62,7 +62,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
             interpolator = DecelerateInterpolator()
         }
 
-        binding.tvAds.isVisible = !viewModel.isSubscribed
+        binding.tvAds.isVisible = !viewModel.isSubscribed && !viewModel.isSubscribedAds
 
         MainApplication.instance.isFetchedRemoteConfig.asLiveData().observe(this) { isFetched ->
             isFetchedRemoteConfig = isFetched
@@ -74,7 +74,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
     override fun onResume() {
         super.onResume()
         if (!isAwaitingConsent) {
-            if (viewModel.isSubscribed) {
+            if (viewModel.isSubscribed && !viewModel.isSubscribedAds) {
                 goToMain()
             } else {
                 createTimer()
@@ -115,7 +115,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
     }
 
     private fun gatherConsentIfNeeded(onCompleted: () -> Unit) {
-        if (viewModel.isSubscribed) {
+        if (viewModel.isSubscribed && !viewModel.isSubscribedAds) {
             onCompleted()
         } else {
             isAwaitingConsent = true
@@ -154,6 +154,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
                             isStopTimer = false
                             createTimer()
                         }
+                    }
+
+                    viewModel.isSubscribedAds -> {
+                        goToMain()
                     }
 
                     Fox.ads.openInterstitialHighAdUtils.isLoadFail() && Fox.ads.openInterstitialMediumAdUtils.isLoadFail() -> {
@@ -209,7 +213,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
         countDownTimer = null
     }
 
-    private fun preloadAds(){
+    private fun preloadAds() {
+        Fox.ads.preloadNativeAd(NativeAdIdUtils.hasMediaId)
+
         val nativeLanguage2FAds = listOf(
             createNative2FAd(Native2FType.NATIVE_2F, NativeAdIdUtils.languageHighId, true),
             createNative2FAd(Native2FType.NATIVE_MF, NativeAdIdUtils.languageMediumId),

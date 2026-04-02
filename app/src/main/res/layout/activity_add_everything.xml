@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/dimen_16"
+        android:paddingTop="@dimen/dimen_16"
+        android:paddingBottom="@dimen/dimen_24"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_16"
+            android:fontFamily="@font/georgiapro_semibold"
+            android:text="@string/your_result"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/dimen_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            android:fontFamily="@font/poppins_semibold"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_left"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpUsage,TouchTargetSizeCheck,ImageContrastCheck" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/llLoading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_24"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/viewNativeAd"
+        app:layout_constraintTop_toBottomOf="@id/cstTitle">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            app:indicatorColor="@color/colorPrimary"
+            app:indicatorSize="@dimen/dimen_67"
+            app:trackColor="@color/neutral11"
+            app:trackThickness="@dimen/dimen_8" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_26"
+            android:fontFamily="@font/inter_bold"
+            android:includeFontPadding="false"
+            android:paddingHorizontal="@dimen/dimen_18"
+            android:text="@string/loading_dot"
+            android:textAlignment="center"
+            android:textColor="@color/neutral1"
+            android:textSize="@dimen/dimen_22"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_9"
+            android:fontFamily="@font/inter_regular"
+            android:includeFontPadding="false"
+            android:paddingHorizontal="@dimen/dimen_18"
+            android:text="@string/just_a_moment_we_re_getting_things_ready_for_you"
+            android:textAlignment="center"
+            android:textColor="@color/neutral1"
+            android:textSize="@dimen/dimen_16"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cstFront"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_0"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:background="@drawable/bg_card_26"
+        app:cardCornerRadius="@dimen/dimen_12"
+        android:elevation="@dimen/dimen_0"
+        app:cardBackgroundColor="@color/transparent"
+        app:layout_constraintBottom_toTopOf="@id/btnScan"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toBottomOf="@id/cstTitle"
+        app:layout_constraintVertical_bias="0">
+
+        <ImageView
+            android:id="@+id/img"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            tools:ignore="ImageContrastCheck"
+            tools:src="@drawable/img_stamp_sample" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnScan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginBottom="@dimen/dimen_20"
+        android:fontFamily="@font/inter_semibold"
+        android:includeFontPadding="false"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:letterSpacing="0"
+        android:text="@string/scan"
+        android:textAllCaps="false"
+        android:textColor="@color/coin10"
+        app:backgroundTint="@color/coin5"
+        app:cornerRadius="@dimen/dimen_6"
+        app:icon="@drawable/ic_coin_identifier"
+        app:iconGravity="textStart"
+        app:iconTint="@color/coin10"
+        app:layout_constraintBottom_toTopOf="@id/viewNativeAd"
+        tools:ignore="VisualLintButtonSize" />
+
+    <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
+        android:id="@+id/viewNativeAd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:native_ad_layout="@layout/layout_large_native_ads" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

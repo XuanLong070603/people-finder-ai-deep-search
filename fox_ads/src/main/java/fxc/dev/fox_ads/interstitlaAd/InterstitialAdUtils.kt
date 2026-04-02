@@ -56,6 +56,11 @@ class InterstitialAdUtils internal constructor(
                 return
             }
 
+            mAdIsLoading -> {
+                logTag("Interstitial ad is loading.")
+                return
+            }
+
             !appAllowShowAd -> {
                 logTag("App not allow to show ad.")
                 return
@@ -68,6 +73,8 @@ class InterstitialAdUtils internal constructor(
         }
 
         isLoadFailed = false
+
+        mAdIsLoading = true
 
         inc(InterstitialLogType.LOADED)
 
@@ -108,7 +115,7 @@ class InterstitialAdUtils internal constructor(
                     mInterstitialAd = interstitialAd
                     mInterstitialAd?.setImmersiveMode(true)
                     mInterstitialAd?.trackAdRevenueOnPaid(trackingManager)
-                    mAdIsLoading = true
+                    mAdIsLoading = false
                 }
             },
         )

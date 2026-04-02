@@ -9,7 +9,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import fxc.dev.app.databinding.ItemArticleBinding
 import fxc.dev.app.extensions.safeClickListener
-import fxc.dev.core.domain.model.Article
+import fxc.dev.core.domain.model.article.Article
 
 class ArticleAdapter(
     private val onItemClick: (Article) -> Unit

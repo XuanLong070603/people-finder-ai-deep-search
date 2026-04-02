@@ -26,7 +26,7 @@ abstract class Native2FFragment<B : ViewBinding, T : BaseViewModel> : BaseFragme
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.hasPurchased.asLiveData().observe(viewLifecycleOwner) { isSubscribed ->
-            getNativeAdContainer().isVisible = !isSubscribed
+            getNativeAdContainer().isVisible = !isSubscribed && !viewModel.isSubscribedAds
         }
         configNativeAd()
     }

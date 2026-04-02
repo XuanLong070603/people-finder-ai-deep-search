@@ -13,9 +13,9 @@ import androidx.recyclerview.widget.RecyclerView
 import fxc.dev.app.R
 import fxc.dev.app.databinding.ItemMyCollectionBinding
 import fxc.dev.app.extensions.invisible
-import fxc.dev.app.extensions.loadImage
+import fxc.dev.app.extensions.loadCircleImage
 import fxc.dev.app.extensions.visible
-import fxc.dev.core.domain.model.Collection
+import fxc.dev.core.domain.model.coin.Collection
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -82,7 +82,7 @@ class MyCollectionAdapter(
             urls.take(4).forEachIndexed { index, url ->
                 targets[index].apply {
                     visible()
-                    loadImage(url)
+                    loadCircleImage(url)
                 }
             }
 
@@ -128,6 +128,6 @@ class MyCollectionAdapter(
             onDeleteClick.invoke(collection)
         }
 
-        popupWindow.showAsDropDown(binding.btnMore, -400, -400)
+        popupWindow.showAsDropDown(binding.btnMore, -350, -50)
     }
 }

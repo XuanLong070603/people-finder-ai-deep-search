@@ -14,6 +14,7 @@ import fxc.dev.app.extensions.openWebPage
 import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.extensions.shareMyAppStore
 import fxc.dev.app.ui.base.BaseActivity
+import fxc.dev.app.ui.history.HistoryActivity
 import fxc.dev.app.ui.language.LanguageActivity
 import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.app.utils.NativeAdIdUtils
@@ -46,8 +47,16 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, SettingVM>() {
             }
         }
 
+        binding.llHistory.safeClickListener {
+            showInterstitialAd {
+                startActivity(Intent(this, HistoryActivity::class.java))
+            }
+        }
+
         binding.lPremium.root.safeClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java))
+            startActivity(Intent(this, SubscriptionActivity::class.java).apply {
+                putExtra(SubscriptionActivity.IS_OPEN_FUNCTION, false)
+            })
         }
 
         binding.llLanguage.safeClickListener {
@@ -75,7 +84,7 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, SettingVM>() {
 
     private fun bindVM() {
         viewModel.hasPurchased.asLiveData().observe(this) {
-            binding.viewNativeAd.isVisible = !it
+            binding.viewNativeAd.isVisible = !it && !viewModel.isSubscribedAds
             binding.lPremium.root.isVisible = !it
         }
     }

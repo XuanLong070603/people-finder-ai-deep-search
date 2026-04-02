@@ -31,9 +31,12 @@
 
     <!-- In app -->
     <string name="billing_sub_week" translatable="false">com.ledkeyboard.weekly</string>
-    <string name="billing_sub_month" translatable="false">monthly</string>
-    <string name="billing_sub_year" translatable="false">com.led.yearly</string>
-    <string name="billing_inapp_onetime" translatable="false">test1</string>
+    <!--    -->
+    <string name="billing_sub_year" translatable="false">test.year.trial</string>
+    <!--    -->
+    <string name="billing_sub_sale_off" translatable="false">com.led.yearlytest</string>
+    <!--    -->
+    <string name="billing_sub_mini_scan_pack" translatable="false">com.rockmusic.test.inappprodcut</string>
 
     <string name="privacy_policy_url" translatable="false">https://mobiletoolpro.org/coinidentifyer/privacy/</string>
     <string name="term_of_use_url" translatable="false">https://mobiletoolpro.org/coinidentifyer/terms/</string>

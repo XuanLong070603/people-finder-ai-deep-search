@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
-import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import fxc.dev.app.R
 import fxc.dev.app.databinding.FragmentCollectionBinding
@@ -31,33 +31,32 @@ class CollectionFragment : BaseFragment<FragmentCollectionBinding, CollectionVM>
     }
 
     private fun initView() {
-        binding.tlCollection.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab?) {
-                binding.vpCollection.currentItem = tab?.position ?: 0
-            }
-
-            override fun onTabUnselected(tab: TabLayout.Tab?) {
-            }
-
-            override fun onTabReselected(tab: TabLayout.Tab?) {
-            }
-
-        })
-    }
-
-    private fun initListener() {
         binding.vpCollection.apply {
             adapter = pagerAdapter
             offscreenPageLimit = 2
             isUserInputEnabled = false
         }
 
+        TabLayoutMediator(binding.tlCollection, binding.vpCollection) { tab, position ->
+            tab.text = when (position) {
+                0 -> getString(R.string.coin_collection)
+                1 -> getString(R.string.stamp_collection)
+                else -> null
+            }
+        }.attach()
+    }
+
+    private fun initListener() {
         val tabStrip = binding.tlCollection.getChildAt(0) as ViewGroup
-        for (i in 0 until binding.tlCollection.tabCount) {
-            (tabStrip.getChildAt(i).layoutParams as ViewGroup.MarginLayoutParams).apply {
-                if (i != binding.tlCollection.tabCount - 1) rightMargin =
-                    resources.getDimensionPixelSize(R.dimen.dimen_16)
-                tabStrip.getChildAt(i).layoutParams = this
+        binding.tlCollection.post {
+            for (i in 0 until binding.tlCollection.tabCount) {
+                val tabView = tabStrip.getChildAt(i)
+                (tabView.layoutParams as? ViewGroup.MarginLayoutParams)?.apply {
+                    if (i != binding.tlCollection.tabCount - 1) {
+                        rightMargin = resources.getDimensionPixelSize(R.dimen.dimen_16)
+                    }
+                    tabView.layoutParams = this
+                }
             }
         }
     }

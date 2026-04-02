@@ -20,5 +20,5 @@ open class BaseAdUtils internal constructor(
         get() = trackingManager.getFirebaseConstants()
 
     internal val appAllowShowAd: Boolean
-        get() = !premiumManager.isSubscribed()
+        get() = !premiumManager.isSubscribed() && !premiumManager.isSubscribedAds()
 }

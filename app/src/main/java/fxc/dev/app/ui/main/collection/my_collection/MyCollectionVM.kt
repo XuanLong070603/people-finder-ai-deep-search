@@ -4,8 +4,8 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fxc.dev.app.ui.base.BaseViewModel
 import fxc.dev.app.utils.state.LocalState
-import fxc.dev.core.domain.model.Collection
-import fxc.dev.core.domain.model.CollectionCoin
+import fxc.dev.core.domain.model.coin.Collection
+import fxc.dev.core.domain.model.coin.CollectionCoin
 import fxc.dev.core.domain.repository.LocalRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,7 +22,7 @@ import javax.inject.Inject
 @HiltViewModel
 class MyCollectionVM @Inject constructor(
     private val localRepository: LocalRepository
-) : BaseViewModel(){
+) : BaseViewModel() {
     private val _coinCollectionState =
         MutableStateFlow<LocalState<List<CollectionWithSelector>>>(LocalState.Init())
 
@@ -73,24 +73,38 @@ class MyCollectionVM @Inject constructor(
     }
 
     fun addCoinCollection(name: String, coins: List<CollectionCoin>) {
-        val coinCollection = Collection(
-            name = name,
-            coins = coins,
-            createdAt = System.currentTimeMillis()
-        )
-
         viewModelScope.launch {
             _insertState.value = null
-            localRepository.insertCollection(coinCollection)
-                .catch {
-                    _insertState.value = false
+
+            try {
+                val newCollection = Collection(
+                    name = name,
+                    coins = emptyList(),
+                    createdAt = System.currentTimeMillis()
+                )
+
+                val insertedId = localRepository
+                    .insertCollection(newCollection)
+                    .first()
+
+                val updatedCoins = coins.map {
+                    it.copy(collectionId = insertedId)
                 }
-                .collect {
-                    _insertState.value = true
-                }
+
+                val updatedCollection = newCollection.copy(
+                    id = insertedId,
+                    coins = updatedCoins
+                )
+
+                localRepository.updateCollection(updatedCollection).first()
+
+                _insertState.value = true
+
+            } catch (_: Exception) {
+                _insertState.value = false
+            }
         }
     }
-
 
     fun addCoinToSelectedCollections(coin: CollectionCoin, onEmpty: () -> Unit = {}) {
         viewModelScope.launch {

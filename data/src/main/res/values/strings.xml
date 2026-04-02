@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="series">Series</string>
+    <string name="catalog_codes">Catalog Codes</string>
+    <string name="themes">Themes</string>
+    <string name="expiry_date">Expiry Date</string>
+    <string name="designers">Designers</string>
+    <string name="printers">Printers</string>
+    <string name="emission">Emission</string>
+    <string name="perforation">Perforation</string>
+    <string name="printing">Printing</string>
+    <string name="paper">Paper</string>
+    <string name="face_value">Face Value</string>
+    <string name="colors">Colors</string>
+    <string name="watermark">Watermark</string>
+    <string name="print_run">Print Run</string>
+    <string name="score">Score</string>
+    <string name="descriptions">Descriptions</string>
+</resources>

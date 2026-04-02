@@ -1,10 +1,10 @@
 package fxc.dev.core.data.source.local.converter
 
 import androidx.room.TypeConverter
-import fxc.dev.core.domain.model.Coin
-import fxc.dev.core.domain.model.CoinDetail
-import fxc.dev.core.domain.model.CollectionCoin
-import fxc.dev.core.domain.model.ScanCoin
+import fxc.dev.core.domain.model.coin.CoinDetail
+import fxc.dev.core.domain.model.coin.Coin
+import fxc.dev.core.domain.model.coin.CollectionCoin
+import fxc.dev.core.domain.model.coin.ScanCoin
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 

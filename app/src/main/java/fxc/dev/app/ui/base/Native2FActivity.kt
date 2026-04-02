@@ -28,7 +28,8 @@ abstract class Native2FActivity<B : ViewBinding, T : BaseViewModel> : BaseActivi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         viewModel.hasPurchased.asLiveData().observe(this) {
-            getNativeAdContainer().isVisible = !it && shouldShowNativeAd()
+            getNativeAdContainer().isVisible =
+                !it && shouldShowNativeAd() && !viewModel.isSubscribedAds
         }
     }
 

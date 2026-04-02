@@ -2,6 +2,7 @@ package fxc.dev.fox_ads
 
 import android.app.Activity
 import android.app.Application
+import android.app.ActivityManager
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -218,17 +219,29 @@ class AdsManager private constructor(
             MobileAds.initialize(application)
 
             withContext(Dispatchers.Main) {
-                // Load an ad on the main thread.
+                val activityManager = application.getSystemService(ActivityManager::class.java)
+                val isLowRamDevice = activityManager?.isLowRamDevice == true
+
+                // Load ads on the main thread, but avoid a burst of concurrent loads on weak devices.
                 openInterstitialHighAdUtils.loadAd()
+
                 launch {
-                    delay(0.5.seconds)
+                    delay(if (isLowRamDevice) 2.seconds else 0.75.seconds)
                     openInterstitialMediumAdUtils.loadAd()
-                    delay(1.seconds)
+
+                    delay(if (isLowRamDevice) 3.seconds else 1.seconds)
                     openInterstitialAdUtils.loadAd()
+
+                    delay(if (isLowRamDevice) 3.seconds else 0.75.seconds)
+                    interstitialAdUtils.loadAd()
+
+                    delay(if (isLowRamDevice) 3.seconds else 0.75.seconds)
+                    backwardInterstitialAdUtils.loadAd()
+
+                    // Background/open ad is optional; load last to minimize memory spike.
+                    delay(if (isLowRamDevice) 3.seconds else 1.seconds)
+                    backgroundInterstitialAdUtils.loadAd()
                 }
-                interstitialAdUtils.loadAd()
-                backwardInterstitialAdUtils.loadAd()
-                backgroundInterstitialAdUtils.loadAd()
             }
         }
     }

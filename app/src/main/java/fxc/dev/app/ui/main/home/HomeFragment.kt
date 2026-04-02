@@ -1,7 +1,6 @@
 package fxc.dev.app.ui.main.home
 
 import android.content.Intent
-import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -18,6 +17,7 @@ import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.ui.article.ArticleActivity
 import fxc.dev.app.ui.base.BaseFragment
 import fxc.dev.app.ui.main.MainActivity
+import fxc.dev.app.ui.scan.ScanObject
 import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.state.LocalState
@@ -80,11 +80,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeVM>() {
 
     private fun initListener() {
         binding.btnIdentify.safeClickListener {
-            (activity as? MainActivity)?.checkPermissionScan()
+            (activity as? MainActivity)?.checkPermissionScan(ScanObject.COIN)
         }
 
         binding.lPremium.root.safeClickListener {
-            startActivity(Intent(requireActivity(), SubscriptionActivity::class.java))
+            showSaleOffInApp(
+                applyExtra = {
+                    it.putExtra(SubscriptionActivity.IS_OPEN_FUNCTION, false)
+                }
+            )
         }
 
         binding.tvArticle.safeClickListener {
@@ -123,7 +127,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeVM>() {
                     else -> {}
                 }
 
-                binding.viewNativeAd.isVisible = !hasPurchased
+                binding.viewNativeAd.isVisible = !hasPurchased && !viewModel.isSubscribedAds
 
                 binding.lPremium.root.isVisible = !hasPurchased
             }

@@ -30,7 +30,7 @@ abstract class MultiNative2FFragment<B : ViewBinding, T : BaseViewModel> : BaseF
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.hasPurchased.asLiveData().observe(viewLifecycleOwner) { isSubscribed ->
-            getNativeAdContainer().isVisible = !isSubscribed && shouldShowNativeAd()
+            getNativeAdContainer().isVisible = !isSubscribed && shouldShowNativeAd() && !viewModel.isSubscribedAds
         }
     }
 

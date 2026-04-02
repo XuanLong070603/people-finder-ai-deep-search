@@ -12,7 +12,7 @@ import fxc.dev.app.extensions.openWebPage
 import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.utils.NativeAdIdUtils
-import fxc.dev.core.domain.model.Pricing
+import fxc.dev.core.domain.model.coin.Pricing
 
 @AndroidEntryPoint
 class SaleOfferActivity : BaseActivity<ActivitySaleOfferBinding, SaleOfferVM>() {
@@ -60,7 +60,7 @@ class SaleOfferActivity : BaseActivity<ActivitySaleOfferBinding, SaleOfferVM>() 
 
     private fun bindVM() {
         viewModel.hasPurchased.asLiveData().observe(this) {
-            binding.viewNativeAd.isVisible = !it
+            binding.viewNativeAd.isVisible = !it && !viewModel.isSubscribedAds
         }
     }
 

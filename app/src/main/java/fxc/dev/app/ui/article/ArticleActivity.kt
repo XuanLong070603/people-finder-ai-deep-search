@@ -61,7 +61,7 @@ class ArticleActivity : BaseActivity<ActivityArticlesBinding, ArticleVM>() {
         }
 
         viewModel.hasPurchased.asLiveData().observe(this) {
-            binding.viewNativeAd.isVisible = !it
+            binding.viewNativeAd.isVisible = !it && !viewModel.isSubscribedAds
         }
     }
 }

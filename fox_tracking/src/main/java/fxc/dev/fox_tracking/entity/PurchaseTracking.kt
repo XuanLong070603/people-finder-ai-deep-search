@@ -52,6 +52,8 @@ data class PurchaseTracking(
         /**
          * Represents a one-time purchase period.
          */
-        ONE_TIME("one-time")
+        ONE_TIME("one-time"),
+        MINI("mini"),
+        FREE("free")
     }
 }

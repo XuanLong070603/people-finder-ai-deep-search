@@ -17,7 +17,7 @@ abstract class ListNativeAdFragment<B : ViewBinding, T : BaseViewModel> : BaseFr
 
     protected val nativeAdsFlow by lazy {
         adLoader.nativeAdsFlow.combine(Fox.premium.getSubscribedStateFlow()) { ads, isSubscribed ->
-            if (isSubscribed) emptyList() else ads
+            if (isSubscribed && viewModel.isSubscribedAds) emptyList() else ads
         }
     }
 

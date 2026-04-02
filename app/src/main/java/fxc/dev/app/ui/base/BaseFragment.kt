@@ -1,6 +1,7 @@
 package fxc.dev.app.ui.base
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -223,5 +224,9 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
 
     fun showWarningLeaving(callback: (() -> Unit)?) {
         (activity as BaseActivity<*, *>).showWarningLeaving(callback)
+    }
+
+    fun showSaleOffInApp(applyExtra: ((Intent) -> Unit)? = null, callback: (() -> Unit)? = null) {
+        (activity as? BaseActivity<*, *>)?.showSaleOffInApp(applyExtra, callback)
     }
 }

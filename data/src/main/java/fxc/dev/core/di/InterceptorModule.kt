@@ -21,6 +21,13 @@ object InterceptorModule {
 
     @Provides
     @Singleton
+    @Named("StampDecryptInterceptor")
+    fun provideStampDecryptInterceptor(
+        @Named("StampAES") aesDecrypt: AESDecrypt
+    ): DecryptInterceptor = DecryptInterceptor(aesDecrypt)
+
+    @Provides
+    @Singleton
     @Named("ScanDecryptInterceptor")
     fun provideScanDecryptInterceptor(
         @Named("ScanAES") aesDecrypt: AESDecrypt

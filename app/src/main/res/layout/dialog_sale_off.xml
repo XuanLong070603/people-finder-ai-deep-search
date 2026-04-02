@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_sale_off" />
+
+    <ImageView
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="@dimen/dimen_0"
+        android:layout_marginTop="@dimen/dimen_108"
+        android:importantForAccessibility="no"
+        android:src="@drawable/img_sale_off"
+        app:layout_constraintBottom_toTopOf="@id/mcvCount"
+        app:layout_constraintDimensionRatio="563:504"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/mcvCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_68"
+        android:layout_marginBottom="@dimen/dimen_36"
+        app:cardBackgroundColor="@color/transparent"
+        app:cardCornerRadius="@dimen/dimen_14"
+        app:cardElevation="@dimen/dimen_0"
+        app:layout_constraintBottom_toTopOf="@id/cstPrice"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@android:color/white"
+        app:strokeWidth="@dimen/dimen_4">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/dimen_10">
+
+            <TextView
+                android:id="@+id/tvHour"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_extrabold"
+                android:includeFontPadding="false"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/dimen_34"
+                tools:ignore="SpUsage"
+                tools:text="00" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_8"
+                android:fontFamily="@font/poppins_extrabold"
+                android:includeFontPadding="false"
+                android:text="@string/two_dot"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/dimen_34"
+                tools:ignore="SpUsage" />
+
+            <TextView
+                android:id="@+id/tvMin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_extrabold"
+                android:includeFontPadding="false"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/dimen_34"
+                tools:ignore="SpUsage"
+                tools:text="00" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/dimen_8"
+                android:fontFamily="@font/poppins_extrabold"
+                android:includeFontPadding="false"
+                android:text="@string/two_dot"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/dimen_34"
+                tools:ignore="SpUsage" />
+
+            <TextView
+                android:id="@+id/tvSec"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_extrabold"
+                android:includeFontPadding="false"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/dimen_34"
+                tools:ignore="SpUsage"
+                tools:text="00" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstPrice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_20"
+        android:layout_marginBottom="@dimen/dimen_10"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/tvDesc">
+
+        <androidx.constraintlayout.helper.widget.Flow
+            android:id="@+id/flow"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="tvJust,tvPrice,tvPriceSale"
+            app:flow_horizontalGap="@dimen/dimen_4"
+            app:flow_horizontalStyle="packed"
+            app:flow_wrapMode="chain"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvJust"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_bold"
+            android:includeFontPadding="false"
+            android:text="@string/just"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/dimen_16"
+            tools:ignore="SpUsage,TextSizeCheck" />
+
+        <TextView
+            android:id="@+id/tvPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dimen_4"
+            android:fontFamily="@font/inter_medium"
+            android:includeFontPadding="false"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/dimen_16"
+            tools:ignore="SpUsage,TextSizeCheck"
+            tools:text="đ209.000" />
+
+        <TextView
+            android:id="@+id/tvPriceSale"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_bold"
+            android:includeFontPadding="false"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/dimen_16"
+            tools:ignore="SpUsage,TextSizeCheck"
+            tools:text="đ109.000 / week" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/tvDesc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_20"
+        android:layout_marginBottom="@dimen/dimen_10"
+        android:fontFamily="@font/inter_regular"
+        android:includeFontPadding="false"
+        android:text="@string/auto_renewable_cancel_anytime"
+        android:textAlignment="center"
+        android:textColor="#B2FFFFFF"
+        android:textSize="@dimen/dimen_14"
+        app:layout_constraintBottom_toTopOf="@id/btnTake"
+        tools:ignore="SpUsage,TextSizeCheck"
+        tools:layout_editor_absoluteX="20dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTake"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_52"
+        android:layout_marginHorizontal="@dimen/dimen_20"
+        android:layout_marginBottom="@dimen/dimen_36"
+        android:background="@drawable/bg_btn_take_deal"
+        android:fontFamily="@font/inter_extra_bold"
+        android:includeFontPadding="false"
+        android:insetTop="@dimen/dimen_0"
+        android:insetBottom="@dimen/dimen_0"
+        android:letterSpacing="0"
+        android:text="@string/take_this_deal"
+        android:textColor="#380707"
+        android:translationZ="@dimen/dimen_19"
+        app:backgroundTint="@null"
+        app:cornerRadius="@dimen/dimen_10"
+        app:layout_constraintBottom_toTopOf="@id/tvMiss"
+        tools:ignore="VisualLintButtonSize" />
+
+    <TextView
+        android:id="@+id/tvMiss"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/dimen_34"
+        android:fontFamily="@font/inter_regular"
+        android:text="@string/i_ll_miss_the_offer"
+        android:textColor="#B2FFFFFF"
+        android:textSize="@dimen/dimen_14"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

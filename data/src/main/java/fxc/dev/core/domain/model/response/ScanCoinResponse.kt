@@ -2,7 +2,7 @@ package fxc.dev.core.domain.model.response
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import fxc.dev.core.domain.model.ScanCoin
+import fxc.dev.core.domain.model.coin.ScanCoin
 import kotlinx.parcelize.Parcelize
 
 @Parcelize

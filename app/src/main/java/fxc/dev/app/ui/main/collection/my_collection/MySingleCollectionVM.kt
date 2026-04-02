@@ -4,8 +4,8 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fxc.dev.app.ui.base.BaseViewModel
 import fxc.dev.app.utils.state.LocalState
-import fxc.dev.core.domain.model.Collection
-import fxc.dev.core.domain.model.CollectionCoin
+import fxc.dev.core.domain.model.coin.Collection
+import fxc.dev.core.domain.model.coin.CollectionCoin
 import fxc.dev.core.domain.repository.LocalRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.collections.filter
-import kotlin.collections.forEach
 import kotlin.let
 import kotlin.text.format
 import kotlin.text.lowercase
@@ -80,7 +79,7 @@ class MySingleCollectionVM @Inject constructor(
 
             val collection = currentState.data
 
-            val newCoins = collection.coins.filter { it.id.toString() != coinId }
+            val newCoins = collection.coins.filter { it.id != coinId }
 
             val updated = collection.copy(coins = newCoins)
 

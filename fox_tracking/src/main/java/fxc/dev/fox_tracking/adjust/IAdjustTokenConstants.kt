@@ -26,6 +26,7 @@ interface IAdjustTokenConstants {
     val MONTHLY_PURCHASED_KEY: String
     val YEARLY_PURCHASED_KEY: String
     val ONETIME_PURCHASED_KEY: String
+    val SALE_OFF_PURCHASED_KEY: String
 
     // Key custom event
     val FIRST_OPEN_ADJUST_KEY: String

@@ -24,8 +24,8 @@ import fxc.dev.app.ui.main.collection.my_collection.CollectionWithSelector
 import fxc.dev.app.ui.main.collection.my_collection.MyCollectionAdapter
 import fxc.dev.app.ui.main.collection.my_collection.MyCollectionVM
 import fxc.dev.app.utils.state.LocalState
-import fxc.dev.core.domain.model.Collection
-import fxc.dev.core.domain.model.CollectionCoin
+import fxc.dev.core.domain.model.coin.Collection
+import fxc.dev.core.domain.model.coin.CollectionCoin
 
 class AddToCollectionDialog(
     private val context: Context,

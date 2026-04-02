@@ -7,7 +7,8 @@ data class LanguageModel(
     val languageCode: String?,
     @param:DrawableRes val image: Int,
     val country: String = "",
-    var checked: Boolean = false
+    var checked: Boolean = false,
+    val isRtl: Boolean = false
 ){
     fun getLocaleCountry(): String = "${languageCode}-$country"
 }

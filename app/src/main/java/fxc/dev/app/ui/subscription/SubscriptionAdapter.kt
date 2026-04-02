@@ -12,6 +12,7 @@ import fxc.dev.app.R
 import fxc.dev.app.databinding.ItemPurchaseNewBinding
 import fxc.dev.app.extensions.gone
 import fxc.dev.app.extensions.safeClickListener
+import fxc.dev.app.extensions.visible
 import fxc.dev.fox_billing.extensions.biggestPrice
 import fxc.dev.fox_billing.extensions.biggestSubscriptionOfferDetailsToken
 import fxc.dev.fox_billing.model.IAPProduct
@@ -54,12 +55,26 @@ class SubscriptionAdapter(
         fun bind(item: ProductWithSelection, position: Int) {
             val (product, isSelected) = item
             binding.apply {
-                if (product.isOneTime) {
+                if (product.isConsumable) {
+                    tvNameProduct.text = context.getString(R.string.mini_scan_pack)
+                    tvDescription.visible()
+                    tvDescription.text = context.getString(R.string.remove_all_ads_for_1_day)
+                    tvMoney.text =
+                        product.productDetails?.oneTimePurchaseOfferDetails?.formattedPrice
+                    binding.tvPer.text =
+                        context.getString(R.string.per_time, "Day")
+                } else if (product.isOneTime) {
                     tvNameProduct.text = context.getString(R.string.onetime)
                     tvMoney.text =
                         product.productDetails?.oneTimePurchaseOfferDetails?.formattedPrice
                     tvDescription.gone()
-                } else {
+                }
+                else {
+                    if (product.hasFreeTrial){
+                        tvBest.visible()
+                        tvBest.text = context.getString(R.string.free_trial, product.freeTrialDays.toString())
+                    }
+                    tvDescription.visible()
                     tvNameProduct.text = getNamePeriodPage(product)
                     tvMoney.text = product.productDetails
                         ?.biggestSubscriptionOfferDetailsToken()

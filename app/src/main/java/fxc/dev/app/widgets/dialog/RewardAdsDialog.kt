@@ -11,7 +11,9 @@ import fxc.dev.app.databinding.DialogRewardAdsBinding
 import fxc.dev.app.extensions.safeClickListener
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.graphics.toColorInt
+import fxc.dev.app.R
 import fxc.dev.app.extensions.setTextColorGradient
+import fxc.dev.app.ui.scan.ScanObject
 import kotlin.apply
 
 class RewardAdsDialog : DialogFragment() {
@@ -19,6 +21,7 @@ class RewardAdsDialog : DialogFragment() {
     private lateinit var binding: DialogRewardAdsBinding
     private var onPremiumClick: (() -> Unit)? = null
     private var onRewardClick: (() -> Unit)? = null
+    var type = ScanObject.EVERYTHING
 
     override fun onStart() {
         super.onStart()
@@ -77,6 +80,14 @@ class RewardAdsDialog : DialogFragment() {
 
     private fun initView() {
         binding.tvPremium.setTextColorGradient("#FFEECC".toColorInt(), "#FFAA00".toColorInt())
+
+        binding.tvDes.text = resources.getString(
+            when (type) {
+                ScanObject.COIN -> R.string.reward_message_coin
+                ScanObject.STAMP -> R.string.reward_message_stamp
+                ScanObject.EVERYTHING -> R.string.reward_message_everything
+            }
+        )
 
         binding.llPremium.safeClickListener {
             onPremiumClick?.invoke()

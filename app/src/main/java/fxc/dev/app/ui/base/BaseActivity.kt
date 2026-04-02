@@ -1,8 +1,11 @@
 package fxc.dev.app.ui.base
 
 import android.content.Intent
+import android.hardware.Sensor
+import android.hardware.SensorManager
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,12 +24,17 @@ import com.google.android.gms.ads.nativead.NativeAd
 import fxc.dev.app.R
 import fxc.dev.app.extensions.showLongToast
 import fxc.dev.app.extensions.showShortToast
+import fxc.dev.app.ui.subscription.PurchaseType
 import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.app.ui.warning.WarningActivity
 import fxc.dev.app.utils.AdsConstants.TIME_INTERVAL_LOAD_NATIVE_AD
 import fxc.dev.app.utils.AppPref
+import fxc.dev.app.utils.LanguageUtils
+import fxc.dev.app.utils.LanguageUtils.getCurrentAppLanguage
 import fxc.dev.app.utils.WindowUtils
 import fxc.dev.app.widgets.dialog.FullscreenLoadingDialog
+import fxc.dev.app.widgets.dialog.SaleOffDialog
+import fxc.dev.app.widgets.dialog.SearchDialog
 import fxc.dev.common.Fox
 import fxc.dev.fox_ads.ads
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FAd
@@ -52,6 +60,8 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
 
     private var noInternetDialog: NoInternetDialog? = null
 
+    private var dialogSearch: SearchDialog? = null
+
     private var lastTimeLoadNativeAd = 0L
 
     private var isReadyToRefreshNativeAd = false
@@ -65,9 +75,30 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             }
             warningCallback = null
         }
+    private val saleOffLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            lifecycleScope.launch {
+                val type = result.data
+                    ?.getStringExtra(SubscriptionActivity.PURCHASE_TYPE)
+                    ?.let { PurchaseType.valueOf(it) }
+                    ?: PurchaseType.NONE
 
+                when (type) {
+                    PurchaseType.SUB -> {
+                        saleOffCallback?.invoke()
+                    }
+
+                    PurchaseType.ADS,
+                    PurchaseType.NONE -> {
+                        showSaleOffDialog()
+                    }
+                }
+            }
+        }
     private var warningCallback: (() -> Unit)? = null
-
+    private var saleOffCallback: (() -> Unit)? = null
+    private var saleOffDialog: SaleOffDialog? = null
+    private var saleOffDismissCallback: (() -> Unit)? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(
@@ -89,6 +120,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         init(savedInstanceState)
         setupNoInternetDialog()
         WindowUtils.setLightStatusBar(window, false)
+        checkSensor()
     }
 
     override fun onResume() {
@@ -151,6 +183,11 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     abstract fun init(savedInstanceState: Bundle?)
 
     abstract fun setupViewBinding(inflater: LayoutInflater): ViewBindingType
+
+    private fun checkSensor() {
+        val sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
+        viewModel.setHasSensor(sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) != null)
+    }
 
     fun showRewardedAd(
         onAdDismissed: () -> Unit,
@@ -426,6 +463,13 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         }
     }
 
+    fun showSearchDialog() {
+        if (dialogSearch == null) {
+            dialogSearch = SearchDialog(this)
+        }
+        dialogSearch?.show()
+    }
+
     fun isFullDialogShowing(): Boolean {
         return listOf(
             noInternetDialog,
@@ -436,5 +480,42 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     fun showWarningLeaving(callback: (() -> Unit)?) {
         warningCallback = callback
         warningLauncher.launch(Intent(this, WarningActivity::class.java))
+    }
+
+    fun View.setRtl() {
+        if (LanguageUtils.languages.filter { it.isRtl }
+                .any { it.languageCode == getCurrentAppLanguage() }) {
+            this.scaleX = -1f
+        }
+    }
+
+    fun setOnDismissSaleOffDialog(callback: () -> Unit) {
+        saleOffDismissCallback = callback
+    }
+
+    fun showSaleOffInApp(
+        applyExtra: ((Intent) -> Unit)? = null,
+        callback: (() -> Unit)? = null
+    ) {
+        saleOffCallback = callback
+        saleOffLauncher.launch(Intent(this, SubscriptionActivity::class.java).apply {
+            applyExtra?.invoke(this)
+        })
+    }
+
+    fun showSaleOffDialog() {
+        if (saleOffDialog == null) {
+            saleOffDialog = SaleOffDialog(this)
+        }
+        saleOffDialog?.setOnSuccessPurchaseListener {
+            saleOffCallback?.invoke()
+        }
+        saleOffDialog?.setOnClickDismissListener {
+            Fox.ads.backgroundInterstitialAdUtils.setPendingShowAd(false)
+            saleOffDismissCallback?.invoke()
+            saleOffCallback = null
+            saleOffDialog = null
+        }
+        saleOffDialog?.show()
     }
 }

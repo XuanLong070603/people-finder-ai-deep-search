@@ -28,7 +28,8 @@ object LanguageUtils {
             title = "العربية",
             image = R.drawable.ic_arabic,
             languageCode = "ar",
-            country = "SA"
+            country = "SA",
+            isRtl = true
         ),
         LanguageModel(
             title = "Français",
@@ -88,7 +89,8 @@ object LanguageUtils {
             title = "فارسی",
             image = R.drawable.ic_farsi,
             languageCode = "fa",
-            country = "IR"
+            country = "IR",
+            isRtl = true
         ),
         LanguageModel(
             title = "Italiano",
@@ -99,7 +101,8 @@ object LanguageUtils {
     )
 
     fun getCurrentAppLanguageCountry(): String {
-        return languages.find { it.languageCode == getCurrentAppLanguage() }?.getLocaleCountry() ?: "en"
+        return languages.find { it.languageCode == getCurrentAppLanguage() }?.getLocaleCountry()
+            ?: "en"
     }
 
     fun getCurrentAppLanguage(): String {

@@ -67,13 +67,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:clipToPadding="false"
-                    android:minHeight="@dimen/dimen_250"
                     android:nestedScrollingEnabled="false"
                     android:orientation="vertical"
                     android:overScrollMode="never"
                     android:paddingHorizontal="16dp"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:itemCount="3"
+                    tools:itemCount="2"
                     tools:listitem="@layout/item_purchase_new" />
 
                 <LinearLayout
@@ -109,6 +108,7 @@
                     android:fontFamily="@font/poppins_semibold"
                     android:includeFontPadding="false"
                     android:insetTop="@dimen/dimen_0"
+                    android:layout_marginTop="@dimen/dimen_20"
                     android:insetBottom="@dimen/dimen_0"
                     android:letterSpacing="0"
                     android:text="@string/start_now"

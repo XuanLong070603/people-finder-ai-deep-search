@@ -17,14 +17,14 @@ import fxc.dev.app.extensions.gotoSettingPermission
 import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.extensions.showMessageConfirm
 import fxc.dev.app.ui.base.ListNativeAdActivity
-import fxc.dev.app.ui.detail.DetailActivity
-import fxc.dev.app.ui.main.collection.history.HistoryAdapter
-import fxc.dev.app.ui.scan.ScanActivity
-import fxc.dev.app.ui.tip.TipActivity
+import fxc.dev.app.ui.detail.DetailCoinActivity
+import fxc.dev.app.ui.history.HistoryAdapter
+import fxc.dev.app.ui.scan.ScanCoinActivity
+import fxc.dev.app.ui.tip.TipCoinActivity
 import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.state.LocalState
-import fxc.dev.core.domain.model.CollectionCoin
+import fxc.dev.core.domain.model.coin.CollectionCoin
 import fxc.dev.fox_ads.nativeAd.sufferList
 import kotlinx.coroutines.flow.combine
 import java.time.Instant
@@ -111,7 +111,7 @@ class MyCollectionActivity :
                     mySingleCollectionAdapter.submitList(
                         sufferList(
                             state.data.coins,
-                            ads,
+                            emptyList(),
                             startAdIndex = 3,
                             offset = 3
                         )
@@ -137,7 +137,7 @@ class MyCollectionActivity :
         }
 
         viewModel.hasPurchased.asLiveData().observe(this) {
-            binding.viewNativeAd.isVisible = !it
+            binding.viewNativeAd.isVisible = !it && !viewModel.isSubscribedAds
         }
     }
 
@@ -156,7 +156,7 @@ class MyCollectionActivity :
             startActivity(
                 Intent(
                     this,
-                    ScanActivity::class.java
+                    ScanCoinActivity::class.java
                 )
             )
             AppPref.isFirstContainAdClick = false
@@ -165,7 +165,7 @@ class MyCollectionActivity :
                 startActivity(
                     Intent(
                         this,
-                        TipActivity::class.java
+                        TipCoinActivity::class.java
                     )
                 )
             }
@@ -174,14 +174,14 @@ class MyCollectionActivity :
 
     private fun onItemClicked(item: CollectionCoin) {
         coinLauncher.launch(
-            Intent(this, DetailActivity::class.java).apply {
-                putExtra(DetailActivity.COLLECTION_COIN_KEY, item)
+            Intent(this, DetailCoinActivity::class.java).apply {
+                putExtra(DetailCoinActivity.COLLECTION_COIN_KEY, item)
             }
         )
     }
 
     private fun onDeleteClicked(item: CollectionCoin) {
-        viewModel.deleteCoinInCollection(item.id.toString())
+        viewModel.deleteCoinInCollection(item.id)
     }
 
     companion object {

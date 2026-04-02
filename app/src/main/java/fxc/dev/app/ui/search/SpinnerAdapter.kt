@@ -9,7 +9,7 @@ import com.bumptech.glide.Glide
 import fxc.dev.app.R
 import fxc.dev.app.databinding.ItemListCountryBinding
 import fxc.dev.app.databinding.ItemListDropCountryBinding
-import fxc.dev.core.domain.model.Countries
+import fxc.dev.core.domain.model.country.Countries
 
 class SpinnerAdapter(
     private val items: List<Countries>,

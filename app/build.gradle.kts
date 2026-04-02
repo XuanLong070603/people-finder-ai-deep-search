@@ -149,10 +149,12 @@ dependencies {
     implementation(libs.material)
     implementation(libs.glide)
     implementation(libs.dotsindicator)
+    implementation(libs.gson)
     implementation(libs.shrimmer)
     implementation(libs.cameraCore)
     implementation(libs.camera2)
     implementation(libs.camera.view)
     implementation(libs.camera.lifecycle)
-
+    implementation(libs.mpandroidchart)
+    implementation(libs.truetime.android)
 }

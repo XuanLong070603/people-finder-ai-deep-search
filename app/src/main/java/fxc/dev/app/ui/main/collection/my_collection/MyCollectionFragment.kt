@@ -16,7 +16,7 @@ import fxc.dev.app.ui.base.BaseFragment
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.state.LocalState
 import fxc.dev.app.widgets.dialog.EditNameCollectionDialog
-import fxc.dev.core.domain.model.Collection
+import fxc.dev.core.domain.model.coin.Collection
 
 @AndroidEntryPoint
 class MyCollectionFragment : BaseFragment<FragmentMyCollectionBinding, MyCollectionVM>() {
@@ -102,7 +102,7 @@ class MyCollectionFragment : BaseFragment<FragmentMyCollectionBinding, MyCollect
         }
 
         viewModel.hasPurchased.asLiveData().observe(this) {
-            binding.viewNativeAd.isVisible = !it
+            binding.viewNativeAd.isVisible = !it && !viewModel.isSubscribedAds
         }
     }
 

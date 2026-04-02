@@ -7,9 +7,9 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import fxc.dev.app.databinding.ItemPriceSaleOfferBinding
-import fxc.dev.app.extensions.loadImage
+import fxc.dev.app.extensions.loadCircleImage
 import fxc.dev.app.extensions.safeClickListener
-import fxc.dev.core.domain.model.Pricing
+import fxc.dev.core.domain.model.coin.Pricing
 import java.util.concurrent.Executors
 import kotlin.run
 
@@ -50,7 +50,7 @@ class PricingAdapter(private val onClick: (Pricing) -> Unit) :
                 item.run {
                     tvTitle.text = title
                     btnPrice.text = price
-                    imgPrice.loadImage(image)
+                    imgPrice.loadCircleImage(image)
                     root.safeClickListener {
                         onClick(item)
                     }

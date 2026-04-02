@@ -4,6 +4,7 @@ import android.app.Application
 import fxc.dev.fox_tracking.adjust.AdjustEventTracking
 import fxc.dev.fox_tracking.adjust.IAdjustTokenConstants
 import fxc.dev.fox_tracking.appsflyer.AppsFlyerEventTracking
+import fxc.dev.fox_tracking.facebook.FacebookEventTracking
 import fxc.dev.fox_tracking.firebase.FirebaseEventTracking
 import fxc.dev.fox_tracking.firebase.IFirebaseConstants
 import fxc.dev.fox_tracking.inHouse.InHouseEventTracking
@@ -35,6 +36,7 @@ class TrackingManager private constructor() : ITrackingManager() {
         add(AppsFlyerEventTracking(application, appsFlyerId))
         add(InHouseEventTracking(applicationId, trackingUrl))
         add(FirebaseEventTracking(firebaseConstants))
+        add(FacebookEventTracking(application))
     }
 
     companion object {

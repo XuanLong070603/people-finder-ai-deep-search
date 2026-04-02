@@ -37,4 +37,5 @@ dependencies {
     implementation(libs.installReferrer) // version 2.2
     implementation(libs.gms.adsIdentifier) // version 18.0.1
     implementation(libs.gms.appset) // version 16.0.2
+    implementation(libs.facebook.core)
 }

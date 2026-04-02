@@ -88,7 +88,8 @@ class NativeAdUtils internal constructor(
                 trackingManager.logCustomEvent(
                     bundleOf(
                         EventTypeConstants.ADJUST to adjustTokenConstants.NATIVE_AD_CLICK,
-                        EventTypeConstants.FIREBASE to firebaseBundle
+                        EventTypeConstants.FIREBASE to firebaseBundle,
+                        EventTypeConstants.FACEBOOK to AdEventConstants.NATIVE_AD_CLICK
                     )
                 )
             }
@@ -104,7 +105,8 @@ class NativeAdUtils internal constructor(
                 trackingManager.logCustomEvent(
                     bundleOf(
                         EventTypeConstants.ADJUST to adjustTokenConstants.NATIVE_AD_IMPRESSION,
-                        EventTypeConstants.FIREBASE to firebaseBundle
+                        EventTypeConstants.FIREBASE to firebaseBundle,
+                        EventTypeConstants.FACEBOOK to AdEventConstants.NATIVE_AD_IMPRESSION
                     )
                 )
             }

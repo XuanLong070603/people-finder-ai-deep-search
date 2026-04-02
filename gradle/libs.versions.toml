@@ -34,6 +34,7 @@ cameraX = "1.4.2"
 constraintLayout = "2.1.4"
 chucker = "4.0.0"
 dotsindicator = "5.1.0"
+facebookCore = "18.1.3"
 firebaseBom = "34.10.0"
 firebaseCrashlyticsPlugin = "2.9.9"
 firebasePerfPlugin = "1.4.2"
@@ -132,6 +133,7 @@ camera-view = { module = "androidx.camera:camera-view", version.ref = "cameraX" 
 chucker = { group = "com.github.chuckerteam.chucker", name = "library", version.ref = "chucker" }
 chucker-no-op = { group = "com.github.chuckerteam.chucker", name = "library-no-op", version.ref = "chucker" }
 dotsindicator = { module = "com.tbuonomo:dotsindicator", version.ref = "dotsindicator" }
+facebook-core = { group = "com.facebook.android", name = "facebook-core", version.ref = "facebookCore" }
 facebook-mediation = { group = "com.google.ads.mediation", name = "facebook", version.ref = "mediationFacebook" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }

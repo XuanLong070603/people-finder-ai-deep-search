@@ -234,7 +234,8 @@ class InterstitialAdUtils internal constructor(
                     trackingManager.logCustomEvent(
                         bundleOf(
                             EventTypeConstants.ADJUST to adjustTokenConstants.INTER_AD_CLICK,
-                            EventTypeConstants.FIREBASE to firebaseBundle
+                            EventTypeConstants.FIREBASE to firebaseBundle,
+                            EventTypeConstants.FACEBOOK to AdEventConstants.INTER_AD_CLICK
                         )
                     )
                 }
@@ -250,7 +251,8 @@ class InterstitialAdUtils internal constructor(
                     trackingManager.logCustomEvent(
                         bundleOf(
                             EventTypeConstants.ADJUST to adjustTokenConstants.INTER_AD_IMPRESSION,
-                            EventTypeConstants.FIREBASE to firebaseBundle
+                            EventTypeConstants.FIREBASE to firebaseBundle,
+                            EventTypeConstants.FACEBOOK to AdEventConstants.INTER_AD_IMPRESSION
                         )
                     )
                 }

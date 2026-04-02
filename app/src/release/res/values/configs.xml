@@ -44,4 +44,10 @@
 
     <!-- appsflyer -->
     <string name="app_flyer_id" translatable="false">not-use</string>
+
+    <!-- Facebook -->
+    <string name="facebook_app_id" translatable="false">1234</string>
+    // thay id khi submit
+    <string name="facebook_client_token" translatable="false">56789</string>
+    // thay id khi submit
 </resources>

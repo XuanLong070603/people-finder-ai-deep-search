@@ -105,7 +105,8 @@ class RewardedAdUtils internal constructor(
                                         trackingManager.logCustomEvent(
                                             bundleOf(
                                                 EventTypeConstants.ADJUST to adjustTokenConstants.REWARDED_AD_CLICK,
-                                                EventTypeConstants.FIREBASE to firebaseBundle
+                                                EventTypeConstants.FIREBASE to firebaseBundle,
+                                                EventTypeConstants.FACEBOOK to AdEventConstants.REWARDED_AD_CLICK
                                             )
                                         )
                                     }
@@ -121,7 +122,8 @@ class RewardedAdUtils internal constructor(
                                         trackingManager.logCustomEvent(
                                             bundleOf(
                                                 EventTypeConstants.ADJUST to adjustTokenConstants.REWARDED_AD_IMPRESSION,
-                                                EventTypeConstants.FIREBASE to firebaseBundle
+                                                EventTypeConstants.FIREBASE to firebaseBundle,
+                                                EventTypeConstants.FACEBOOK to AdEventConstants.REWARDED_AD_IMPRESSION
                                             )
                                         )
                                     }

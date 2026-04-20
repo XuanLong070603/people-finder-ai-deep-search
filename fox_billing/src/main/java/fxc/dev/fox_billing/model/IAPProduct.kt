@@ -65,10 +65,26 @@ data class IAPProduct(
             }
         }
 
+    val introductoryPrice: String?
+        get() {
+            val biggestPrice = productDetails?.biggestSubscriptionOfferDetailsToken()?.biggestPrice()?.priceAmountMicros ?: 0L
+            return productDetails?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull {
+                it.priceAmountMicros in 1 until biggestPrice
+            }?.formattedPrice
+        }
+
+    val introductoryPeriodDays: Int
+        get() {
+            val biggestPrice = productDetails?.biggestSubscriptionOfferDetailsToken()?.biggestPrice()?.priceAmountMicros ?: 0L
+            return productDetails?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull {
+                it.priceAmountMicros in 1 until biggestPrice
+            }?.billingPeriod?.let { parseIso8601ToDays(it) } ?: 0
+        }
+
     private fun parseIso8601ToDays(period: String): Int {
         return try {
             val parsedPeriod = Period.parse(period)
-            parsedPeriod.days
+            parsedPeriod.years * 365 + parsedPeriod.months * 30 + parsedPeriod.days
         } catch (e: DateTimeParseException) {
             0
         }

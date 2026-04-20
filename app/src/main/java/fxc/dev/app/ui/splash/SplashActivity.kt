@@ -18,6 +18,7 @@ import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.ui.language.LanguageActivity
 import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.ui.start.StartActivity
+import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
 import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.common.Fox
@@ -244,7 +245,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
     }
 
     private fun goToMain() {
-        startActivity(Intent(this, MainActivity::class.java))
+        startActivity(Intent(this, SubscriptionFreeTrialActivity::class.java))
         finish()
     }
 
@@ -252,7 +253,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
         lifecycleScope.launch {
             binding.progressBar.setProgress(100, true)
             delay(1.seconds)
-            startActivity(Intent(this@SplashActivity, StartActivity::class.java))
+            startActivity(Intent(this@SplashActivity, SubscriptionFreeTrialActivity::class.java))
             finish()
         }
     }
@@ -261,7 +262,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
         lifecycleScope.launch {
             binding.progressBar.setProgress(100, true)
             delay(0.5.seconds)
-            val intent = Intent(this@SplashActivity, LanguageActivity::class.java).apply {
+            val intent = Intent(this@SplashActivity, SubscriptionFreeTrialActivity::class.java).apply {
                 putExtra(LanguageActivity.IS_FROM_SPLASH, true)
             }
             startActivity(intent)

@@ -113,6 +113,18 @@ class MainApplication : Application() {
                     adjustTrackingId = AdjustTokenConstants.MINIPACK_PURCHASED_KEY,
                     periods = PurchaseTracking.Periods.MINI
                 ),
+                IAPProduct(
+                    productType = IAPProductType.Subscription,
+                    productId = getString(R.string.billing_sub_week_free_trial),
+                    adjustTrackingId = AdjustTokenConstants.WEEKLY_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.WEEKLY
+                ),
+                IAPProduct(
+                    productType = IAPProductType.Subscription,
+                    productId = getString(R.string.billing_sub_month_free_trial),
+                    adjustTrackingId = AdjustTokenConstants.MONTHLY_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.MONTHLY,
+                ),
             )
         )
 

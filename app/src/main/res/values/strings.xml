@@ -152,6 +152,7 @@
     <string name="edit_info">Edit Info</string>
     <string name="free_trial_name">%1$s-Days Free Trial</string>
     <string name="free_trial_desc">then %s/%s, cancel anytime</string>
+    <string name="then_price_period">then %1$s/%2$s</string>
     <string name="tap_button_below_to_add_your_first_coin">Tap button below to add your first coin</string>
     <string name="create_new_collection">Create new collection</string>
     <string name="delete_this_coin">Delete this coin</string>
@@ -290,5 +291,9 @@
     <string name="info_amp_description_new"><![CDATA[Info & Description]]></string>
     <string name="free_trial">%1$s Days Free Trial then</string>
     <string name="your_history_is_empty">Your history is empty!</string>
-
+    <string name="unlimited_coin_identifier">📸 Unlimited Coin Identifier</string>
+    <string name="unlimited_metal_detection">🔎 Unlimited Metal Detection</string>
+    <string name="accurate_value_estimation">💰 Accurate Value Estimation</string>
+    <string name="remove_all_ads_new">🚫 Remove all ads</string>
+    <string name="free_trial_day_new">%1$s-Days trial</string>
 </resources>

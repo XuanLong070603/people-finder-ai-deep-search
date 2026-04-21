@@ -1,5 +1,6 @@
 package fxc.dev.app.ui.subscription_free_trial
 
+import android.content.Intent
 import android.graphics.Paint
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -16,6 +17,8 @@ import fxc.dev.app.extensions.openWebPage
 import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.base.BaseActivity
+import fxc.dev.app.ui.subscription.PurchaseType
+import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.common.Fox
 import fxc.dev.fox_billing.billing
 import fxc.dev.fox_billing.listener.BillingClientListener
@@ -109,7 +112,13 @@ class SubscriptionFreeTrialActivity :
     }
 
     private fun finishActivityResult(isPurchased: Boolean) {
-        setResult(if (isPurchased) RESULT_OK else RESULT_CANCELED)
+        setResult(
+            if (isPurchased) RESULT_OK else RESULT_CANCELED,
+            Intent().putExtra(
+                SubscriptionActivity.PURCHASE_TYPE,
+                if (isPurchased) PurchaseType.SUB.name else PurchaseType.NONE.name
+            )
+        )
         finish()
     }
 
@@ -129,7 +138,8 @@ class SubscriptionFreeTrialActivity :
                 products
                     .filter { displayProductIds.contains(it.productId) }
                     .sortedWith(
-                        compareByDescending<IAPProduct> { it.hasFreeTrial }
+                        compareByDescending<IAPProduct> { it.introductoryPeriodDays > 0 }
+                            .thenByDescending { it.hasFreeTrial }
                             .thenByDescending { it.priceAmountMicros() }
                     )
             }

@@ -26,8 +26,10 @@ import fxc.dev.app.extensions.showLongToast
 import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.subscription.PurchaseType
 import fxc.dev.app.ui.subscription.SubscriptionActivity
+import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
 import fxc.dev.app.ui.warning.WarningActivity
 import fxc.dev.app.utils.AdsConstants.TIME_INTERVAL_LOAD_NATIVE_AD
+import fxc.dev.app.utils.AppKonfig
 import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.LanguageUtils
 import fxc.dev.app.utils.LanguageUtils.getCurrentAppLanguage
@@ -498,7 +500,16 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         callback: (() -> Unit)? = null
     ) {
         saleOffCallback = callback
-        saleOffLauncher.launch(Intent(this, SubscriptionActivity::class.java).apply {
+        val dummyIntent = Intent()
+        applyExtra?.invoke(dummyIntent)
+        val isOpenFunction =
+            dummyIntent.getBooleanExtra(SubscriptionActivity.IS_OPEN_FUNCTION, true)
+        val targetClass = if (isOpenFunction && AppKonfig.isShowInappFreeTrial) {
+            SubscriptionFreeTrialActivity::class.java
+        } else {
+            SubscriptionActivity::class.java
+        }
+        saleOffLauncher.launch(Intent(this, targetClass).apply {
             applyExtra?.invoke(this)
         })
     }

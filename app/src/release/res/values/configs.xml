@@ -37,6 +37,9 @@
     <string name="billing_sub_sale_off" translatable="false">com.led.yearlytest</string>
     <!--    -->
     <string name="billing_sub_mini_scan_pack" translatable="false">com.rockmusic.test.inappprodcut</string>
+    <!--  in-app new  -->
+    <string name="billing_sub_week_free_trial" translatable="false">com.test.week.trial</string>
+    <string name="billing_sub_month_free_trial" translatable="false">monthly</string>
 
     <string name="privacy_policy_url" translatable="false">https://mobiletoolpro.org/coinidentifyer/privacy/</string>
     <string name="term_of_use_url" translatable="false">https://mobiletoolpro.org/coinidentifyer/terms/</string>
@@ -52,6 +55,8 @@
     // thay id khi submit
 
     <!-- Tiktok -->
-    <string name="tiktok_app_id" translatable="false"></string> // thay id khi submit
-    <string name="tiktok_access_token" translatable="false"></string> // thay id khi submit
+    <string name="tiktok_app_id" translatable="false"></string>
+    // thay id khi submit
+    <string name="tiktok_access_token" translatable="false"></string>
+    // thay id khi submit
 </resources>

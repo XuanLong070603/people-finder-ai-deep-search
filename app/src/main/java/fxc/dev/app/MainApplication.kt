@@ -13,6 +13,7 @@ import fxc.dev.app.ui.scan.ScanStampActivity
 import fxc.dev.app.ui.splash.SplashActivity
 import fxc.dev.app.ui.start.StartActivity
 import fxc.dev.app.ui.subscription.SubscriptionActivity
+import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
 import fxc.dev.app.utils.AdjustTokenConstants
 import fxc.dev.app.utils.AdsConstants
 import fxc.dev.app.utils.AppKonfig
@@ -133,6 +134,7 @@ class MainApplication : Application() {
             disableAppOpenAdActivities = listOf(
                 SplashActivity::class.java,
                 SubscriptionActivity::class.java,
+                SubscriptionFreeTrialActivity::class.java,
                 StartActivity::class.java,
                 ScanCoinActivity::class.java,
                 ScanStampActivity::class.java,

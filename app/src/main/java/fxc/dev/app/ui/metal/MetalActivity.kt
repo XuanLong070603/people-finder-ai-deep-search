@@ -81,7 +81,7 @@ class MetalActivity : BaseActivity<ActivityMetalBinding, MetalVM>() {
         }
 
         binding.btnPremium.safeClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java))
+            showSaleOffInApp()
         }
 
         binding.btnBack.setOnClickListener {

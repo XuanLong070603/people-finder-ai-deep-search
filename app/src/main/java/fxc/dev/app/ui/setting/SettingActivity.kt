@@ -54,9 +54,11 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, SettingVM>() {
         }
 
         binding.lPremium.root.safeClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java).apply {
-                putExtra(SubscriptionActivity.IS_OPEN_FUNCTION, false)
-            })
+            showSaleOffInApp(
+                applyExtra = {
+                    it.putExtra(SubscriptionActivity.IS_OPEN_FUNCTION, false)
+                }
+            )
         }
 
         binding.llLanguage.safeClickListener {

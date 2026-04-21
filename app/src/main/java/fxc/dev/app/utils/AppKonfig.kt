@@ -18,5 +18,11 @@ object AppKonfig : KonfigModel {
     val delayShowInternalInterstitial by konfig("a285_delay_show_interval_interstitial", 30000)
     val navigateReinstallingId by konfig("a285_navigate_reinstalling", "")
     val abBilling by konfig("a285_ab_billing", false)
-    val iapPriceProfile by konfig("a285_iap_price_profile", IapPriceResolver.DEFAULT_IAP_PRICE_PROFILE_JSON)
+    val iapPriceProfile by konfig(
+        "a285_iap_price_profile",
+        IapPriceResolver.DEFAULT_IAP_PRICE_PROFILE_JSON
+    )
+
+    //    in-app new
+    val isShowInappFreeTrial by konfig("a285_is_show_inapp_free_trial", false)
 }

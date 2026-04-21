@@ -287,5 +287,9 @@
     <string name="info_amp_description_new">اطلاعات و توضیحات</string>
     <string name="free_trial">%1$s روز آزمایش رایگان سپس</string>
     <string name="your_history_is_empty">تاریخچه شما خالی است!</string>
-
+    <string name="unlimited_coin_identifier">📸 شناسایی نامحدود سکه</string>
+    <string name="unlimited_metal_detection">🔎 تشخیص نامحدود فلز</string>
+    <string name="accurate_value_estimation">💰 برآورد دقیق ارزش</string>
+    <string name="remove_all_ads_new">🚫 حذف همه تبلیغات</string>
+    <string name="free_trial_day_new">آزمایش %1$s روزه</string>
 </resources>

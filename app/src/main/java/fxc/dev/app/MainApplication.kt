@@ -13,6 +13,7 @@ import fxc.dev.app.ui.scan.ScanStampActivity
 import fxc.dev.app.ui.splash.SplashActivity
 import fxc.dev.app.ui.start.StartActivity
 import fxc.dev.app.ui.subscription.SubscriptionActivity
+import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
 import fxc.dev.app.utils.AdjustTokenConstants
 import fxc.dev.app.utils.AdsConstants
 import fxc.dev.app.utils.AppKonfig
@@ -113,6 +114,18 @@ class MainApplication : Application() {
                     adjustTrackingId = AdjustTokenConstants.MINIPACK_PURCHASED_KEY,
                     periods = PurchaseTracking.Periods.MINI
                 ),
+                IAPProduct(
+                    productType = IAPProductType.Subscription,
+                    productId = getString(R.string.billing_sub_week_free_trial),
+                    adjustTrackingId = AdjustTokenConstants.WEEKLY_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.WEEKLY
+                ),
+                IAPProduct(
+                    productType = IAPProductType.Subscription,
+                    productId = getString(R.string.billing_sub_month_free_trial),
+                    adjustTrackingId = AdjustTokenConstants.MONTHLY_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.MONTHLY,
+                ),
             )
         )
 
@@ -121,6 +134,7 @@ class MainApplication : Application() {
             disableAppOpenAdActivities = listOf(
                 SplashActivity::class.java,
                 SubscriptionActivity::class.java,
+                SubscriptionFreeTrialActivity::class.java,
                 StartActivity::class.java,
                 ScanCoinActivity::class.java,
                 ScanStampActivity::class.java,

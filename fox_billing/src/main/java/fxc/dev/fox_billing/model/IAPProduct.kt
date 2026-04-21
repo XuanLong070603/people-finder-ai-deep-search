@@ -26,7 +26,8 @@ data class IAPProduct(
     val consumable: Boolean = false,
     var productDetails: ProductDetails? = null,
     val adjustTrackingId: String,
-    val periods: PurchaseTracking.Periods
+    val periods: PurchaseTracking.Periods,
+    var isEligibleForTrial: Boolean = true
 ) {
     init {
         if (productType == IAPProductType.Subscription && consumable) {
@@ -42,6 +43,7 @@ data class IAPProduct(
 
     val hasFreeTrial: Boolean
         get() {
+            if (!isEligibleForTrial) return false
             return if (productDetails?.productType == BillingClient.ProductType.SUBS) {
                 productDetails
                     ?.subscriptionOfferDetails
@@ -65,10 +67,28 @@ data class IAPProduct(
             }
         }
 
+    val introductoryPrice: String?
+        get() {
+            if (!isEligibleForTrial) return null
+            val biggestPrice = productDetails?.biggestSubscriptionOfferDetailsToken()?.biggestPrice()?.priceAmountMicros ?: 0L
+            return productDetails?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull {
+                it.priceAmountMicros in 1 until biggestPrice
+            }?.formattedPrice
+        }
+
+    val introductoryPeriodDays: Int
+        get() {
+            if (!isEligibleForTrial) return 0
+            val biggestPrice = productDetails?.biggestSubscriptionOfferDetailsToken()?.biggestPrice()?.priceAmountMicros ?: 0L
+            return productDetails?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull {
+                it.priceAmountMicros in 1 until biggestPrice
+            }?.billingPeriod?.let { parseIso8601ToDays(it) } ?: 0
+        }
+
     private fun parseIso8601ToDays(period: String): Int {
         return try {
             val parsedPeriod = Period.parse(period)
-            parsedPeriod.days
+            parsedPeriod.years * 365 + parsedPeriod.months * 30 + parsedPeriod.days
         } catch (e: DateTimeParseException) {
             0
         }

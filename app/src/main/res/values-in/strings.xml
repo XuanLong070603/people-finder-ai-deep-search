@@ -290,5 +290,9 @@
     <string name="info_amp_description_new"><![CDATA[Info & Deskripsi]]></string>
     <string name="free_trial">Uji coba gratis %1$s hari lalu</string>
     <string name="your_history_is_empty">Riwayat Anda kosong!</string>
-
+    <string name="unlimited_coin_identifier">📸 Identifikasi koin tanpa batas</string>
+    <string name="unlimited_metal_detection">🔎 Deteksi logam tanpa batas</string>
+    <string name="accurate_value_estimation">💰 Estimasi nilai yang akurat</string>
+    <string name="remove_all_ads_new">🚫 Hapus semua iklan</string>
+    <string name="free_trial_day_new">Uji coba %1$s hari</string>
 </resources>

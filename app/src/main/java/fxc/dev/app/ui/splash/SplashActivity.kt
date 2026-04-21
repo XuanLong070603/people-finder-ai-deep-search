@@ -18,6 +18,7 @@ import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.ui.language.LanguageActivity
 import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.ui.start.StartActivity
+import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
 import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.common.Fox

@@ -288,5 +288,9 @@
     <string name="info_amp_description_new">ਜਾਣਕਾਰੀ ਅਤੇ ਵੇਰਵਾ</string>
     <string name="free_trial">%1$s ਦਿਨਾਂ ਦੀ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਫਿਰ</string>
     <string name="your_history_is_empty">ਤੁਹਾਡਾ ਇਤਿਹਾਸ ਖਾਲੀ ਹੈ!</string>
-
+    <string name="unlimited_coin_identifier">📸 ਅਸੀਮਿਤ ਸਿੱਕਾ ਪਛਾਣ</string>
+    <string name="unlimited_metal_detection">🔎 ਅਸੀਮਿਤ ਧਾਤੂ ਪਛਾਣ</string>
+    <string name="accurate_value_estimation">💰 ਸਹੀ ਮੁੱਲ ਅੰਦਾਜ਼ਾ</string>
+    <string name="remove_all_ads_new">🚫 ਸਾਰੇ ਵਿਗਿਆਪਨ ਹਟਾਓ</string>
+    <string name="free_trial_day_new">%1$s ਦਿਨਾਂ ਦਾ ਟ੍ਰਾਇਲ</string>
 </resources>

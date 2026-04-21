@@ -48,7 +48,7 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding, TutorialVM>() {
         }
 
         binding.btnPremium.safeClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java))
+            showSaleOffInApp()
         }
 
         binding.btnNext.setOnClickListener {

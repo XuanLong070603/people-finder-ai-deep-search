@@ -288,5 +288,9 @@
     <string name="info_amp_description_new"><![CDATA[जानकारी और विवरण]]></string>
     <string name="free_trial">%1$s दिनों का निःशुल्क परीक्षण, फिर</string>
     <string name="your_history_is_empty">आपका इतिहास खाली है!</string>
-
+    <string name="unlimited_coin_identifier">📸 असीमित सिक्का पहचान</string>
+    <string name="unlimited_metal_detection">🔎 असीमित धातु पहचान</string>
+    <string name="accurate_value_estimation">💰 सटीक मूल्य अनुमान</string>
+    <string name="remove_all_ads_new">🚫 सभी विज्ञापन हटाएं</string>
+    <string name="free_trial_day_new">%1$s दिनों का ट्रायल</string>
 </resources>

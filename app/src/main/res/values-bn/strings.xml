@@ -288,5 +288,9 @@
     <string name="info_amp_description_new">তথ্য ও বিবরণ</string>
     <string name="free_trial">%1$s দিনের বিনামূল্যে ট্রায়াল তারপর</string>
     <string name="your_history_is_empty">আপনার ইতিহাস খালি!</string>
-
+    <string name="unlimited_coin_identifier">📸 সীমাহীন মুদ্রা সনাক্তকরণ</string>
+    <string name="unlimited_metal_detection">🔎 সীমাহীন ধাতু শনাক্তকরণ</string>
+    <string name="accurate_value_estimation">💰 সঠিক মূল্য নির্ধারণ</string>
+    <string name="remove_all_ads_new">🚫 সব বিজ্ঞাপন সরান</string>
+    <string name="free_trial_day_new">%1$s দিনের ট্রায়াল</string>
 </resources>

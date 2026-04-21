@@ -14,8 +14,11 @@ import com.android.billingclient.api.ConsumeParams
 import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.ProductDetailsResult
 import com.android.billingclient.api.Purchase
+import com.android.billingclient.api.PurchaseHistoryRecord
+import com.android.billingclient.api.PurchaseHistoryResponseListener
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchaseHistoryParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.consumePurchase
@@ -50,8 +53,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.resume
 import kotlin.math.pow
 
 class BillingManager private constructor(
@@ -219,6 +224,30 @@ class BillingManager private constructor(
             .filter { it.productId.isNotEmpty() }
             .partition { it.productType == IAPProductType.Subscription }
 
+        val purchaseHistory = mutableListOf<String>()
+        val historyParams = QueryPurchaseHistoryParams.newBuilder()
+            .setProductType(BillingClient.ProductType.SUBS)
+            .build()
+
+        val historyRecords = suspendCancellableCoroutine<List<Purchase>?> { continuation ->
+            mBillingClient.queryPurchasesAsync(
+                QueryPurchasesParams.newBuilder()
+                    .setProductType(BillingClient.ProductType.SUBS)
+                    .build()
+            ) { result, purchases ->
+                if (result.isOk()) {
+                    continuation.resume(purchases)
+                } else {
+                    continuation.resume(null)
+                }
+            }
+        }
+
+        historyRecords?.forEach { record: Purchase ->
+            purchaseHistory.addAll(record.products)
+        }
+
+
         val pricedProducts = mutableListOf<IAPProduct>()
 
         if (productSubscriptions.isNotEmpty()) {
@@ -226,8 +255,14 @@ class BillingManager private constructor(
                 productSubscriptions.queryProductDetails(BillingClient.ProductType.SUBS)
             if (productDetailsResult.billingResult.isOk() && productDetailsResult.productDetailsList != null) {
                 val productWithDetails = productSubscriptions
-                    .joinBy(productDetailsResult.productDetailsList!!) { it.first.productId == it.second.productId }
-                    .map { it.first.copy(productDetails = it.second) }
+                    .joinBy(productDetailsResult.productDetailsList!!) { pair ->
+                        pair.first.productId == pair.second.productId
+                    }
+                    .map { pair ->
+                        val product = pair.first.copy(productDetails = pair.second)
+                        product.isEligibleForTrial = !purchaseHistory.contains(product.productId)
+                        product
+                    }
                 pricedProducts.addAll(productWithDetails)
             }
         }

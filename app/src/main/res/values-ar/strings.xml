@@ -286,5 +286,9 @@
     <string name="info_amp_description_new">معلومات ووصف</string>
     <string name="free_trial">نسخة تجريبية مجانية لمدة %1$s يومًا ثم</string>
     <string name="your_history_is_empty">سجلّك فارغ!</string>
-
+    <string name="unlimited_coin_identifier">📸 تحديد العملات غير المحدود</string>
+    <string name="unlimited_metal_detection">🔎 كشف المعادن غير المحدود</string>
+    <string name="accurate_value_estimation">💰 تقدير دقيق للقيمة</string>
+    <string name="remove_all_ads_new">🚫 إزالة جميع الإعلانات</string>
+    <string name="free_trial_day_new">تجربة لمدة %1$s يوم</string>
 </resources>

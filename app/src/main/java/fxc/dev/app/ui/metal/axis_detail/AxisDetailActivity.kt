@@ -48,7 +48,7 @@ class AxisDetailActivity : BaseActivity<ActivityAxisDetailBinding, AxisDetailVM>
         }
 
         binding.btnPremium.safeClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java))
+            showSaleOffInApp()
         }
     }
 

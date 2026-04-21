@@ -290,5 +290,9 @@
     <string name="info_amp_description_new">Maelezo</string>
     <string name="free_trial">Jaribio la bure la siku %1$s kisha</string>
     <string name="your_history_is_empty">Historia yako iko tupu!</string>
-
+    <string name="unlimited_coin_identifier">📸 Utambuzi wa sarafu bila kikomo</string>
+    <string name="unlimited_metal_detection">🔎 Utambuzi wa metali bila kikomo</string>
+    <string name="accurate_value_estimation">💰 Makadirio sahihi ya thamani</string>
+    <string name="remove_all_ads_new">🚫 Ondoa matangazo yote</string>
+    <string name="free_trial_day_new">Jaribio la siku %1$s</string>
 </resources>

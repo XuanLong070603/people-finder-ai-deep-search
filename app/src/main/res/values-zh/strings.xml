@@ -285,4 +285,9 @@
     <string name="info_amp_description_new">信息与描述</string>
     <string name="free_trial">%1$s天免费试用，然后</string>
     <string name="your_history_is_empty">您的历史记录为空！</string>
+    <string name="unlimited_coin_identifier">📸 无限硬币识别</string>
+    <string name="unlimited_metal_detection">🔎 无限金属检测</string>
+    <string name="accurate_value_estimation">💰 精准价值评估</string>
+    <string name="remove_all_ads_new">🚫 移除所有广告</string>
+    <string name="free_trial_day_new">%1$s天试用</string>
 </resources>

@@ -288,5 +288,10 @@
     <string name="info_amp_description_new"><![CDATA[Info & Descrizione]]></string>
     <string name="free_trial">%1$s giorni di prova gratuita poi</string>
     <string name="your_history_is_empty">La tua cronologia è vuota!</string>
+    <string name="unlimited_coin_identifier">📸 Identificazione illimitata delle monete</string>
+    <string name="unlimited_metal_detection">🔎 Rilevamento illimitato dei metalli</string>
+    <string name="accurate_value_estimation">💰 Stima accurata del valore</string>
+    <string name="remove_all_ads_new">🚫 Rimuovi tutte le pubblicità</string>
+    <string name="free_trial_day_new">Prova di %1$s giorni</string>
 
 </resources>

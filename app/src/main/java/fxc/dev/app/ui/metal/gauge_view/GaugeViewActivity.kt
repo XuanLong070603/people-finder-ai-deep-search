@@ -48,7 +48,7 @@ class GaugeViewActivity : BaseActivity<ActivityGaugeViewBinding, GaugeViewVM>() 
         }
 
         binding.btnPremium.safeClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java))
+            showSaleOffInApp()
         }
     }
 

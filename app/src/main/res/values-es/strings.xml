@@ -290,5 +290,9 @@
     <string name="info_amp_description_new">Info &amp; Descripción</string>
     <string name="free_trial">%1$s días de prueba gratis, luego</string>
     <string name="your_history_is_empty">¡Tu historial está vacío!</string>
-
+    <string name="unlimited_coin_identifier">📸 Identificación ilimitada de monedas</string>
+    <string name="unlimited_metal_detection">🔎 Detección ilimitada de metales</string>
+    <string name="accurate_value_estimation">💰 Estimación precisa del valor</string>
+    <string name="remove_all_ads_new">🚫 Eliminar todos los anuncios</string>
+    <string name="free_trial_day_new">Prueba de %1$s días</string>
 </resources>

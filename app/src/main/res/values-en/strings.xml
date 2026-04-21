@@ -288,5 +288,9 @@
     <string name="info_amp_description_new"><![CDATA[Info & Description]]></string>
     <string name="free_trial">%1$s Days Free Trial then</string>
     <string name="your_history_is_empty">Your history is empty!</string>
-
+    <string name="unlimited_coin_identifier">📸 Unlimited Coin Identifier</string>
+    <string name="unlimited_metal_detection">🔎 Unlimited Metal Detection</string>
+    <string name="accurate_value_estimation">💰 Accurate Value Estimation</string>
+    <string name="remove_all_ads_new">🚫 Remove all ads</string>
+    <string name="free_trial_day_new">%1$s-Days trial</string>
 </resources>

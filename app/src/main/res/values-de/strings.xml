@@ -287,5 +287,10 @@
     <string name="info_amp_description_new">Info &amp; Beschreibung</string>
     <string name="free_trial">%1$s Tage kostenlos testen, dann</string>
     <string name="your_history_is_empty">Dein Verlauf ist leer!</string>
+    <string name="unlimited_coin_identifier">📸 Unbegrenzte Münzerkennung</string>
+    <string name="unlimited_metal_detection">🔎 Unbegrenzte Metallerkennung</string>
+    <string name="accurate_value_estimation">💰 Genaue Wertschätzung</string>
+    <string name="remove_all_ads_new">🚫 Alle Werbung entfernen</string>
+    <string name="free_trial_day_new">%1$s Tage Testversion</string>
 
 </resources>

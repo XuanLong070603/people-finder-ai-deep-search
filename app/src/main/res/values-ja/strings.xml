@@ -287,5 +287,9 @@
     <string name="info_amp_description_new">情報と説明</string>
     <string name="free_trial">%1$s日間の無料トライアル後</string>
     <string name="your_history_is_empty">履歴は空です！</string>
-
+    <string name="unlimited_coin_identifier">📸 コインの無制限識別</string>
+    <string name="unlimited_metal_detection">🔎 金属の無制限検出</string>
+    <string name="accurate_value_estimation">💰 正確な価値評価</string>
+    <string name="remove_all_ads_new">🚫 すべての広告を削除</string>
+    <string name="free_trial_day_new">%1$s日間の無料トライアル</string>
 </resources>

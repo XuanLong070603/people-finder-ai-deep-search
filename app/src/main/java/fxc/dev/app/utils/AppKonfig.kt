@@ -24,5 +24,5 @@ object AppKonfig : KonfigModel {
     )
 
     //    in-app new
-    val isShowInappFreeTrial by konfig("a285_is_show_inapp_free_trial", true)
+    val isShowInappFreeTrial by konfig("a285_is_show_inapp_free_trial", false)
 }

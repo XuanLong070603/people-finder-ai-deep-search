@@ -4,13 +4,19 @@ import android.content.Intent
 import android.graphics.Paint
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.lifecycle.asLiveData
+import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
+import fxc.dev.app.BuildConfig
 import fxc.dev.app.R
 import fxc.dev.app.databinding.ActivitySubscriptionFreeTrialBinding
 import fxc.dev.app.extensions.openWebPage
@@ -19,13 +25,16 @@ import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.ui.subscription.PurchaseType
 import fxc.dev.app.ui.subscription.SubscriptionActivity
+import fxc.dev.app.utils.helper.IapPriceResolver
 import fxc.dev.common.Fox
+import fxc.dev.core.domain.model.request.UpdateDeviceAppRequest
 import fxc.dev.fox_billing.billing
 import fxc.dev.fox_billing.listener.BillingClientListener
 import fxc.dev.fox_billing.listener.SubscriptionServiceListener
 import fxc.dev.fox_billing.model.IAPProduct
 import fxc.dev.fox_billing.model.PurchaseInfo
 import fxc.dev.fox_billing.model.priceAmountMicros
+import fxc.dev.fox_tracking.entity.PurchaseTracking
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
@@ -42,6 +51,7 @@ class SubscriptionFreeTrialActivity :
     private val billingManager by lazy { Fox.billing }
     private val isBillingClientConnectedFlow = MutableStateFlow(billingManager.isConnected())
     private val pricedProductsFlow = MutableStateFlow(billingManager.getPricedProducts())
+    private var loadingDialog: AlertDialog? = null
     private val productAdapter by lazy {
         SubscriptionFreeTrialAdapter(
             this
@@ -172,8 +182,51 @@ class SubscriptionFreeTrialActivity :
             .filter { it.isNotEmpty() }
             .asLiveData()
             .observe(this) { products ->
-                showUpgradeSuccessfullyDialog()
+                updateDeviceInApp {
+                    showUpgradeSuccessfullyDialog()
+                }
             }
+    }
+
+    private fun updateDeviceInApp(callBack: () -> Unit = {}) {
+        showPleaseWaitDialog()
+        billingManager.getHighestPriorityOwnedIapProduct()?.let {
+            val period = when {
+                viewModel.isSubscribed -> {
+                    it.periods.value
+                }
+
+                viewModel.isSubscribedAds -> {
+                    PurchaseTracking.Periods.MINI.value
+                }
+
+                else -> {
+                    callBack()
+                    return@let
+                }
+            }
+
+            viewModel.updateDeviceInApp(
+                this, UpdateDeviceAppRequest(
+                    appID = BuildConfig.APPLICATION_ID,
+                    purchaseType = period,
+                    packageAmount = if (it.introductoryPeriodDays > 0) {
+                        2.0
+                    } else {
+                        IapPriceResolver.resolveUsd(this, it.productId) ?: run {
+                            callBack()
+                            return@let
+                        }
+                    }
+                )
+            ) {
+                hidePleaseWaitDialog()
+                callBack()
+            }
+        } ?: run {
+            hidePleaseWaitDialog()
+            callBack()
+        }
     }
 
     private fun showUpgradeSuccessfullyDialog() {
@@ -183,6 +236,40 @@ class SubscriptionFreeTrialActivity :
             .setPositiveButton(resources.getString(R.string.ok)) { _, _ ->
                 finishActivityResult(true)
             }.show()
+    }
+
+    private fun showPleaseWaitDialog() {
+        if (loadingDialog?.isShowing == true) return
+
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(48, 48, 48, 48)
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val progressBar = ProgressBar(this).apply {
+            isIndeterminate = true
+        }
+
+        val textView = TextView(this).apply {
+            text = getString(R.string.please_wait)
+            setPadding(32, 0, 0, 0)
+        }
+
+        container.addView(progressBar)
+        container.addView(textView)
+
+        loadingDialog = AlertDialog.Builder(this)
+            .setView(container)
+            .setCancelable(false)
+            .create()
+
+        loadingDialog?.show()
+    }
+
+    private fun hidePleaseWaitDialog() {
+        loadingDialog?.dismiss()
+        loadingDialog = null
     }
 
     override fun onConnected(isConnected: Boolean, responseCode: Int) {

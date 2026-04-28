@@ -3,12 +3,10 @@ package fxc.dev.app.ui.add
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.lifecycle.asLiveData
-import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import fxc.dev.app.R
 import fxc.dev.app.databinding.ActivityAddCoinBinding
@@ -25,7 +23,6 @@ import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.state.FetchApiState
 import fxc.dev.app.widgets.dialog.RewardAdsDialog
 import fxc.dev.core.domain.model.response.ScanCoinResponse
-import kotlinx.coroutines.launch
 import java.io.File
 
 @AndroidEntryPoint
@@ -135,34 +132,34 @@ class AddCoinActivity : BaseActivity<ActivityAddCoinBinding, AddCoinVM>() {
     }
 
     private fun showRewardAdsDialog() {
-        if (rewardAdsDialog?.isVisible == true) {
+        if (supportFragmentManager.isStateSaved ||
+            supportFragmentManager.findFragmentByTag(RewardAdsDialog.TAG) != null
+        ) {
             return
         }
-        if (rewardAdsDialog == null || rewardAdsDialog?.isAdded == true) {
-            rewardAdsDialog = RewardAdsDialog().apply {
-                type = ScanObject.COIN
+        rewardAdsDialog = RewardAdsDialog().apply {
+            type = ScanObject.COIN
 
-                setOnPremiumClickListener {
-                    showSaleOffInApp {
+            setOnPremiumClickListener {
+                showSaleOffInApp {
+                    safeDismiss()
+                    detectCoin()
+                }
+            }
+
+            setOnRewardClickListener {
+                DeviceUtils.checkUsageScan(
+                    onNotAvailable = {
+                        showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
+                    },
+                    onLimit = {
+                        showShortToast(getString(R.string.limit_reached_message_premium))
+                    },
+                    onAvailable = {
+                        showRewardedAd { detectCoin() }
                         safeDismiss()
-                        detectCoin()
                     }
-                }
-
-                setOnRewardClickListener {
-                    DeviceUtils.checkUsageScan(
-                        onNotAvailable = {
-                            showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
-                        },
-                        onLimit = {
-                            showShortToast(getString(R.string.limit_reached_message_premium))
-                        },
-                        onAvailable = {
-                            showRewardedAd { detectCoin() }
-                            safeDismiss()
-                        }
-                    )
-                }
+                )
             }
         }
         rewardAdsDialog?.show(supportFragmentManager)

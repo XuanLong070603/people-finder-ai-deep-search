@@ -219,34 +219,34 @@ class ChatEverythingActivity : BaseActivity<ActivityChatEverythingBinding, ChatE
     }
 
     private fun showRewardAdsDialog() {
-        if (rewardAdsDialog?.isVisible == true) {
+        if (supportFragmentManager.isStateSaved ||
+            supportFragmentManager.findFragmentByTag(RewardAdsChatDialog.TAG) != null
+        ) {
             return
         }
-        if (rewardAdsDialog == null || rewardAdsDialog?.isAdded == true) {
-            rewardAdsDialog = RewardAdsChatDialog().apply {
-                setOnPremiumClickListener {
-                    showSaleOffInApp {
-                        rewardAdsDialog?.safeDismiss()
-                        sendMessage(false)
-                    }
+        rewardAdsDialog = RewardAdsChatDialog().apply {
+            setOnPremiumClickListener {
+                showSaleOffInApp {
+                    rewardAdsDialog?.safeDismiss()
+                    sendMessage(false)
                 }
+            }
 
-                setOnRewardClickListener {
-                    DeviceUtils.checkUsageChat(
-                        onNotAvailable = {
-                            showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
-                        },
-                        onLimit = {
-                            showShortToast(getString(R.string.limit_reached_message_premium))
-                        },
-                        onAvailable = {
-                            rewardAdsDialog?.safeDismiss()
-                            showRewardedAd {
-                                sendMessage(false)
-                            }
+            setOnRewardClickListener {
+                DeviceUtils.checkUsageChat(
+                    onNotAvailable = {
+                        showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
+                    },
+                    onLimit = {
+                        showShortToast(getString(R.string.limit_reached_message_premium))
+                    },
+                    onAvailable = {
+                        rewardAdsDialog?.safeDismiss()
+                        showRewardedAd {
+                            sendMessage(false)
                         }
-                    )
-                }
+                    }
+                )
             }
         }
         rewardAdsDialog?.show(supportFragmentManager)

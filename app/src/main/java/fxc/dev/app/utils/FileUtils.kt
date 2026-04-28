@@ -6,14 +6,11 @@ import java.io.File
 
 object FileUtils {
     fun getImageCacheDir(context: Context): String {
-        val file: File? = if (Environment.MEDIA_MOUNTED == Environment.getExternalStorageState()) {
-            context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
-        } else {
-            context.cacheDir
+        val baseDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: context.cacheDir
+        val cachePath = File(baseDir, "cache")
+        if (!cachePath.exists()) {
+            cachePath.mkdirs()
         }
-        val path = file!!.path + "/cache"
-        val cachePath = File(path)
-        if (!cachePath.exists()) cachePath.mkdir()
-        return path
+        return cachePath.absolutePath
     }
 }

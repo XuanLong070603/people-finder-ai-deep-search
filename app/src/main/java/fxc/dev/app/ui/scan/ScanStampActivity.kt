@@ -21,6 +21,7 @@ import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.window.layout.WindowMetricsCalculator
 import com.bumptech.glide.Glide
@@ -197,15 +198,46 @@ class ScanStampActivity : BaseActivity<ActivityScanStampBinding, ScanStampVM>() 
 
     private fun setUpCamera() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
+        val previewView = binding.pvCamera
 
         cameraProviderFuture.addListener({
-            cameraProvider = cameraProviderFuture.get()
-            lensFacing = CameraSelector.LENS_FACING_BACK
-            bindCameraUseCases()
+            if (isDestroyed || isFinishing || !lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)) {
+                return@addListener
+            }
+            try {
+                cameraProvider = cameraProviderFuture.get()
+                lensFacing = CameraSelector.LENS_FACING_BACK
+
+                previewView.post {
+                    if (!isDestroyed &&
+                        !isFinishing &&
+                        lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                    ) {
+                        bindCameraUseCases()
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+
+                if (isDestroyed || isFinishing || !lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)) {
+                    return@addListener
+                }
+
+                showShortToast(getString(R.string.camera_unavailable_please_try_again))
+
+                previewView.postDelayed({
+                    if (!isDestroyed && !isFinishing) {
+                        finish()
+                    }
+                }, 800)
+            }
         }, ContextCompat.getMainExecutor(this))
     }
 
     private fun bindCameraUseCases() {
+        if (isDestroyed || isFinishing || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            return
+        }
         val metrics = WindowMetricsCalculator.getOrCreate().computeCurrentWindowMetrics(this).bounds
         val screenAspectRatio = aspectRatio(metrics.width(), metrics.height())
         val rotation = binding.pvCamera.display.rotation

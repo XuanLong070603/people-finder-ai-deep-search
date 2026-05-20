@@ -20,6 +20,8 @@ import fxc.dev.app.utils.AppKonfig
 import fxc.dev.app.utils.AppUtils
 import fxc.dev.app.utils.FirebaseConstants
 import fxc.dev.app.utils.TrueTimeProvider
+import fxc.dev.ads_debug_kit.AdsDebugKit
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat
 import fxc.dev.common.Fox
 import fxc.dev.common.premium
 import fxc.dev.common.timeAccess
@@ -76,6 +78,8 @@ class MainApplication : Application() {
     }
 
     private fun configureFrameworks() {
+        configureAdsDebugKit()
+
         Fox.tracking.configure(
             application = this,
             applicationId = BuildConfig.APPLICATION_ID,
@@ -141,6 +145,10 @@ class MainApplication : Application() {
                 CameraActivity::class.java
             )
         )
+    }
+
+    private fun configureAdsDebugKit() {
+        AdsDebugKit.initialize(this)
     }
 
     private fun initFcm() {

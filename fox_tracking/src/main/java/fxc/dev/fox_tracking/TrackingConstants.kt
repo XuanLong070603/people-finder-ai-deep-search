@@ -11,6 +11,9 @@ object EventTypeConstants {
 
 object EventKeyConstants {
     const val EVENT_NAME = "event_name"
+    const val FAILED = "failed"
+    const val COUNTRY = "country"
+    const val SESSION = "session"
 }
 
 object AdTypeConstants {
@@ -22,6 +25,7 @@ object AdTypeConstants {
 }
 
 object AdEventConstants {
+    const val AD_ADAPTERS_FAILED = "ad_adapters_failed"
     const val INTER_AD_CLICK = "inter_ad_click"
     const val INTER_AD_IMPRESSION = "inter_ad_impression"
     const val REWARDED_AD_CLICK = "rewarded_ad_click"

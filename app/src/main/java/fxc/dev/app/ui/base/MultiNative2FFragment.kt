@@ -64,27 +64,27 @@ abstract class MultiNative2FFragment<B : ViewBinding, T : BaseViewModel> : BaseF
         config.adIdHigh?.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show 2f ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 
         config.adIdMid?.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show mf ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 
         config.adIdNormal.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show ap ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 

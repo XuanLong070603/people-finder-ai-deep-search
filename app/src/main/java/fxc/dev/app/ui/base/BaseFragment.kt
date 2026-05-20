@@ -6,14 +6,19 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewbinding.ViewBinding
 import com.google.android.gms.ads.nativead.NativeAd
+import fxc.dev.app.databinding.LayoutNativeInAppAdBinding
 import fxc.dev.app.utils.AdsConstants.TIME_INTERVAL_LOAD_NATIVE_AD
+import fxc.dev.app.utils.NativeAdIdUtils
+import fxc.dev.app.utils.applyNativeInAppAdLayout
 import fxc.dev.common.Fox
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.fox_ads.ads
 import fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
 import fxc.dev.fox_tracking.firebase.FirebaseScreenTracker
@@ -22,6 +27,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseViewModel> :
     Fragment(),
@@ -29,7 +35,6 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
     protected abstract val viewModel: ViewModelType
 
     private var lastTimeLoadNativeAd = 0L
-    private var isReadyToRefreshNativeAd = false
     private var nativeAutoRefreshJob: Job? = null
 
     private var _mContext: Context? = null
@@ -97,67 +102,62 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
     fun loadSingleNative(
         viewNativeAd: ViewNativeAd,
         adId: Int,
-        autoRefresh: Boolean = true
+        autoRefresh: Boolean = true,
+        isNativeFull: Boolean = false,
+        @StringRes admobOnlyAdId: Int? = NativeAdIdUtils.hasMediaAdmobOnlyId
     ) {
         if (!canLoadNativeAd()) return
 
         if (autoRefresh) {
-            startNativeAutoRefreshTimer { loadSingleNative(viewNativeAd, adId) }
+            startNativeAutoRefreshTimer {
+                loadSingleNative(
+                    viewNativeAd,
+                    adId,
+                    isNativeFull = isNativeFull,
+                    admobOnlyAdId = admobOnlyAdId
+                )
+            }
         }
 
-        if (isReadyToRefreshNativeAd) {
-            Fox.ads.refreshNativeAd(
-                adId = adId,
-                onAdLoaded = {
-                    preparePopulateNativeAdView(it, viewNativeAd)
-                    isReadyToRefreshNativeAd = false
-                }
-            )
-            return
-        }
-
-        val preloadNativeAd = Fox.ads.getPreloadNativeAdById(adId)
+        val preloadNativeAd = Fox.ads.consumePreloadNativeAdOrLast(adId)
 
         if (preloadNativeAd != null) {
             preparePopulateNativeAdView(preloadNativeAd, viewNativeAd)
         } else {
-            Fox.ads.preloadNativeAd(
+            Fox.ads.refreshNativeAd(
                 adId = adId,
                 onAdLoaded = {
                     preparePopulateNativeAdView(it, viewNativeAd)
-                }
+                },
+                onAdFailed = {
+                    if (!viewNativeAd.hasNativeAd()) {
+                        showNativeInAppAd(viewNativeAd, isNativeFull)
+                    }
+                },
+                admobOnlyAdId = admobOnlyAdId
             )
         }
     }
 
     fun loadSingleNative(
-        listPairNative: List<Triple<ViewNativeAd, Int, Boolean>>
+        listPairNative: List<Triple<ViewNativeAd, Int, Boolean>>,
+        @StringRes admobOnlyAdId: Int? = NativeAdIdUtils.hasMediaAdmobOnlyId
     ) {
         if (!canLoadNativeAd()) return
 
-        if (isReadyToRefreshNativeAd) {
-            listPairNative.forEachIndexed { index, triple ->
-                Fox.ads.refreshNativeAd(
-                    adId = triple.second,
-                    onAdLoaded = {
-                        preparePopulateNativeAdView(
-                            it,
-                            triple.first,
-                            index != listPairNative.lastIndex
-                        )
-                        isReadyToRefreshNativeAd = index != listPairNative.lastIndex
-                    }
-                )
-            }
-            return
-        }
-
         listPairNative.forEachIndexed { index, triple ->
             if (triple.third) {
-                startNativeAutoRefreshTimer { loadSingleNative(triple.first, triple.second) }
+                startNativeAutoRefreshTimer {
+                    loadSingleNative(
+                        triple.first,
+                        triple.second,
+                        isNativeFull = false,
+                        admobOnlyAdId = admobOnlyAdId
+                    )
+                }
             }
 
-            val preloadNativeAd = Fox.ads.getPreloadNativeAdById(triple.second)
+            val preloadNativeAd = Fox.ads.consumePreloadNativeAdOrLast(triple.second)
 
             if (preloadNativeAd != null) {
                 preparePopulateNativeAdView(
@@ -166,7 +166,7 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
                     index != listPairNative.lastIndex
                 )
             } else {
-                Fox.ads.preloadNativeAd(
+                Fox.ads.refreshNativeAd(
                     adId = triple.second,
                     onAdLoaded = {
                         preparePopulateNativeAdView(
@@ -174,10 +174,28 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
                             triple.first,
                             index != listPairNative.lastIndex
                         )
-                    }
+                    },
+                    onAdFailed = {
+                        if (!triple.first.hasNativeAd()) {
+                            showNativeInAppAd(triple.first, false)
+                        }
+                    },
+                    admobOnlyAdId = admobOnlyAdId
                 )
             }
         }
+    }
+
+    private fun showNativeInAppAd(viewNativeAd: ViewNativeAd, isNativeFull: Boolean) {
+        if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
+
+        Timber.tag(AdDebugTags.NATIVE).d("event=single_in_app_fallback_show host=${this::class.java.simpleName} isNativeFull=$isNativeFull")
+        val inAppAdBinding = LayoutNativeInAppAdBinding.inflate(layoutInflater)
+        inAppAdBinding.applyNativeInAppAdLayout(isNativeFull)
+        inAppAdBinding.root.setOnClickListener {
+            (activity as? BaseActivity<*, *>)?.showSaleOffInApp()
+        }
+        viewNativeAd.populateCustomAd(inAppAdBinding.root)
     }
 
     fun startNativeAutoRefreshTimer(loadNativeCallback: () -> Unit) {
@@ -189,8 +207,6 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 while (isActive) {
                     delay(TIME_INTERVAL_LOAD_NATIVE_AD)
-
-                    isReadyToRefreshNativeAd = true
 
                     if ((activity as? BaseActivity<*, *>)?.isFullDialogShowing() == false) {
                         loadNativeCallback.invoke()
@@ -219,6 +235,7 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
         if (!isNoDelay) {
             lastTimeLoadNativeAd = System.currentTimeMillis()
         }
+        Timber.tag(AdDebugTags.NATIVE).d("event=single_populate_native host=${this::class.java.simpleName} noDelay=$isNoDelay adapter=${nativeAd.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
         viewNativeAd.populate(nativeAd)
     }
 

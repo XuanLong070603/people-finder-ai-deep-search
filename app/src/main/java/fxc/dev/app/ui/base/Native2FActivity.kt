@@ -67,27 +67,27 @@ abstract class Native2FActivity<B : ViewBinding, T : BaseViewModel> : BaseActivi
         adIdHigh?.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show 2f ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 
         adIdMid?.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show mf ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 
         adIdNormal.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show ap ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 

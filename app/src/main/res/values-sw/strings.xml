@@ -116,6 +116,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">Hakikisha sarafu haiko ukungu sana au giza sana</string>
     <string name="coin_scan_tips">Vidokezo vya Kuchanganua Sarafu</string>
     <string name="sale_offer">Ofa ya Mauzo</string>
+    <string name="native_in_app_title">Pata Premium</string>
+    <string name="native_in_app_subtitle">kwa vipengele bila kikomo</string>
+    <string name="native_in_app_feature_coin_identifier">📸 Kitambulisho cha Sarafu Bila Kikomo</string>
+    <string name="native_in_app_feature_metal_detection">🔎 Ugunduzi wa Chuma Bila Kikomo</string>
+    <string name="native_in_app_feature_value_estimation">💰 Makadirio Sahihi ya Thamani</string>
+    <string name="native_in_app_feature_remove_ads">🚫 Ondoa matangazo yote</string>
+    <string name="native_in_app_cta">Boresha sasa</string>
     <string name="see_all">Tazama Zote</string>
     <string name="info_amp_description"><![CDATA[Taarifa & Maelezo]]></string>
     <string name="grade">Daraja</string>

@@ -98,6 +98,7 @@ dependencies {
     implementation(project(":fox_ads"))
     implementation(project(":fox_billing"))
     implementation(project(":fox_tracking"))
+    implementation("fxc.dev:android-ads-debug-kit:0.0.1-SNAPSHOT")
 
     // Core
     implementation(libs.androidx.core.ktx)

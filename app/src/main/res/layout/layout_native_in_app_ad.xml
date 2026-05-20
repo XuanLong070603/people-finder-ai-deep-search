@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dimen_267"
+    android:background="@drawable/bg_native_in_app_ad"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/ivBackground"
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="@dimen/dimen_0"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_native_in_app_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ImageContrastCheck" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/coinStartGuideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.6" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/titleEndGuideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.77" />
+
+    <ImageView
+        android:id="@+id/ivAppIcon"
+        android:layout_width="@dimen/dimen_54"
+        android:layout_height="@dimen/dimen_54"
+        android:layout_marginStart="@dimen/dimen_24"
+        android:layout_marginTop="@dimen/dimen_26"
+        android:contentDescription="@null"
+        android:src="@drawable/img_native_in_app_icon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen_10"
+        android:ellipsize="end"
+        android:fontFamily="@font/inter_bold"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/native_in_app_title"
+        android:textColor="@color/neutral1"
+        android:textSize="@dimen/dimen_18"
+        app:layout_constraintEnd_toStartOf="@id/titleEndGuideline"
+        app:layout_constraintStart_toEndOf="@id/ivAppIcon"
+        app:layout_constraintTop_toTopOf="@id/ivAppIcon"
+        tools:ignore="SpUsage,TextSizeCheck" />
+
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/inter_bold"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/native_in_app_subtitle"
+        android:textColor="@color/neutral1"
+        android:textSize="@dimen/dimen_18"
+        android:textStyle="italic"
+        app:layout_constraintEnd_toEndOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="@id/tvTitle"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        tools:ignore="SpUsage,TextSizeCheck" />
+
+    <TextView
+        android:id="@+id/tvFeatureCoinIdentifier"
+        style="@style/NativeInAppAdFeatureText"
+        android:layout_marginStart="@dimen/dimen_24"
+        android:layout_marginTop="@dimen/dimen_14"
+        android:text="@string/native_in_app_feature_coin_identifier"
+        app:layout_constraintEnd_toStartOf="@id/coinStartGuideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivAppIcon" />
+
+    <TextView
+        android:id="@+id/tvFeatureMetalDetection"
+        style="@style/NativeInAppAdFeatureText"
+        android:layout_marginTop="@dimen/dimen_7"
+        android:text="@string/native_in_app_feature_metal_detection"
+        app:layout_constraintEnd_toStartOf="@id/coinStartGuideline"
+        app:layout_constraintStart_toStartOf="@id/tvFeatureCoinIdentifier"
+        app:layout_constraintTop_toBottomOf="@id/tvFeatureCoinIdentifier" />
+
+    <TextView
+        android:id="@+id/tvFeatureValueEstimation"
+        style="@style/NativeInAppAdFeatureText"
+        android:layout_marginTop="@dimen/dimen_7"
+        android:text="@string/native_in_app_feature_value_estimation"
+        app:layout_constraintEnd_toStartOf="@id/coinStartGuideline"
+        app:layout_constraintStart_toStartOf="@id/tvFeatureCoinIdentifier"
+        app:layout_constraintTop_toBottomOf="@id/tvFeatureMetalDetection" />
+
+    <TextView
+        android:id="@+id/tvFeatureRemoveAds"
+        style="@style/NativeInAppAdFeatureText"
+        android:layout_marginTop="@dimen/dimen_7"
+        android:text="@string/native_in_app_feature_remove_ads"
+        app:layout_constraintEnd_toStartOf="@id/coinStartGuideline"
+        app:layout_constraintStart_toStartOf="@id/tvFeatureCoinIdentifier"
+        app:layout_constraintTop_toBottomOf="@id/tvFeatureValueEstimation" />
+
+    <TextView
+        android:id="@+id/tvAction"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/dimen_46"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginBottom="@dimen/dimen_16"
+        android:background="@drawable/bg_native_in_app_ad_cta"
+        android:elevation="@dimen/dimen_8"
+        android:fontFamily="@font/inter_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/native_in_app_cta"
+        android:textAllCaps="true"
+        android:textColor="#380707"
+        android:textSize="@dimen/dimen_16"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

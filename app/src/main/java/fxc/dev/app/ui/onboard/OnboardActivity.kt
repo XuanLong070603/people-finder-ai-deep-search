@@ -59,11 +59,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding, OnboardVM>(), OnTab
     override fun onChangeTab() {
         timeoutJob?.cancel()
         if (binding.vpOnboard.currentItem == onboardFragmentList.size - 1) {
-            Fox.ads.updateIsAfterFlow2f(true)
-            startActivity(Intent(this, MainActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            })
-            finish()
+            goToMain()
         } else {
             binding.vpOnboard.setCurrentItem(binding.vpOnboard.currentItem + 1, true)
         }
@@ -101,7 +97,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding, OnboardVM>(), OnTab
 
                         val pendingShowBackgroundAd = position == 2
 
-                        Fox.ads.backgroundInterstitialAdUtils.setPendingShowAd(
+                        Fox.ads.setBackgroundInterstitialPending(
                             pendingShowBackgroundAd
                         )
 
@@ -121,4 +117,18 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding, OnboardVM>(), OnTab
     private fun initListener() {}
 
     private fun bindVM() {}
+
+    override fun onInAppPurchaseSuccess() {
+        super.onInAppPurchaseSuccess()
+        goToMain()
+    }
+
+    private fun goToMain() {
+        if (isFinishing || isDestroyed) return
+        Fox.ads.updateIsAfterFlow2f(true)
+        startActivity(Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        })
+        finish()
+    }
 }

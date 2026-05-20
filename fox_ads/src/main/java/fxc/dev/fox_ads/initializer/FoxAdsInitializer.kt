@@ -7,6 +7,7 @@ import fxc.dev.common.Fox
 import fxc.dev.common.premium
 import fxc.dev.common.premium.PremiumInitializer
 import fxc.dev.common.utils.timber.TimberInitializer
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.fox_ads.AdsManager
 import fxc.dev.fox_tracking.initializer.TrackingInitializer
 import fxc.dev.fox_tracking.tracking
@@ -22,7 +23,7 @@ class FoxAdsInitializer : Initializer<AdsManager> {
             trackingManager = Fox.tracking,
             premiumManager = Fox.premium
         ).apply {
-            Timber.tag("Initializer").d("AdsManager initialized successfully!")
+            Timber.tag(AdDebugTags.INIT).d("event=ads_manager_initialized")
         }
 
     override fun dependencies(): MutableList<Class<out Initializer<*>>> = mutableListOf(

@@ -20,6 +20,7 @@ abstract class Native2FFragment<B : ViewBinding, T : BaseViewModel> : BaseFragme
 
     open val adIdHigh: Int? = null
     open val adIdMid: Int? = null
+    open val isNativeFull: Boolean = false
 
     private var isFirstResume = true
 
@@ -48,7 +49,11 @@ abstract class Native2FFragment<B : ViewBinding, T : BaseViewModel> : BaseFragme
                 if (nativeAd != null) {
                     getNativeAdContainer().populate(nativeAd)
                 } else {
-                    loadSingleNative(getNativeAdContainer(), adIdNormal)
+                    loadSingleNative(
+                        getNativeAdContainer(),
+                        adIdNormal,
+                        isNativeFull = isNativeFull
+                    )
                 }
             }
         }
@@ -62,27 +67,27 @@ abstract class Native2FFragment<B : ViewBinding, T : BaseViewModel> : BaseFragme
         adIdHigh?.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show 2f ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 
         adIdMid?.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show mf ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 
         adIdNormal.let { id ->
             val tag = resources.getResourceEntryName(id)
 
-            if (Fox.ads.singleNativePreloadAdUtils.isAdAvailable(tag)) {
+            if (Fox.ads.isNative2FAvailable(tag)) {
                 toastDebug("Show ap ad")
-                return Fox.ads.singleNativePreloadAdUtils.getNative2FAd(tag)
+                return Fox.ads.getNative2FAd(tag)
             }
         }
 

@@ -21,5 +21,7 @@ object AdsConstants : AbstractAdsConstants() {
     override val ADMOB_INTERSTITIAL_BACKGROUND_ID = resources.getString(R.string.ads_interstitial_background_id)
     override val ADMOB_INTERSTITIAL_OPEN_HIGH_ID = resources.getString(R.string.ads_interstitial_open_2F_id)
     override val ADMOB_INTERSTITIAL_OPEN_MEDIUM_ID = resources.getString(R.string.ads_interstitial_open_MF_id)
+    override val ADMOB_INTERSTITIAL_ADMOB_ONLY_ID = resources.getString(R.string.ads_interstitial_admob_only_id)
     override val ADMOB_REWARDED_ID = resources.getString(R.string.ads_rewarded_id)
+    override val ADMOB_REWARDED_ADMOB_ONLY_ID = resources.getString(R.string.ads_rewarded_admob_only_id)
 }

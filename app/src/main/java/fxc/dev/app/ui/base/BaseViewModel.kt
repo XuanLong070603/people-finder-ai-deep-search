@@ -24,7 +24,7 @@ constructor() : ViewModel() {
         get() = Fox.premium.isSubscribedAds()
 
     val nativeAdsFlow by lazy {
-        Fox.ads.nativeAdUtils.nativeAdsFlow
+        Fox.ads.nativeAdsFlow
     }
 
     private val _hasSensor = MutableStateFlow(false)

@@ -13,6 +13,7 @@ android {
 
 dependencies {
     implementation(project(":common"))
+    implementation("fxc.dev:android-ads-debug-kit:0.0.1-SNAPSHOT")
 
     // Common
     implementation(libs.androidx.startup)

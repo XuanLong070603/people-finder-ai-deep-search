@@ -13,7 +13,10 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
 import fxc.dev.common.premium.IPremiumManager
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
+import fxc.dev.fox_ads.AdsDebugBridge
 import fxc.dev.fox_ads.base.BaseAdUtils
 import fxc.dev.fox_ads.extensions.trackAdRevenueOnPaid
 import fxc.dev.fox_ads.ump.GoogleMobileAdsConsentManager
@@ -32,6 +35,7 @@ class BannerAdUtils internal constructor(
     private val trackingManager: ITrackingManager,
     private val googleMobileAdsConsentManager: GoogleMobileAdsConsentManager
 ) : BaseAdUtils(premiumManager, trackingManager) {
+    // DO NOT MODIFY ads_debug Timber format unless maintaining AndroidAdsDebugKit parser.
     fun loadAdaptiveBanner(
         adViewContainer: FrameLayout,
         activity: Activity,
@@ -40,7 +44,7 @@ class BannerAdUtils internal constructor(
         onAdFailedToLoad: (() -> Unit)? = null
     ) {
         val adView = AdView(activity)
-        adView.adUnitId = adId ?: bannerAdId
+        adView.adUnitId = AdsDebugBridge.resolveAdUnitId(adId ?: bannerAdId, adId ?: bannerAdId)
         adViewContainer.removeAllViews()
         adViewContainer.addView(adView)
         val adSize = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -64,7 +68,7 @@ class BannerAdUtils internal constructor(
         onAdFailedToLoad: (() -> Unit)? = null
     ): String {
         val adView = AdView(activity)
-        adView.adUnitId = adId ?: bannerAdId
+        adView.adUnitId = AdsDebugBridge.resolveAdUnitId(adId ?: bannerAdId, adId ?: bannerAdId)
         adViewContainer.removeAllViews()
         adViewContainer.addView(adView)
         val adSize = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -99,7 +103,7 @@ class BannerAdUtils internal constructor(
         onAdFailedToLoad: (() -> Unit)? = null
     ) {
         val adView = AdView(context)
-        adView.adUnitId = adId ?: bannerAdId
+        adView.adUnitId = AdsDebugBridge.resolveAdUnitId(adId ?: bannerAdId, adId ?: bannerAdId)
         adViewContainer.removeAllViews()
         adViewContainer.addView(adView)
         adView.setAdSize(adSize)
@@ -114,27 +118,30 @@ class BannerAdUtils internal constructor(
         onAdFailedToLoad: (() -> Unit)? = null
     ) {
         if (!googleMobileAdsConsentManager.canRequestAds) {
-            Timber.d("Mobile Ads consent manager cannot request ads.")
+            Timber.tag(AdDebugTags.BANNER).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.BANNER} placement=${adView.adUnitId} adUnit=${adView.adUnitId} reason=consent_not_ready")
             onAdFailedToLoad?.invoke()
             return
         }
-
+        Timber.tag(AdDebugTags.BANNER).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_START} unit=${AdsLog.Unit.BANNER} placement=${adView.adUnitId} adUnit=${adView.adUnitId}")
         adView.adListener = object : AdListener() {
             override fun onAdLoaded() {
                 super.onAdLoaded()
-                Timber.d("Ad was loaded.")
+                Timber.tag(AdDebugTags.BANNER).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_SUCCESS} unit=${AdsLog.Unit.BANNER} placement=${adView.adUnitId} adUnit=${adView.adUnitId} network=${adView.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
                 onAdLoaded?.invoke()
-                adView.trackAdRevenueOnPaid(trackingManager = trackingManager)
+                adView.trackAdRevenueOnPaid(trackingManager = trackingManager, debugPlacement = adView.adUnitId)
             }
 
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 super.onAdFailedToLoad(adError)
-                Timber.e("Ad failed to load, domain: ${adError.domain}, code: ${adError.code}, message: ${adError.message}.")
+                Timber.tag(AdDebugTags.BANNER).e(
+                    "${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.BANNER} placement=${adView.adUnitId} adUnit=${adView.adUnitId} code=${adError.code} message=${adError.message}"
+                )
                 onAdFailedToLoad?.invoke()
             }
 
             override fun onAdClicked() {
                 super.onAdClicked()
+                Timber.tag(AdDebugTags.BANNER).d("${AdsLog.MARKER} event=${AdsLog.Event.CLICK} unit=${AdsLog.Unit.BANNER} placement=${adView.adUnitId} adUnit=${adView.adUnitId}")
                 val firebaseBundle = bundleOf(
                     firebaseConstants.SCREEN_NAME to adView.context::class.java.simpleName,
                     firebaseConstants.AD_TYPE to AdTypeConstants.BANNER,
@@ -151,6 +158,7 @@ class BannerAdUtils internal constructor(
 
             override fun onAdImpression() {
                 super.onAdImpression()
+                Timber.tag(AdDebugTags.BANNER).d("${AdsLog.MARKER} event=${AdsLog.Event.IMPRESSION} unit=${AdsLog.Unit.BANNER} placement=${adView.adUnitId} adUnit=${adView.adUnitId}")
                 val firebaseBundle = bundleOf(
                     firebaseConstants.SCREEN_NAME to adView.context::class.java.simpleName,
                     firebaseConstants.AD_TYPE to AdTypeConstants.BANNER,

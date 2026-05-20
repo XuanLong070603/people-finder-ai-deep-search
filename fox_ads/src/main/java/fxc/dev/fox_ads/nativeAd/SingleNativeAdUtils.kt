@@ -9,7 +9,10 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.VideoOptions
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdOptions
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
 import fxc.dev.common.premium.IPremiumManager
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
+import fxc.dev.fox_ads.AdsDebugBridge
 import fxc.dev.fox_ads.base.BaseAdUtils
 import fxc.dev.fox_ads.extensions.trackAdRevenueOnPaid
 import fxc.dev.fox_ads.ump.GoogleMobileAdsConsentManager
@@ -25,6 +28,7 @@ class SingleNativeAdUtils internal constructor(
     private val trackingManager: ITrackingManager,
     private val googleMobileAdsConsentManager: GoogleMobileAdsConsentManager,
 ) : BaseAdUtils(premiumManager, trackingManager) {
+    // DO NOT MODIFY ads_debug Timber format unless maintaining AndroidAdsDebugKit parser.
     fun loadAd(
         activity: Activity,
         @StringRes adId: Int,
@@ -32,13 +36,15 @@ class SingleNativeAdUtils internal constructor(
         onLoadFailed: () -> Unit,
         onAdLoaded: (NativeAd) -> Unit,
     ) {
+        val placement = AdsDebugBridge.placementName(activity, adId)
+        val requestAdUnitId = AdsDebugBridge.resolveAdUnitId(placement, activity.resources.getString(adId))
         if (!appAllowShowAd) {
-            Timber.d("App not allow to show ad.")
+            Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=$placement adUnit=$requestAdUnitId reason=app_not_allow adId=$adId")
             return
         }
 
         if (!googleMobileAdsConsentManager.canRequestAds) {
-            Timber.d("Mobile Ads consent manager cannot request ads.")
+            Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=$placement adUnit=$requestAdUnitId reason=consent_not_ready adId=$adId")
             onLoadFailed()
             return
         }
@@ -56,12 +62,15 @@ class SingleNativeAdUtils internal constructor(
         val adListener = object : AdListener() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 super.onAdFailedToLoad(adError)
-                Timber.e("Ad failed to load, domain: ${adError.domain}, code: ${adError.code}, message: ${adError.message}.")
+                Timber.tag(AdDebugTags.NATIVE).e(
+                    "${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=$placement adUnit=$requestAdUnitId adId=$adId code=${adError.code} message=${adError.message}"
+                )
                 onLoadFailed()
             }
 
             override fun onAdClicked() {
                 super.onAdClicked()
+                Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.CLICK} unit=${AdsLog.Unit.NATIVE} placement=$placement adUnit=$requestAdUnitId")
                 val firebaseBundle = bundleOf(
                     firebaseConstants.SCREEN_NAME to activity::class.java.simpleName,
                     firebaseConstants.AD_TYPE to AdTypeConstants.NATIVE,
@@ -79,6 +88,7 @@ class SingleNativeAdUtils internal constructor(
 
             override fun onAdImpression() {
                 super.onAdImpression()
+                Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.IMPRESSION} unit=${AdsLog.Unit.NATIVE} placement=$placement adUnit=$requestAdUnitId")
                 val firebaseBundle = bundleOf(
                     firebaseConstants.SCREEN_NAME to activity::class.java.simpleName,
                     firebaseConstants.AD_TYPE to AdTypeConstants.NATIVE,
@@ -96,20 +106,22 @@ class SingleNativeAdUtils internal constructor(
         }
 
         val adLoader = AdLoader
-            .Builder(activity, activity.resources.getString(adId))
+            .Builder(activity, requestAdUnitId)
             .withAdListener(adListener)
             .withNativeAdOptions(nativeAdOptions)
             .forNativeAd { ad ->
-                Timber.d("Loaded nativeAd = $ad.")
-                ad.trackAdRevenueOnPaid(trackingManager)
+                Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_SUCCESS} unit=${AdsLog.Unit.NATIVE} placement=$placement adUnit=$requestAdUnitId adId=$adId requestedCount=$numberOfAdsToLoad activity=${activity::class.java.simpleName} network=${ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
+                NativeAdDebugMetadataStore.record(ad, placement, requestAdUnitId)
+                ad.trackAdRevenueOnPaid(trackingManager, debugPlacement = placement, debugAdUnitId = requestAdUnitId)
                 if (activity.isDestroyed || activity.isFinishing || activity.isChangingConfigurations) {
+                    Timber.tag(AdDebugTags.NATIVE).d("event=list_loaded_destroyed adId=$adId activity=${activity::class.java.simpleName}")
                     ad.destroy()
                     return@forNativeAd
                 }
                 onAdLoaded(ad)
             }
             .build()
-
+        Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_START} unit=${AdsLog.Unit.NATIVE} placement=$placement adUnit=$requestAdUnitId adId=$adId requestedCount=$numberOfAdsToLoad")
         if (numberOfAdsToLoad > 1) {
             repeat(numberOfAdsToLoad) {
                 adLoader.loadAd(defaultAdRequest)

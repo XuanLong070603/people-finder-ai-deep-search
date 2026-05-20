@@ -113,4 +113,15 @@
         <item name="cornerSizeTopRight">12dp</item>
     </style>
 
+    <style name="NativeInAppAdFeatureText">
+        <item name="android:layout_width">@dimen/dimen_0</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">#FEECC8</item>
+        <item name="android:textSize">@dimen/dimen_12</item>
+    </style>
+
 </resources>

@@ -13,6 +13,7 @@ android {
 dependencies {
     implementation(project(":common"))
     implementation(project(":fox_tracking"))
+    implementation("io.github.kiluss2:android-ads-debug-kit:0.1.0")
 
     // Common
     implementation(libs.androidx.constraint)
@@ -28,7 +29,6 @@ dependencies {
     implementation(libs.gms.ads)
     implementation(libs.gms.adsIdentifier)
     implementation(libs.ump)
-    implementation(libs.facebook.mediation)
     implementation(libs.pangle) {
         exclude(group = "com.pangle.global", module = "tiktok-business-android-sdk-comp")
     }

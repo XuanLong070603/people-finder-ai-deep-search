@@ -397,7 +397,7 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
     }
 
     private fun showDialog2FStatus() {
-        val statusMap = Fox.ads.singleNativePreloadAdUtils.getAllAdLoadStatus()
+        val statusMap = Fox.ads.getNative2FLoadStatus()
 
         if (statusMap.isEmpty()) {
             showShortToast("No native ad status found.")
@@ -425,18 +425,12 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
     }
 
     private fun showInterstitialLogDialog() {
-        val inters = listOf(
-            Fox.ads.openInterstitialHighAdUtils,
-            Fox.ads.openInterstitialMediumAdUtils,
-            Fox.ads.openInterstitialAdUtils
-        )
-
         val message = buildString {
             append("Interstitial Ads Log Status:\n\n")
-            inters.forEach { inter ->
-                val (loaded, showed, failed) = inter.getLogCount()
+            Fox.ads.getOpenInterstitialLogCounts().forEach { (tag, logCount) ->
+                val (loaded, showed, failed) = logCount
                 append(
-                    "${inter.getTag()} → " +
+                    "$tag → " +
                             "Loaded: $loaded, " +
                             "Showed: $showed, " +
                             "Failed: $failed\n"

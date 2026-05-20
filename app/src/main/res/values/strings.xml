@@ -95,6 +95,13 @@
     <string name="feature">Feature</string>
     <string name="obverse">Observe</string>
     <string name="sale_offer">Sale Offer</string>
+    <string name="native_in_app_title">Upgrade Premium</string>
+    <string name="native_in_app_subtitle">for unlimited features</string>
+    <string name="native_in_app_feature_coin_identifier">📸 Unlimited Coin Identifier</string>
+    <string name="native_in_app_feature_metal_detection">🔎 Unlimited Metal Detection</string>
+    <string name="native_in_app_feature_value_estimation">💰 Accurate Value Estimation</string>
+    <string name="native_in_app_feature_remove_ads">🚫 Remove all ads</string>
+    <string name="native_in_app_cta">Upgrade now</string>
     <string name="see_all">See All</string>
     <string name="info_amp_description"><![CDATA[Info & Description]]></string>
     <string name="grade">Grade</string>

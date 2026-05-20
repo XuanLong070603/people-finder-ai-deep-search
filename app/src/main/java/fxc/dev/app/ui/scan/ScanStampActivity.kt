@@ -79,7 +79,7 @@ class ScanStampActivity : BaseActivity<ActivityScanStampBinding, ScanStampVM>() 
             } else {
                 showShortToast("No Image Selected")
             }
-            Fox.ads.backgroundInterstitialAdUtils.setPendingShowAd(isPending = false)
+            Fox.ads.setBackgroundInterstitialPending(false)
         }
 
     private val cropImageLauncher =
@@ -188,7 +188,7 @@ class ScanStampActivity : BaseActivity<ActivityScanStampBinding, ScanStampVM>() 
         }
 
         binding.imgGallery.safeClickListener {
-            Fox.ads.backgroundInterstitialAdUtils.setPendingShowAd(isPending = true)
+            Fox.ads.setBackgroundInterstitialPending(true)
             startForSingleImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
     }

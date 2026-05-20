@@ -14,8 +14,11 @@ import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.appopen.AppOpenAd
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.common.premium.IPremiumManager
 import fxc.dev.fox_ads.AdsManager
+import fxc.dev.fox_ads.AdsDebugBridge
 import fxc.dev.fox_ads.base.BaseAdUtils
 import fxc.dev.fox_ads.extensions.trackAdRevenueOnPaid
 import fxc.dev.fox_ads.ump.GoogleMobileAdsConsentManager
@@ -37,6 +40,7 @@ class AppOpenAdUtils internal constructor(
     private val disableAppOpenAdActivities: List<Class<*>>
 ) : BaseAdUtils(premiumManager, trackingManager),
     DefaultLifecycleObserver {
+    // DO NOT MODIFY ads_debug Timber format unless maintaining AndroidAdsDebugKit parser.
     private val activityLifecycleCallbacks = AdActivityLifecycleCallbacks()
     private var appOpenAd: AppOpenAd? = null
     private var isLoadingAd = false
@@ -56,13 +60,14 @@ class AppOpenAdUtils internal constructor(
      * Load an ad.
      */
     internal fun loadAd() {
+        val requestAdUnitId = AdsDebugBridge.resolveAdUnitId(APP_OPEN_PLACEMENT, appOpenAdId)
         if (!appAllowShowAd) {
-            Timber.d("App not allow to show ad.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=$requestAdUnitId reason=app_not_allow")
             return
         }
 
         if (!googleMobileAdsConsentManager.canRequestAds) {
-            Timber.d("Mobile Ads consent manager cannot request ads.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=$requestAdUnitId reason=consent_not_ready")
             return
         }
 
@@ -73,17 +78,18 @@ class AppOpenAdUtils internal constructor(
 
         ++countLoadAppOpenAds
         isLoadingAd = true
+        Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_START} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=$requestAdUnitId")
 
         AppOpenAd.load(
             application,
-            appOpenAdId,
+            requestAdUnitId,
             defaultAdRequest,
             object : AppOpenAd.AppOpenAdLoadCallback() {
                 override fun onAdLoaded(ad: AppOpenAd) {
                     super.onAdLoaded(ad)
-                    Timber.d("Ad was loaded.")
+                    Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_SUCCESS} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=$requestAdUnitId retryCount=$countLoadAppOpenAds network=${ad.responseInfo.loadedAdapterResponseInfo?.adSourceName}")
                     appOpenAd = ad
-                    appOpenAd?.trackAdRevenueOnPaid(trackingManager)
+                    appOpenAd?.trackAdRevenueOnPaid(trackingManager, debugPlacement = APP_OPEN_PLACEMENT)
                     isLoadingAd = false
                     loadTime = Date().time
                     countLoadAppOpenAds = 0
@@ -91,7 +97,9 @@ class AppOpenAdUtils internal constructor(
 
                 override fun onAdFailedToLoad(adError: LoadAdError) {
                     super.onAdFailedToLoad(adError)
-                    Timber.e("Ad failed to load, domain: ${adError.domain}, code: ${adError.code}, message: ${adError.message}")
+                    Timber.tag(AdDebugTags.APP_OPEN).e(
+                        "${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=$requestAdUnitId code=${adError.code} message=${adError.message}"
+                    )
                     isLoadingAd = false
                     if (countLoadAppOpenAds < MAX_RETRY_LOAD_AD) {
                         loadAd()
@@ -123,13 +131,13 @@ class AppOpenAdUtils internal constructor(
     ) {
         // If the app open ad is already showing, do not show the ad again.
         if (isShowingAd) {
-            Timber.d("The app open ad is already showing.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=already_showing adUnit=$appOpenAdId")
             return
         }
 
         appOpenAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
-                Timber.d("Ad dismissed full screen content.")
+                Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_DISMISSED} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=${appOpenAd?.adUnitId}")
                 appOpenAd = null
                 isShowingAd = false
                 adsManager.updateIsShowingFullScreenAd(false)
@@ -139,7 +147,7 @@ class AppOpenAdUtils internal constructor(
             }
 
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                Timber.e("Ad failed to show full screen content: ${adError.message}")
+                Timber.tag(AdDebugTags.APP_OPEN).e("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_FAIL} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=${appOpenAd?.adUnitId} code=${adError.code} message=${adError.message}")
                 appOpenAd = null
                 isShowingAd = false
                 adsManager.updateIsShowingFullScreenAd(false)
@@ -148,13 +156,14 @@ class AppOpenAdUtils internal constructor(
             }
 
             override fun onAdShowedFullScreenContent() {
-                Timber.d("Ad showed full screen content")
+                Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_SUCCESS} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=${appOpenAd?.adUnitId}")
                 isShowingAd = true
                 adsManager.updateIsShowingFullScreenAd(true)
             }
 
             override fun onAdClicked() {
                 super.onAdClicked()
+                Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.CLICK} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=${appOpenAd?.adUnitId}")
                 val firebaseBundle = bundleOf(
                     firebaseConstants.SCREEN_NAME to activity::class.java.simpleName,
                     firebaseConstants.AD_TYPE to AdTypeConstants.APP_OPEN,
@@ -171,6 +180,7 @@ class AppOpenAdUtils internal constructor(
 
             override fun onAdImpression() {
                 super.onAdImpression()
+                Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.IMPRESSION} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=${appOpenAd?.adUnitId}")
                 val firebaseBundle = bundleOf(
                     firebaseConstants.SCREEN_NAME to activity::class.java.simpleName,
                     firebaseConstants.AD_TYPE to AdTypeConstants.APP_OPEN,
@@ -187,12 +197,12 @@ class AppOpenAdUtils internal constructor(
         }
 
         if (activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            Timber.d("Will show ad.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_START} unit=${AdsLog.Unit.APP_OPEN} placement=$APP_OPEN_PLACEMENT adUnit=${appOpenAd?.adUnitId} activity=${activity::class.java.simpleName}")
             appOpenAd?.show(activity)
 //            isShowingAd = true
 //            adsManager.updateIsShowingFullScreenAd(true)
         } else {
-            Timber.d("The ad can not be shown when app is not in foreground.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=not_foreground activity=${activity::class.java.simpleName}")
         }
     }
 
@@ -205,40 +215,40 @@ class AppOpenAdUtils internal constructor(
      */
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
-        Timber.d("onStart")
+        Timber.tag(AdDebugTags.APP_OPEN).d("event=lifecycle_on_start")
 
         if (isPendingShowAd) {
-            Timber.d("App was pending show ad.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=pending_show")
             return
         }
 
         // If the app open ad is already showing, do not show the ad again.
         if (isShowingAd) {
-            Timber.d("The app open ad is already showing.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=already_showing")
             return
         }
 
         // Check that another full screen ad are being displayed, do not show app open ad over overlapping full screen ad.
         if (adsManager.checkIsShowingFullScreenAd()) {
-            Timber.d("Another full screen ad are being displayed. Do not show app open ad over overlapping")
+            Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=fullscreen_overlap")
             return
         }
 
         if (!appAllowShowAd) {
-            Timber.d("App not allow to show ad.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=app_not_allow")
             return
         }
 
         // If the app open ad is not available yet, invoke the callback.
         if (!isAdAvailable()) {
-            Timber.d("The app open ad is not ready yet.")
+            Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=not_ready")
             loadAd()
             return
         }
 
         activityLifecycleCallbacks.currentActivity?.let { currentActivity ->
             if (disableAppOpenAdActivities.any { it.name == currentActivity.javaClass.name }) {
-                Timber.d("${currentActivity.javaClass.name} disabled show app open ad.")
+                Timber.tag(AdDebugTags.APP_OPEN).d("event=show_skipped reason=disabled_activity activity=${currentActivity.javaClass.name}")
             } else {
                 showWelcomeBackScreen(currentActivity)
             }
@@ -255,7 +265,7 @@ class AppOpenAdUtils internal constructor(
         }
 
         override fun onActivityStarted(activity: Activity) {
-            Timber.d("onActivityStarted: $activity")
+            Timber.tag(AdDebugTags.LIFECYCLE).d("event=activity_started activity=${activity::class.java.name}")
             currentActivity = activity
         }
 
@@ -266,7 +276,7 @@ class AppOpenAdUtils internal constructor(
         }
 
         override fun onActivityStopped(activity: Activity) {
-            Timber.d("onActivityStopped: $activity")
+            Timber.tag(AdDebugTags.LIFECYCLE).d("event=activity_stopped activity=${activity::class.java.name}")
         }
 
         override fun onActivitySaveInstanceState(
@@ -276,7 +286,7 @@ class AppOpenAdUtils internal constructor(
         }
 
         override fun onActivityDestroyed(activity: Activity) {
-            Timber.d("onActivityDestroyed: $activity")
+            Timber.tag(AdDebugTags.LIFECYCLE).d("event=activity_destroyed activity=${activity::class.java.name}")
             currentActivity = null
         }
     }
@@ -287,5 +297,6 @@ class AppOpenAdUtils internal constructor(
 
     companion object {
         private const val MAX_RETRY_LOAD_AD = 3
+        private const val APP_OPEN_PLACEMENT = "ads_app_open_id"
     }
 }

@@ -111,6 +111,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">确保硬币不太模糊也不太暗</string>
     <string name="coin_scan_tips">硬币扫描提示</string>
     <string name="sale_offer">出售优惠</string>
+    <string name="native_in_app_title">升级到高级版</string>
+    <string name="native_in_app_subtitle">享受无限功能</string>
+    <string name="native_in_app_feature_coin_identifier">📸 无限硬币识别</string>
+    <string name="native_in_app_feature_metal_detection">🔎 无限金属检测</string>
+    <string name="native_in_app_feature_value_estimation">💰 精准价值估算</string>
+    <string name="native_in_app_feature_remove_ads">🚫 移除所有广告</string>
+    <string name="native_in_app_cta">立即升级</string>
     <string name="see_all">查看全部</string>
     <string name="info_amp_description"><![CDATA[信息 & 描述]]></string>
     <string name="grade">评级</string>

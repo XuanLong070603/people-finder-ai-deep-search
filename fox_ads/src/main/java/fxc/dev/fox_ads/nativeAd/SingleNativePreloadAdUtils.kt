@@ -11,8 +11,11 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.VideoOptions
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdOptions
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
 import fxc.dev.common.premium.IPremiumManager
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.fox_ads.AdActivityLifecycleCallbacks
+import fxc.dev.fox_ads.AdsDebugBridge
 import fxc.dev.fox_ads.base.BaseAdUtils
 import fxc.dev.fox_ads.extensions.trackAdRevenueOnPaid
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FAd
@@ -35,6 +38,7 @@ class SingleNativePreloadAdUtils internal constructor(
     private val context: Context,
     private val activityLifecycleCallbacks: AdActivityLifecycleCallbacks
 ) : BaseAdUtils(premiumManager, trackingManager) {
+    // DO NOT MODIFY ads_debug Timber format unless maintaining AndroidAdsDebugKit parser.
 
     companion object {
         private val RETRY_DELAY_MS = 3.seconds
@@ -52,8 +56,9 @@ class SingleNativePreloadAdUtils internal constructor(
         onLoadFailed: (() -> Unit)? = null,
         onAdLoaded: ((Native2FAd) -> Unit)? = null
     ) {
+        val requestAdUnitId = AdsDebugBridge.resolveAdUnitId(native2FAd.tagName, native2FAd.adId)
         if (!googleMobileAdsConsentManager.canRequestAds) {
-            Timber.d("[${native2FAd.tagName}] Consent not granted → skip load.")
+            Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=${native2FAd.tagName} adUnit=$requestAdUnitId reason=consent_not_ready")
             onLoadFailed?.invoke()
             return
         }
@@ -71,9 +76,7 @@ class SingleNativePreloadAdUtils internal constructor(
         val adListener = object : AdListener() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 onLoadFailed?.invoke()
-
-                // for debug
-                Timber.e("[$tag] Ad failed for ${native2FAd.adId} → ${adError.message} (errorCode: ${adError.code})")
+                Timber.tag(AdDebugTags.NATIVE).e("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=$tag adUnit=$requestAdUnitId code=${adError.code} message=${adError.message}")
                 updateAdStatus(tag) { current ->
                     current.increment(NativeAdStatusType.FAILED)
                 }
@@ -83,13 +86,13 @@ class SingleNativePreloadAdUtils internal constructor(
                         AdRequest.ERROR_CODE_INTERNAL_ERROR
                     )
                 ) {
-                    Timber.w("[$tag] Network error detected → stop retry, will retry when network available")
+                    Timber.tag(AdDebugTags.NATIVE).w("event=2f_retry_deferred reason=network placement=$tag adUnit=${native2FAd.adId}")
                     hasNetworkPending = true
                     return
                 }
 
                 if (adError.code == AdRequest.ERROR_CODE_NO_FILL) {
-                    Timber.w("[$tag] No fill error detected → stop retry")
+                    Timber.tag(AdDebugTags.NATIVE).w("event=2f_retry_stopped reason=no_fill placement=$tag adUnit=${native2FAd.adId}")
                     return
                 }
 
@@ -97,7 +100,7 @@ class SingleNativePreloadAdUtils internal constructor(
             }
 
             override fun onAdClicked() {
-                Timber.w("[$tag] click ne")
+                Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.CLICK} unit=${AdsLog.Unit.NATIVE} placement=$tag adUnit=$requestAdUnitId")
                 activityLifecycleCallbacks.currentActivity?.let {
                     val firebaseBundle = bundleOf(
                         firebaseConstants.SCREEN_NAME to it::class.java.simpleName,
@@ -116,7 +119,7 @@ class SingleNativePreloadAdUtils internal constructor(
             }
 
             override fun onAdImpression() {
-                Timber.w("[$tag] impression ne")
+                Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.IMPRESSION} unit=${AdsLog.Unit.NATIVE} placement=$tag adUnit=$requestAdUnitId")
                 activityLifecycleCallbacks.currentActivity?.let {
                     val firebaseBundle = bundleOf(
                         firebaseConstants.SCREEN_NAME to it::class.java.simpleName,
@@ -134,21 +137,20 @@ class SingleNativePreloadAdUtils internal constructor(
                 }
             }
         }
-
-        val adLoader = AdLoader.Builder(context, native2FAd.adId)
+        Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_START} unit=${AdsLog.Unit.NATIVE} placement=$tag adUnit=$requestAdUnitId")
+        val adLoader = AdLoader.Builder(context, requestAdUnitId)
             .forNativeAd { ad ->
 
                 if (native2FAd.autoReload) {
                     remainingRetry = INIT_RETRY_COUNT
                     nativeAdsMap[tag]?.ad?.destroy()
                 }
+                NativeAdDebugMetadataStore.record(ad, tag, requestAdUnitId)
                 native2FAd.ad = ad
                 nativeAdsMap[tag] = native2FAd
                 onAdLoaded?.invoke(native2FAd)
-
-                // for debug
-                ad.trackAdRevenueOnPaid(trackingManager)
-                Timber.d("[$tag] NativeAd loaded")
+                Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_SUCCESS} unit=${AdsLog.Unit.NATIVE} placement=$tag adUnit=$requestAdUnitId autoReload=${native2FAd.autoReload} network=${ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
+                ad.trackAdRevenueOnPaid(trackingManager, debugPlacement = tag, debugAdUnitId = requestAdUnitId)
                 updateAdStatus(tag) { current ->
                     current.increment(NativeAdStatusType.LOADED)
                 }
@@ -173,8 +175,7 @@ class SingleNativePreloadAdUtils internal constructor(
             }
 
             val remain = nativeAdsMap.filterValues { it1 -> it1.ad != null }
-            Timber.d("List remain size: ${remain.size}")
-            remain.keys.forEach { tag -> Timber.d(tag) }
+            Timber.tag(AdDebugTags.NATIVE).d("event=2f_consume_by_tag placement=${it.tagName} remainSize=${remain.size} remain=${remain.keys.joinToString(",")}")
         }
         return found?.ad
     }
@@ -196,8 +197,7 @@ class SingleNativePreloadAdUtils internal constructor(
             }
 
             val remain = nativeAdsMap.filterValues { it1 -> it1.ad != null }
-            Timber.d("List remain size: ${remain.size}")
-            remain.keys.forEach { tag -> Timber.d(tag) }
+            Timber.tag(AdDebugTags.NATIVE).d("event=2f_consume_first placement=${entry.key} remainSize=${remain.size} remain=${remain.keys.joinToString(",")}")
         }
 
         return result
@@ -208,12 +208,12 @@ class SingleNativePreloadAdUtils internal constructor(
         val tag = native2FAd.tagName
 
         if (!native2FAd.autoReload || nextRemaining < 0) {
-            Timber.d("[$tag] Retry count is 0 → skip retry")
+            Timber.tag(AdDebugTags.NATIVE).d("event=2f_retry_skipped placement=$tag autoReload=${native2FAd.autoReload} remainingRetry=$nextRemaining")
             return
         }
 
         Handler(Looper.getMainLooper()).postDelayed({
-            Timber.d("[$tag] Retrying load ad after delay (remaining retryCount: $remainingRetry)")
+            Timber.tag(AdDebugTags.NATIVE).d("event=2f_retry_load placement=$tag remainingRetry=$remainingRetry")
             loadAd(native2FAd = native2FAd)
         }, RETRY_DELAY_MS.inWholeMilliseconds)
     }
@@ -224,7 +224,7 @@ class SingleNativePreloadAdUtils internal constructor(
         val adsToReload = nativeAdsMap.entries.filter { it.value.autoReload }
         if (adsToReload.isEmpty()) return
 
-        Timber.d("Reloading ${adsToReload.size} native ads after network available")
+        Timber.tag(AdDebugTags.NATIVE).d("event=2f_retry_network_available count=${adsToReload.size}")
         adsToReload.forEach { (_, ad) ->
             retryLoadAd(native2FAd = ad.copy(ad = null))
         }

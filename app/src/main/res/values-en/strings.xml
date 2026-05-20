@@ -114,6 +114,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">Make sure the coin is not too blurry and too dark</string>
     <string name="coin_scan_tips">Coin Scan Tips</string>
     <string name="sale_offer">Sale Offer</string>
+    <string name="native_in_app_title">Upgrade Premium</string>
+    <string name="native_in_app_subtitle">for unlimited features</string>
+    <string name="native_in_app_feature_coin_identifier">📸 Unlimited Coin Identifier</string>
+    <string name="native_in_app_feature_metal_detection">🔎 Unlimited Metal Detection</string>
+    <string name="native_in_app_feature_value_estimation">💰 Accurate Value Estimation</string>
+    <string name="native_in_app_feature_remove_ads">🚫 Remove all ads</string>
+    <string name="native_in_app_cta">Upgrade now</string>
     <string name="see_all">See All</string>
     <string name="info_amp_description"><![CDATA[Info & Description]]></string>
     <string name="grade">Grade</string>

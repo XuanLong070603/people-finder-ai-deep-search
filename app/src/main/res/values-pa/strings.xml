@@ -114,6 +114,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">ਸੁਨਿਸ਼ਚਿਤ ਕਰੋ ਕਿ ਸਿੱਕਾ ਬਹੁਤ ਧੁੰਦਲਾ ਜਾਂ ਬਹੁਤ ਅੰਧੇਰਾ ਨਾ ਹੋਵੇ</string>
     <string name="coin_scan_tips">ਸਿੱਕਾ ਸਕੈਨ ਟਿੱਪਸ</string>
     <string name="sale_offer">ਵਿਕਰੀ ਪੇਸ਼ਕਸ਼</string>
+    <string name="native_in_app_title">ਪ੍ਰੀਮੀਅਮ ਵਿੱਚ ਅੱਪਗ੍ਰੇਡ ਕਰੋ</string>
+    <string name="native_in_app_subtitle">ਅਸੀਮਿਤ ਫੀਚਰਾਂ ਲਈ</string>
+    <string name="native_in_app_feature_coin_identifier">📸 ਅਸੀਮਿਤ ਸਿੱਕਾ ਪਛਾਣ</string>
+    <string name="native_in_app_feature_metal_detection">🔎 ਅਸੀਮਿਤ ਧਾਤੂ ਪਛਾਣ</string>
+    <string name="native_in_app_feature_value_estimation">💰 ਸਹੀ ਮੁੱਲ ਅਨੁਮਾਨ</string>
+    <string name="native_in_app_feature_remove_ads">🚫 ਸਾਰੇ ਵਿਗਿਆਪਨ ਹਟਾਓ</string>
+    <string name="native_in_app_cta">ਹੁਣੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ</string>
     <string name="see_all">ਸਭ ਵੇਖੋ</string>
     <string name="info_amp_description"><![CDATA[ਸੂਚਨਾ & ਵਰਣਨ]]></string>
     <string name="grade">ਗਰੇਡ</string>

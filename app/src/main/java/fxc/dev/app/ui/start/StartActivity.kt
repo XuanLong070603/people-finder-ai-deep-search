@@ -54,9 +54,9 @@ class StartActivity : BaseActivity<ActivityStartBinding, StartVM>() {
     private fun initView() {}
 
     private fun initListener() {
-        if (Fox.ads.openInterstitialAdUtils.isLoadFail()) {
+        if (Fox.ads.isOpenInterstitialLoadFailed()) {
             lifecycleScope.launch {
-                Fox.ads.openInterstitialAdUtils.loadAd()
+                Fox.ads.loadOpenInterstitialAd()
             }
         }
 
@@ -80,7 +80,7 @@ class StartActivity : BaseActivity<ActivityStartBinding, StartVM>() {
 
                 counterTimeShowAd = millisUntilFinished.milliseconds
 
-                if (Fox.ads.openInterstitialHighAdUtils.isAdAvailable()) {
+                if (Fox.ads.isOpenHighInterstitialAvailable()) {
                     cancel()
                     showOpenInterstitialHighAd(
                         onAdShowed = { },
@@ -88,7 +88,7 @@ class StartActivity : BaseActivity<ActivityStartBinding, StartVM>() {
                     )
                 }
 
-                if (Fox.ads.openInterstitialAdUtils.isAdAvailable() && millisUntilFinished < 5.seconds.inWholeMilliseconds) {
+                if (Fox.ads.isOpenInterstitialAvailable() && millisUntilFinished < 5.seconds.inWholeMilliseconds) {
                     cancel()
                     showOpenInterstitialAd {
                         goToNextScreen()
@@ -97,7 +97,9 @@ class StartActivity : BaseActivity<ActivityStartBinding, StartVM>() {
             }
 
             override fun onFinish() {
-                goToNextScreen()
+                showOpenInterstitialAd {
+                    goToNextScreen()
+                }
             }
         }.start()
     }

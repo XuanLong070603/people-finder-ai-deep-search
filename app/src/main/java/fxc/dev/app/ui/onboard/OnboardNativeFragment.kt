@@ -28,6 +28,8 @@ class OnboardNativeFragment : Native2FFragment<FragmentOnboardNativeBinding, Onb
     override val adIdMid: Int?
         get() = NativeAdIdUtils.fullscreenIntroMidId
 
+    override val isNativeFull: Boolean = true
+
     override fun getNativeAdContainer() = binding.viewNativeAd
 
     override val viewModel: OnboardVM by viewModels()

@@ -45,4 +45,10 @@ object NativeAdIdUtils {
 
     val hasMediaId
         get() = R.string.ads_native_has_media_view_id
+
+    val noMediaAdmobOnlyId
+        get() = R.string.ads_native_no_media_view_admob_only_id
+
+    val hasMediaAdmobOnlyId
+        get() = R.string.ads_native_has_media_view_admob_only_id
 }

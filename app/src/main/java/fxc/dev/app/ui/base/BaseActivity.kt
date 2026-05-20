@@ -22,7 +22,7 @@ import com.foxcode.android.common.nointernet.callbacks.ConnectionCallback
 import com.foxcode.android.common.nointernet.ui.NoInternetDialog
 import com.google.android.gms.ads.nativead.NativeAd
 import fxc.dev.app.R
-import fxc.dev.app.extensions.showLongToast
+import fxc.dev.app.databinding.LayoutNativeInAppAdBinding
 import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.subscription.PurchaseType
 import fxc.dev.app.ui.subscription.SubscriptionActivity
@@ -33,11 +33,14 @@ import fxc.dev.app.utils.AppKonfig
 import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.LanguageUtils
 import fxc.dev.app.utils.LanguageUtils.getCurrentAppLanguage
+import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.WindowUtils
+import fxc.dev.app.utils.applyNativeInAppAdLayout
 import fxc.dev.app.widgets.dialog.FullscreenLoadingDialog
 import fxc.dev.app.widgets.dialog.SaleOffDialog
 import fxc.dev.app.widgets.dialog.SearchDialog
 import fxc.dev.common.Fox
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.fox_ads.ads
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FAd
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FType
@@ -48,6 +51,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import kotlin.time.Duration.Companion.seconds
 
 abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseViewModel> :
@@ -65,8 +69,6 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     private var dialogSearch: SearchDialog? = null
 
     private var lastTimeLoadNativeAd = 0L
-
-    private var isReadyToRefreshNativeAd = false
 
     private var nativeAutoRefreshJob: Job? = null
 
@@ -87,7 +89,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
 
                 when (type) {
                     PurchaseType.SUB -> {
-                        saleOffCallback?.invoke()
+                        onInAppPurchaseSuccess()
                     }
 
                     PurchaseType.ADS,
@@ -112,6 +114,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             )
         )
         handleOnBack()
+        setupBackgroundInterstitialFallback()
         enableEdgeToEdge()
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -177,8 +180,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             }
         }.build()
         noInternetDialog?.setOnDismissListener {
-            Fox.ads.singleNativePreloadAdUtils.retryOnNetworkAvailable()
-            Fox.ads.openInterstitialHighAdUtils.retryOnNetworkAvailable()
+            Fox.ads.retryPendingAdsOnNetworkAvailable()
         }
     }
 
@@ -195,47 +197,59 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         onAdDismissed: () -> Unit,
     ) {
         var isRewarded = false
-        Fox.ads.rewardedAdUtils.showRewardedAd(this, onAdShowed = {}, onRewarded = {
+        Fox.ads.showRewardedAd(this, onAdShowed = {}, onRewarded = {
             isRewarded = true
         }, onAdDismissed = {
             if (isRewarded) {
                 onAdDismissed.invoke()
             }
         }, onLoadFailed = {
-            showLongToast(R.string.no_ads_available)
+            showSaleOffInApp()
         })
     }
 
-    fun showInterstitialAd(callback: () -> Unit) {
-        Fox.ads.showInterAd(this) { isUserInteraction ->
-            handleInterstitialClose(isUserInteraction, callback)
-        }
-    }
-
-    fun showInterstitialBackwardAd(callback: () -> Unit) {
-        Fox.ads.showInterBackwardAd(this) { isUserInteraction ->
-            handleInterstitialClose(isUserInteraction, callback)
-        }
-    }
-
-    fun showOpenInterstitialAd(callback: () -> Unit) {
-        Fox.ads.openInterstitialAdUtils.showAd(
+    fun showInterstitialAd(onAdFlowCompleted: () -> Unit) {
+        Fox.ads.showInterAd(
             activity = this,
-            onAdsClosed = { callback() },
-            onAdsShowed = {
+            onAdmobOnlyFailed = { showInterstitialInAppFallback(onAdFlowCompleted) },
+            callback = { wasAdShowed ->
+                handleInterstitialResult(wasAdShowed, onAdFlowCompleted)
+            }
+        )
+    }
+
+    fun showInterstitialBackwardAd(onAdFlowCompleted: () -> Unit) {
+        Fox.ads.showInterBackwardAd(
+            activity = this,
+            onAdmobOnlyFailed = { showInterstitialInAppFallback(onAdFlowCompleted) },
+            callback = { wasAdShowed ->
+                handleInterstitialResult(wasAdShowed, onAdFlowCompleted)
+            }
+        )
+    }
+
+    fun showOpenInterstitialAd(onAdFlowCompleted: () -> Unit) {
+        Fox.ads.showOpenInterstitialAd(
+            activity = this,
+            onAdShowed = {
                 if (AppPref.debugToast2F) {
                     showShortToast("show all price inter")
                 }
-            })
+            },
+            onAdmobOnlyFailed = { showInterstitialInAppFallback(onAdFlowCompleted) },
+            callback = { wasAdShowed ->
+                handleInterstitialResult(wasAdShowed, onAdFlowCompleted)
+            }
+        )
     }
 
     fun showOpenInterstitialHighAd(
         onAdShowed: () -> Unit, onAdClosed: (isAdClosed: Boolean) -> Unit
     ) {
-        Fox.ads.openInterstitialHighAdUtils.showAd(
+        Fox.ads.showOpenHighInterstitialAd(
             activity = this,
-            onAdsClosed = { isAdClosed -> onAdClosed(isAdClosed) },
-            onAdsShowed = {
+            onAdClosed = { isAdClosed -> onAdClosed(isAdClosed) },
+            onAdShowed = {
                 if (AppPref.debugToast2F) {
                     showShortToast("show 2f inter")
                 }
@@ -246,10 +260,10 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     fun showOpenInterstitialMediumAd(
         onAdShowed: () -> Unit, onAdClosed: (isAdClosed: Boolean) -> Unit
     ) {
-        Fox.ads.openInterstitialMediumAdUtils.showAd(
+        Fox.ads.showOpenMediumInterstitialAd(
             activity = this,
-            onAdsClosed = { isAdClosed -> onAdClosed(isAdClosed) },
-            onAdsShowed = {
+            onAdClosed = { isAdClosed -> onAdClosed(isAdClosed) },
+            onAdShowed = {
                 if (AppPref.debugToast2F) {
                     showShortToast("show mf inter")
                 }
@@ -257,13 +271,13 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             })
     }
 
-    private fun handleInterstitialClose(isUserInteraction: Boolean, callback: () -> Unit) {
-        if (isUserInteraction) {
+    private fun handleInterstitialResult(wasAdShowed: Boolean, onAdFlowCompleted: () -> Unit) {
+        if (wasAdShowed) {
             lifecycleScope.launch {
                 try {
                     showFullScreenLoadingDialog()
                     delay(1.seconds)
-                    callback()
+                    onAdFlowCompleted()
                 } catch (e: Exception) {
                     e.printStackTrace()
                 } finally {
@@ -271,8 +285,49 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
                 }
             }
         } else {
-            callback()
+            onAdFlowCompleted()
         }
+    }
+
+    private fun showInterstitialInAppFallback(onAdFlowCompleted: () -> Unit) {
+        if (viewModel.isSubscribed || viewModel.isSubscribedAds) {
+            onAdFlowCompleted()
+            return
+        }
+
+        var isCallbackCalled = false
+        val continueOnce = {
+            if (!isCallbackCalled) {
+                isCallbackCalled = true
+                onAdFlowCompleted()
+            }
+        }
+
+        setOnDismissSaleOffDialog(continueOnce)
+        showSaleOffInApp(callback = continueOnce)
+    }
+
+    private fun setupBackgroundInterstitialFallback() {
+        Fox.ads.setOnBackgroundInterstitialFallbackListener { activity, onFallbackCompleted ->
+            (activity as? BaseActivity<*, *>)?.showBackgroundInterstitialInAppFallback(
+                onFallbackCompleted
+            )
+        }
+    }
+
+    private fun showBackgroundInterstitialInAppFallback(onFallbackCompleted: () -> Unit) {
+        if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
+
+        var isCallbackCalled = false
+        val completeOnce = {
+            if (!isCallbackCalled) {
+                isCallbackCalled = true
+                onFallbackCompleted()
+            }
+        }
+
+        setOnDismissSaleOffDialog(completeOnce)
+        showSaleOffInApp(callback = completeOnce)
     }
 
     fun createNative2FAd(
@@ -301,7 +356,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
                     ads.filter { isAllow2F || it.type == Native2FType.NATIVE_ALL_PRICE }
 
                 filteredAds.forEach { ad ->
-                    Fox.ads.singleNativePreloadAdUtils.loadAd(ad)
+                    Fox.ads.preloadNative2FAd(ad)
                 }
 
                 delay(type.delayAfterLoad)
@@ -310,67 +365,53 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     }
 
     fun loadSingleNative(
-        viewNativeAd: ViewNativeAd, adId: Int, autoRefresh: Boolean = true
+        viewNativeAd: ViewNativeAd,
+        adId: Int,
+        autoRefresh: Boolean = true,
+        @StringRes admobOnlyAdId: Int? = NativeAdIdUtils.hasMediaAdmobOnlyId
     ) {
         if (!canLoadNativeAd()) return
 
         if (autoRefresh) {
-            startNativeAutoRefreshTimer { loadSingleNative(viewNativeAd, adId) }
+            startNativeAutoRefreshTimer {
+                loadSingleNative(viewNativeAd, adId, admobOnlyAdId = admobOnlyAdId)
+            }
         }
 
-        if (isReadyToRefreshNativeAd) {
-            Fox.ads.refreshNativeAd(
-                adId = adId,
-                onAdLoaded = {
-                    preparePopulateNativeAdView(it, viewNativeAd)
-                    isReadyToRefreshNativeAd = false
-                }
-            )
-            return
-        }
-
-        val preloadNativeAd = Fox.ads.getPreloadNativeAdById(adId)
+        val preloadNativeAd = Fox.ads.consumePreloadNativeAdOrLast(adId)
 
         if (preloadNativeAd != null) {
             preparePopulateNativeAdView(preloadNativeAd, viewNativeAd)
         } else {
-            Fox.ads.preloadNativeAd(
+            Fox.ads.refreshNativeAd(
                 adId = adId,
                 onAdLoaded = {
                     preparePopulateNativeAdView(it, viewNativeAd)
-                }
+                },
+                onAdFailed = {
+                    if (!viewNativeAd.hasNativeAd()) {
+                        showNativeInAppAd(viewNativeAd)
+                    }
+                },
+                admobOnlyAdId = admobOnlyAdId
             )
         }
     }
 
     fun loadSingleNative(
-        listPairNative: List<Triple<ViewNativeAd, Int, Boolean>>
+        listPairNative: List<Triple<ViewNativeAd, Int, Boolean>>,
+        @StringRes admobOnlyAdId: Int? = NativeAdIdUtils.hasMediaAdmobOnlyId
     ) {
         if (!canLoadNativeAd()) return
 
-        if (isReadyToRefreshNativeAd) {
-            listPairNative.forEachIndexed { index, triple ->
-                Fox.ads.refreshNativeAd(
-                    adId = triple.second,
-                    onAdLoaded = {
-                        preparePopulateNativeAdView(
-                            it,
-                            triple.first,
-                            index != listPairNative.lastIndex
-                        )
-                        isReadyToRefreshNativeAd = index != listPairNative.lastIndex
-                    }
-                )
-            }
-            return
-        }
-
         listPairNative.forEachIndexed { index, triple ->
             if (triple.third) {
-                startNativeAutoRefreshTimer { loadSingleNative(triple.first, triple.second) }
+                startNativeAutoRefreshTimer {
+                    loadSingleNative(triple.first, triple.second, admobOnlyAdId = admobOnlyAdId)
+                }
             }
 
-            val preloadNativeAd = Fox.ads.getPreloadNativeAdById(triple.second)
+            val preloadNativeAd = Fox.ads.consumePreloadNativeAdOrLast(triple.second)
 
             if (preloadNativeAd != null) {
                 preparePopulateNativeAdView(
@@ -379,7 +420,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
                     index != listPairNative.lastIndex
                 )
             } else {
-                Fox.ads.preloadNativeAd(
+                Fox.ads.refreshNativeAd(
                     adId = triple.second,
                     onAdLoaded = {
                         preparePopulateNativeAdView(
@@ -387,10 +428,28 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
                             triple.first,
                             index != listPairNative.lastIndex
                         )
-                    }
+                    },
+                    onAdFailed = {
+                        if (!triple.first.hasNativeAd()) {
+                            showNativeInAppAd(triple.first)
+                        }
+                    },
+                    admobOnlyAdId = admobOnlyAdId
                 )
             }
         }
+    }
+
+    private fun showNativeInAppAd(viewNativeAd: ViewNativeAd) {
+        if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
+
+        Timber.tag(AdDebugTags.NATIVE).d("event=single_in_app_fallback_show host=${this::class.java.simpleName}")
+        val inAppAdBinding = LayoutNativeInAppAdBinding.inflate(layoutInflater)
+        inAppAdBinding.applyNativeInAppAdLayout()
+        inAppAdBinding.root.setOnClickListener {
+            showSaleOffInApp()
+        }
+        viewNativeAd.populateCustomAd(inAppAdBinding.root)
     }
 
     private fun canLoadNativeAd(): Boolean {
@@ -406,6 +465,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         if (!isNoDelay) {
             lastTimeLoadNativeAd = System.currentTimeMillis()
         }
+        Timber.tag(AdDebugTags.NATIVE).d("event=single_populate_native host=${this::class.java.simpleName} noDelay=$isNoDelay adapter=${nativeAd.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
         viewNativeAd.populate(nativeAd)
     }
 
@@ -418,8 +478,6 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 while (isActive) {
                     delay(TIME_INTERVAL_LOAD_NATIVE_AD)
-
-                    isReadyToRefreshNativeAd = true
 
                     if (!isFullDialogShowing()) {
                         loadNativeCallback.invoke()
@@ -519,14 +577,21 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             saleOffDialog = SaleOffDialog(this)
         }
         saleOffDialog?.setOnSuccessPurchaseListener {
-            saleOffCallback?.invoke()
+            onInAppPurchaseSuccess()
         }
         saleOffDialog?.setOnClickDismissListener {
-            Fox.ads.backgroundInterstitialAdUtils.setPendingShowAd(false)
+            Fox.ads.setBackgroundInterstitialPending(false)
             saleOffDismissCallback?.invoke()
+            saleOffDismissCallback = null
             saleOffCallback = null
             saleOffDialog = null
         }
         saleOffDialog?.show()
+    }
+
+    protected open fun onInAppPurchaseSuccess() {
+        saleOffCallback?.invoke()
+        saleOffCallback = null
+        saleOffDismissCallback = null
     }
 }

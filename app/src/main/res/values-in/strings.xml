@@ -116,6 +116,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">Pastikan koin tidak terlalu buram atau terlalu gelap</string>
     <string name="coin_scan_tips">Tips Pindai Koin</string>
     <string name="sale_offer">Penawaran jual</string>
+    <string name="native_in_app_title">Tingkatkan ke Premium</string>
+    <string name="native_in_app_subtitle">untuk fitur tanpa batas</string>
+    <string name="native_in_app_feature_coin_identifier">📸 Identifikasi Koin Tanpa Batas</string>
+    <string name="native_in_app_feature_metal_detection">🔎 Deteksi Logam Tanpa Batas</string>
+    <string name="native_in_app_feature_value_estimation">💰 Estimasi Nilai Akurat</string>
+    <string name="native_in_app_feature_remove_ads">🚫 Hapus semua iklan</string>
+    <string name="native_in_app_cta">Tingkatkan sekarang</string>
     <string name="see_all">Lihat Semua</string>
     <string name="info_amp_description"><![CDATA[Info & Deskripsi]]></string>
     <string name="grade">Kelas</string>

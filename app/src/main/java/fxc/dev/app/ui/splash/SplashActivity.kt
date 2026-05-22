@@ -220,6 +220,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
 
     private fun preloadAds() {
         Fox.ads.preloadNativeAd(NativeAdIdUtils.hasMediaId)
+        preloadBackgroundOpenNativeAd()
 
         val nativeLanguage2FAds = listOf(
             createNative2FAd(Native2FType.NATIVE_2F, NativeAdIdUtils.languageHighId, true),

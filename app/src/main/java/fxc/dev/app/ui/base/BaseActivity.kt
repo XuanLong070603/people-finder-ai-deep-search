@@ -37,10 +37,12 @@ import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.WindowUtils
 import fxc.dev.app.utils.applyNativeInAppAdLayout
 import fxc.dev.app.widgets.dialog.FullscreenLoadingDialog
+import fxc.dev.app.widgets.dialog.OpenNativeAdDialog
 import fxc.dev.app.widgets.dialog.SaleOffDialog
 import fxc.dev.app.widgets.dialog.SearchDialog
 import fxc.dev.common.Fox
 import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
+import fxc.dev.fox_ads.BackgroundOpenNativeAdCallbacks
 import fxc.dev.fox_ads.ads
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FAd
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FType
@@ -63,6 +65,9 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         get() = requireBinding()
 
     private var fullScreenLoadingDialog: FullscreenLoadingDialog? = null
+    private var openNativeAdDialog: OpenNativeAdDialog? = null
+    private var isLoadingBackgroundOpenNativeAd = false
+    private var backgroundOpenNativeLoadJob: Job? = null
 
     private var noInternetDialog: NoInternetDialog? = null
 
@@ -143,6 +148,11 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
 
     override fun onDestroy() {
         super.onDestroy()
+        backgroundOpenNativeLoadJob?.cancel()
+        backgroundOpenNativeLoadJob = null
+        isLoadingBackgroundOpenNativeAd = false
+        openNativeAdDialog?.dismiss()
+        openNativeAdDialog = null
         dismissFullScreenLoadingDialog()
         stopNativeAutoRefreshTimer()
     }
@@ -313,6 +323,9 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
                 onFallbackCompleted
             )
         }
+        Fox.ads.setOnBackgroundOpenNativeAdListener { activity, callbacks ->
+            (activity as? BaseActivity<*, *>)?.handleBackgroundOpenNativeAd(callbacks) == true
+        }
     }
 
     private fun showBackgroundInterstitialInAppFallback(onFallbackCompleted: () -> Unit) {
@@ -328,6 +341,135 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
 
         setOnDismissSaleOffDialog(completeOnce)
         showSaleOffInApp(callback = completeOnce)
+    }
+
+    private fun handleBackgroundOpenNativeAd(
+        callbacks: BackgroundOpenNativeAdCallbacks
+    ): Boolean {
+        if (!AppKonfig.abOpenNativeBackground) return false
+        if (viewModel.isSubscribed || viewModel.isSubscribedAds) return true
+
+        if (!Fox.ads.canShowInterstitialLikeAd()) {
+            Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_skipped reason=interval host=${this::class.java.simpleName}")
+            return true
+        }
+
+        if (openNativeAdDialog?.isShowing == true || isLoadingBackgroundOpenNativeAd || isFullDialogShowing()) {
+            Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_skipped reason=busy host=${this::class.java.simpleName}")
+            return true
+        }
+
+        val cachedNativeAd = Fox.ads.consumePreloadNativeAd(NativeAdIdUtils.openId)
+        if (cachedNativeAd != null) {
+            showBackgroundOpenNativeAd(cachedNativeAd, callbacks)
+        } else {
+            loadBackgroundOpenNativeAd(callbacks)
+        }
+        return true
+    }
+
+    private fun loadBackgroundOpenNativeAd(callbacks: BackgroundOpenNativeAdCallbacks) {
+        isLoadingBackgroundOpenNativeAd = true
+        backgroundOpenNativeLoadJob?.cancel()
+        backgroundOpenNativeLoadJob = lifecycleScope.launch {
+            delay(BACKGROUND_OPEN_NATIVE_LOAD_TIMEOUT)
+            if (isLoadingBackgroundOpenNativeAd) {
+                isLoadingBackgroundOpenNativeAd = false
+                Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_fallback_in_app reason=timeout host=${this@BaseActivity::class.java.simpleName}")
+                showBackgroundOpenNativeInAppFallback(callbacks)
+            }
+        }
+        Fox.ads.refreshNativeAd(
+            adId = NativeAdIdUtils.openId,
+            onAdLoaded = { nativeAd ->
+                if (!isLoadingBackgroundOpenNativeAd) {
+                    nativeAd.destroy()
+                    return@refreshNativeAd
+                }
+                backgroundOpenNativeLoadJob?.cancel()
+                backgroundOpenNativeLoadJob = null
+                isLoadingBackgroundOpenNativeAd = false
+                if (isFinishing || isDestroyed) {
+                    nativeAd.destroy()
+                    callbacks.onAdFlowCancelled()
+                    return@refreshNativeAd
+                }
+                showBackgroundOpenNativeAd(nativeAd, callbacks)
+            },
+            onAdFailed = {
+                if (!isLoadingBackgroundOpenNativeAd) return@refreshNativeAd
+                backgroundOpenNativeLoadJob?.cancel()
+                backgroundOpenNativeLoadJob = null
+                isLoadingBackgroundOpenNativeAd = false
+                if (isFinishing || isDestroyed) {
+                    callbacks.onAdFlowCancelled()
+                    return@refreshNativeAd
+                }
+                Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_fallback_in_app reason=load_failed host=${this::class.java.simpleName}")
+                showBackgroundOpenNativeInAppFallback(callbacks)
+            },
+            admobOnlyAdId = NativeAdIdUtils.hasMediaAdmobOnlyId
+        )
+    }
+
+    private fun showBackgroundOpenNativeInAppFallback(callbacks: BackgroundOpenNativeAdCallbacks) {
+        showBackgroundInterstitialInAppFallback {
+            callbacks.onAdFlowCompleted()
+            preloadBackgroundOpenNativeAd()
+        }
+    }
+
+    private fun showBackgroundOpenNativeAd(
+        nativeAd: NativeAd,
+        callbacks: BackgroundOpenNativeAdCallbacks
+    ) {
+        if (isFinishing || isDestroyed) {
+            nativeAd.destroy()
+            callbacks.onAdFlowCancelled()
+            return
+        }
+
+        lifecycleScope.launch {
+            while (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && isActive) {
+                delay(100)
+            }
+
+            if (isFinishing || isDestroyed || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                nativeAd.destroy()
+                callbacks.onAdFlowCancelled()
+                preloadBackgroundOpenNativeAd()
+                return@launch
+            }
+
+            callbacks.onAdShown()
+            runCatching {
+                openNativeAdDialog = OpenNativeAdDialog(
+                    activity = this@BaseActivity,
+                    nativeAd = nativeAd,
+                    onDismissed = {
+                        openNativeAdDialog = null
+                        callbacks.onAdFlowCompleted()
+                        preloadBackgroundOpenNativeAd()
+                    }
+                )
+                openNativeAdDialog?.show()
+            }.onFailure {
+                nativeAd.destroy()
+                openNativeAdDialog = null
+                callbacks.onAdFlowCancelled()
+                preloadBackgroundOpenNativeAd()
+            }
+        }
+    }
+
+    fun preloadBackgroundOpenNativeAd() {
+        if (!AppKonfig.abOpenNativeBackground) return
+        if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
+
+        Fox.ads.preloadNativeAd(
+            adId = NativeAdIdUtils.openId,
+            admobOnlyAdId = NativeAdIdUtils.hasMediaAdmobOnlyId
+        )
     }
 
     fun createNative2FAd(
@@ -533,7 +675,8 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     fun isFullDialogShowing(): Boolean {
         return listOf(
             noInternetDialog,
-            fullScreenLoadingDialog
+            fullScreenLoadingDialog,
+            openNativeAdDialog
         ).any { it?.isShowing == true }
     }
 
@@ -593,5 +736,9 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         saleOffCallback?.invoke()
         saleOffCallback = null
         saleOffDismissCallback = null
+    }
+
+    companion object {
+        private val BACKGROUND_OPEN_NATIVE_LOAD_TIMEOUT = 10.seconds
     }
 }

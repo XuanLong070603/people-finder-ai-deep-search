@@ -89,6 +89,7 @@ class AdsManager private constructor(
 
     private var isDebug2F = false
     private var onBackgroundInterstitialFallback: ((AppCompatActivity, () -> Unit) -> Unit)? = null
+    private var onBackgroundOpenNativeAd: ((AppCompatActivity, BackgroundOpenNativeAdCallbacks) -> Boolean)? = null
 
     fun configure(
         adsConstants: AbstractAdsConstants,
@@ -472,6 +473,12 @@ class AdsManager private constructor(
         onBackgroundInterstitialFallback = listener
     }
 
+    fun setOnBackgroundOpenNativeAdListener(
+        listener: ((AppCompatActivity, BackgroundOpenNativeAdCallbacks) -> Boolean)?
+    ) {
+        onBackgroundOpenNativeAd = listener
+    }
+
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
 
@@ -484,6 +491,15 @@ class AdsManager private constructor(
             if (disableAppOpenAdActivities.any { it.name == currentActivity.javaClass.name } || backgroundInterstitialAdUtils.isPending()) {
                 Timber.tag(AdDebugTags.INTERSTITIAL).d("event=background_show_skipped reason=disabled_or_pending activity=${currentActivity.javaClass.name}")
             } else {
+                val isOpenNativeHandled = onBackgroundOpenNativeAd?.invoke(
+                    currentActivity,
+                    BackgroundOpenNativeAdCallbacks(this)
+                ) == true
+                if (isOpenNativeHandled) {
+                    Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_handled activity=${currentActivity.javaClass.name}")
+                    return
+                }
+
                 if (showInter2FIfAvailable(currentActivity) {}) return
                 val showAdmobOnly = {
                     showAdmobOnlyInterstitialAd(
@@ -521,6 +537,8 @@ class AdsManager private constructor(
         return System.currentTimeMillis() - getLastTimeShowInterstitialAd() >=
                 getTimeIntervalShowInterstitialAd().inWholeMilliseconds
     }
+
+    fun canShowInterstitialLikeAd(): Boolean = canShowInterstitialLikeFallback()
 
     internal fun markFullScreenJustShown() {
         isShowingFullScreenAd.set(true)
@@ -710,6 +728,10 @@ class AdsManager private constructor(
         // so the UI can still rotate to an available ad before requesting a new one.
         return getNative2FIfAvailable() ?: nativeAdUtils.consumeAdById(adId)
         ?: nativeAdUtils.consumeLastAd()
+    }
+
+    fun consumePreloadNativeAd(@StringRes adId: Int): NativeAd? {
+        return nativeAdUtils.consumeAdById(adId)
     }
 
     fun updateTimeIntervalShowInterstitialAd(interval: Duration) {

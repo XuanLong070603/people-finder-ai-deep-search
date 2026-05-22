@@ -39,6 +39,9 @@ object NativeAdIdUtils {
     val fullscreenIntroId
         get() = R.string.ads_native_intro_full_screen_id
 
+    val openId
+        get() = R.string.ads_native_open_id
+
 
     val noMediaId
         get() = R.string.ads_native_no_media_view_id

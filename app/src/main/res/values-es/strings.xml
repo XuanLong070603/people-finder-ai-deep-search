@@ -22,6 +22,10 @@
     <string name="remove_all_ads">Eliminar todos los anuncios</string>
     <string name="life_time">Vitalicio</string>
     <string name="continue_str">Continuar</string>
+    <string name="continue_to_app">Continuar a la app</string>
+    <string name="open_native_app_title">Coin Snap - Identificador de monedas</string>
+    <string name="open_native_app_subtitle">Toma una foto e identifica monedas al instante</string>
+    <string name="open_native_cta">Abrir</string>
     <string name="most_popular">Más popular</string>
     <string name="onetime">Única vez</string>
     <string name="week">semana</string>

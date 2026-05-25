@@ -20,6 +20,10 @@
     <string name="remove_all_ads">Remove all ads</string>
     <string name="life_time">Lifetime</string>
     <string name="continue_str">Continue</string>
+    <string name="continue_to_app">Continue to app</string>
+    <string name="open_native_app_title">Coin Snap - Coin Identifier</string>
+    <string name="open_native_app_subtitle">Snap photo and instantly identify coins</string>
+    <string name="open_native_cta">Open</string>
     <string name="most_popular">Most popular</string>
     <string name="onetime">Onetime</string>
     <string name="week">week</string>

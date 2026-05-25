@@ -20,6 +20,10 @@
     <string name="remove_all_ads">حذف تمام تبلیغات</string>
     <string name="life_time">زندگی</string>
     <string name="continue_str">ادامه دادن</string>
+    <string name="continue_to_app">ادامه به برنامه</string>
+    <string name="open_native_app_title">Coin Snap - شناسایی‌کننده سکه</string>
+    <string name="open_native_app_subtitle">عکس بگیرید و سکه‌ها را فوراً شناسایی کنید</string>
+    <string name="open_native_cta">باز کردن</string>
     <string name="most_popular">محبوب‌ترین</string>
     <string name="onetime">یک‌باره</string>
     <string name="week">هفته</string>

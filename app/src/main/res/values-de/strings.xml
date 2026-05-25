@@ -19,6 +19,10 @@
     <string name="remove_all_ads">Alle Anzeigen entfernen</string>
     <string name="life_time">Lebenszeit</string>
     <string name="continue_str">Weiter</string>
+    <string name="continue_to_app">Weiter zur App</string>
+    <string name="open_native_app_title">Coin Snap - Münzenerkennung</string>
+    <string name="open_native_app_subtitle">Foto aufnehmen und Münzen sofort erkennen</string>
+    <string name="open_native_cta">Öffnen</string>
     <string name="most_popular">Am beliebtesten</string>
     <string name="onetime">Einmalig</string>
     <string name="week">Woche</string>

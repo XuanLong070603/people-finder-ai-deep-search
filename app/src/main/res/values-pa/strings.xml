@@ -20,6 +20,10 @@
     <string name="remove_all_ads">ਸਭ ਵਿਗਿਆਪਨ ਹਟਾਓ</string>
     <string name="life_time">ਜੀਵਨ</string>
     <string name="continue_str">ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="continue_to_app">ਐਪ ਤੇ ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="open_native_app_title">Coin Snap - ਸਿੱਕਾ ਪਛਾਣਕਰਤਾ</string>
+    <string name="open_native_app_subtitle">ਫੋਟੋ ਖਿੱਚੋ ਅਤੇ ਤੁਰੰਤ ਸਿੱਕਿਆਂ ਦੀ ਪਛਾਣ ਕਰੋ</string>
+    <string name="open_native_cta">ਖੋਲ੍ਹੋ</string>
     <string name="most_popular">ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ</string>
     <string name="onetime">ਇੱਕ ਵਾਰ</string>
     <string name="week">ਹਫ਼ਤਾ</string>

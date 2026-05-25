@@ -20,6 +20,10 @@
     <string name="remove_all_ads">Rimuovi tutti gli annunci</string>
     <string name="life_time">Vita</string>
     <string name="continue_str">Continua</string>
+    <string name="continue_to_app">Continua all\'app</string>
+    <string name="open_native_app_title">Coin Snap - Identificatore di monete</string>
+    <string name="open_native_app_subtitle">Scatta una foto e identifica subito le monete</string>
+    <string name="open_native_cta">Apri</string>
     <string name="most_popular">Più popolare</string>
     <string name="onetime">Una tantum</string>
     <string name="week">settimana</string>

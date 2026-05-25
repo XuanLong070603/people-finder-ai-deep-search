@@ -20,6 +20,10 @@
     <string name="remove_all_ads">সমস্ত বিজ্ঞাপন সরান</string>
     <string name="life_time">জীবনকাল</string>
     <string name="continue_str">চালিয়ে যান</string>
+    <string name="continue_to_app">অ্যাপে চালিয়ে যান</string>
+    <string name="open_native_app_title">Coin Snap - মুদ্রা শনাক্তকারী</string>
+    <string name="open_native_app_subtitle">ছবি তুলুন এবং সঙ্গে সঙ্গে মুদ্রা শনাক্ত করুন</string>
+    <string name="open_native_cta">খুলুন</string>
     <string name="most_popular">সবচেয়ে জনপ্রিয়</string>
     <string name="onetime">এক সময়</string>
     <string name="week">সপ্তাহ</string>

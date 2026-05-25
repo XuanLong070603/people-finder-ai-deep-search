@@ -20,6 +20,10 @@
     <string name="remove_all_ads">सभी विज्ञापन हटाएं</string>
     <string name="life_time">जीवनकाल</string>
     <string name="continue_str">जारी रखें</string>
+    <string name="continue_to_app">ऐप पर जारी रखें</string>
+    <string name="open_native_app_title">Coin Snap - सिक्का पहचानकर्ता</string>
+    <string name="open_native_app_subtitle">फ़ोटो लें और तुरंत सिक्कों की पहचान करें</string>
+    <string name="open_native_cta">खोलें</string>
     <string name="most_popular">सबसे लोकप्रिय</string>
     <string name="onetime">एक बार</string>
     <string name="week">सप्ताह</string>

@@ -22,6 +22,10 @@
     <string name="remove_all_ads">Ondoa matangazo yote</string>
     <string name="life_time">Maisha yote</string>
     <string name="continue_str">Endelea</string>
+    <string name="continue_to_app">Endelea kwenye programu</string>
+    <string name="open_native_app_title">Coin Snap - Kitambulisha Sarafu</string>
+    <string name="open_native_app_subtitle">Piga picha na utambue sarafu papo hapo</string>
+    <string name="open_native_cta">Fungua</string>
     <string name="most_popular">Zaidi ya Maarufu</string>
     <string name="onetime">Mara moja</string>
     <string name="week">wiki</string>

@@ -20,6 +20,10 @@
     <string name="remove_all_ads">移除所有广告</string>
     <string name="life_time">终身</string>
     <string name="continue_str">继续</string>
+    <string name="continue_to_app">继续进入应用</string>
+    <string name="open_native_app_title">Coin Snap - 硬币识别器</string>
+    <string name="open_native_app_subtitle">拍照即可即时识别硬币</string>
+    <string name="open_native_cta">打开</string>
     <string name="most_popular">最受欢迎</string>
     <string name="onetime">一次性</string>
     <string name="week">周</string>

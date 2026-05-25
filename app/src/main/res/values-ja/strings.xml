@@ -20,6 +20,10 @@
     <string name="remove_all_ads">すべての広告を削除</string>
     <string name="life_time">終身</string>
     <string name="continue_str">続行</string>
+    <string name="continue_to_app">アプリへ進む</string>
+    <string name="open_native_app_title">Coin Snap - コイン識別</string>
+    <string name="open_native_app_subtitle">写真を撮ってコインをすぐに識別</string>
+    <string name="open_native_cta">開く</string>
     <string name="most_popular">最も人気のある</string>
     <string name="onetime">ワンタイム</string>
     <string name="week">週</string>

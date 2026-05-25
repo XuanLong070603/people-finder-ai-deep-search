@@ -22,6 +22,10 @@
     <string name="remove_all_ads">Hapus semua iklan</string>
     <string name="life_time">Seumur hidup</string>
     <string name="continue_str">Lanjutkan</string>
+    <string name="continue_to_app">Lanjutkan ke aplikasi</string>
+    <string name="open_native_app_title">Coin Snap - Pengenal Koin</string>
+    <string name="open_native_app_subtitle">Ambil foto dan identifikasi koin secara instan</string>
+    <string name="open_native_cta">Buka</string>
     <string name="most_popular">Paling populer</string>
     <string name="onetime">Sekali</string>
     <string name="week">minggu</string>

@@ -4,9 +4,9 @@ import android.app.Activity
 import android.app.Application
 import android.app.ActivityManager
 import android.content.Context
-import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.os.bundleOf
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -31,7 +31,6 @@ import fxc.dev.fox_ads.nativeAd.NativeAdUtils
 import fxc.dev.fox_ads.nativeAd.SingleNativeAdUtils
 import fxc.dev.fox_ads.nativeAd.SingleNativePreloadAdUtils
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FAd
-import fxc.dev.fox_ads.nativeAd.native2FAd.NativeAdStatus
 import fxc.dev.fox_ads.rewardedAd.RewardedAdUtils
 import fxc.dev.fox_ads.ump.GoogleMobileAdsConsentManager
 import fxc.dev.fox_tracking.AdEventConstants
@@ -87,7 +86,6 @@ class AdsManager private constructor(
 
     private var isAfterFlow2f = false
 
-    private var isDebug2F = false
     private var onBackgroundInterstitialFallback: ((AppCompatActivity, () -> Unit) -> Unit)? = null
     private var onBackgroundOpenNativeAd: ((AppCompatActivity, BackgroundOpenNativeAdCallbacks) -> Boolean)? = null
 
@@ -321,7 +319,7 @@ class AdsManager private constructor(
             Context.MODE_PRIVATE
         )
         val nextSession = sharedPreferences.getLong(ADS_ADAPTER_HEALTH_SESSION, 0L) + 1L
-        sharedPreferences.edit().putLong(ADS_ADAPTER_HEALTH_SESSION, nextSession).apply()
+        sharedPreferences.edit { putLong(ADS_ADAPTER_HEALTH_SESSION, nextSession) }
         return nextSession
     }
 
@@ -579,10 +577,6 @@ class AdsManager private constructor(
                 activity = activity,
                 onAdsShowed = {
                     markFullScreenJustShown()
-                    if (isDebug2F) {
-                        Toast.makeText(application, "Show 2F inter standby.", Toast.LENGTH_SHORT)
-                            .show()
-                    }
                 },
                 onAdsClosed = { isUserInteraction ->
                     callback(isUserInteraction)
@@ -592,10 +586,6 @@ class AdsManager private constructor(
                 activity = activity,
                 onAdsShowed = {
                     markFullScreenJustShown()
-                    if (isDebug2F) {
-                        Toast.makeText(application, "Show MF inter standby.", Toast.LENGTH_SHORT)
-                            .show()
-                    }
                 },
                 onAdsClosed = { isUserInteraction ->
                     callback(isUserInteraction)
@@ -605,28 +595,12 @@ class AdsManager private constructor(
                 activity = activity,
                 onAdsShowed = {
                     markFullScreenJustShown()
-                    if (isDebug2F) {
-                        Toast.makeText(
-                            application,
-                            "Show all price inter standby.",
-                            Toast.LENGTH_SHORT
-                        )
-                            .show()
-                    }
                 },
                 onAdsClosed = { isUserInteraction ->
                     callback(isUserInteraction)
                 })
 
             else -> {
-                if (isDebug2F) {
-                    Toast.makeText(
-                        application,
-                        "No inter standby.",
-                        Toast.LENGTH_SHORT
-                    )
-                        .show()
-                }
                 return false
             }
             // 2F not available
@@ -639,9 +613,6 @@ class AdsManager private constructor(
         if (!isAfterFlow2f) return null
 
         singleNativePreloadAdUtils.getFirst2FAd()?.let {
-            if (isDebug2F) {
-                Toast.makeText(application, "Show ${it.tagName}.", Toast.LENGTH_SHORT).show()
-            }
             return it.ad
         }
 
@@ -660,10 +631,6 @@ class AdsManager private constructor(
         return singleNativePreloadAdUtils.getNative2FAd(tag)
     }
 
-    fun getNative2FLoadStatus(): Map<String, NativeAdStatus> {
-        return singleNativePreloadAdUtils.getAllAdLoadStatus()
-    }
-
     fun loadListNativeAds(
         activity: Activity,
         @StringRes adId: Int,
@@ -680,22 +647,8 @@ class AdsManager private constructor(
         )
     }
 
-    fun getOpenInterstitialLogCounts(): List<Pair<String, Triple<Int, Int, Int>>> {
-        return listOf(
-            openInterstitialHighAdUtils,
-            openInterstitialMediumAdUtils,
-            openInterstitialAdUtils
-        ).map { interstitial ->
-            interstitial.getTag() to interstitial.getLogCount()
-        }
-    }
-
     fun updateIsAfterFlow2f(value: Boolean) {
         isAfterFlow2f = value
-    }
-
-    fun updateIsDebug2F(value: Boolean) {
-        isDebug2F = value
     }
 
     fun preloadNativeAd(

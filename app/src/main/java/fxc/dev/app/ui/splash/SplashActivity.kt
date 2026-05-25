@@ -20,7 +20,6 @@ import fxc.dev.app.ui.language.LanguageActivity
 import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.ui.start.StartActivity
 import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
-import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.common.Fox
 import fxc.dev.fox_ads.AdsManager
@@ -72,8 +71,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
         MainApplication.instance.isFetchedRemoteConfig.asLiveData().observe(this) { isFetched ->
             isFetchedRemoteConfig = isFetched
         }
-
-        Fox.ads.updateIsDebug2F(AppPref.debugToast2F)
     }
 
     override fun onResume() {

@@ -20,8 +20,6 @@ import fxc.dev.fox_ads.base.BaseAdUtils
 import fxc.dev.fox_ads.extensions.trackAdRevenueOnPaid
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FAd
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FType
-import fxc.dev.fox_ads.nativeAd.native2FAd.NativeAdStatus
-import fxc.dev.fox_ads.nativeAd.native2FAd.NativeAdStatusType
 import fxc.dev.fox_ads.ump.GoogleMobileAdsConsentManager
 import fxc.dev.fox_tracking.AdEventConstants
 import fxc.dev.fox_tracking.AdTypeConstants
@@ -47,7 +45,6 @@ class SingleNativePreloadAdUtils internal constructor(
 
     // Lưu Native2FAd và số lần retry còn lại
     private val nativeAdsMap = mutableMapOf<String, Native2FAd>()
-    private val loadedNativeAdsTagList = mutableMapOf<String, NativeAdStatus>()
     private var hasNetworkPending = false
     private var remainingRetry: Int = INIT_RETRY_COUNT
 
@@ -77,9 +74,6 @@ class SingleNativePreloadAdUtils internal constructor(
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 onLoadFailed?.invoke()
                 Timber.tag(AdDebugTags.NATIVE).e("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=$tag adUnit=$requestAdUnitId code=${adError.code} message=${adError.message}")
-                updateAdStatus(tag) { current ->
-                    current.increment(NativeAdStatusType.FAILED)
-                }
 
                 if (adError.code in listOf(
                         AdRequest.ERROR_CODE_NETWORK_ERROR,
@@ -151,9 +145,6 @@ class SingleNativePreloadAdUtils internal constructor(
                 onAdLoaded?.invoke(native2FAd)
                 Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_SUCCESS} unit=${AdsLog.Unit.NATIVE} placement=$tag adUnit=$requestAdUnitId autoReload=${native2FAd.autoReload} network=${ad.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
                 ad.trackAdRevenueOnPaid(trackingManager, debugPlacement = tag, debugAdUnitId = requestAdUnitId)
-                updateAdStatus(tag) { current ->
-                    current.increment(NativeAdStatusType.LOADED)
-                }
             }
             .withAdListener(adListener)
             .withNativeAdOptions(nativeAdOptions)
@@ -168,11 +159,6 @@ class SingleNativePreloadAdUtils internal constructor(
             nativeAdsMap[tag]?.ad = null // set null after get
             // Chỉ auto reload nếu flag autoReload true
             retryLoadAd(native2FAd = found)
-
-            // for debug
-            updateAdStatus(it.tagName) { current ->
-                current.increment(NativeAdStatusType.SHOWED)
-            }
 
             val remain = nativeAdsMap.filterValues { it1 -> it1.ad != null }
             Timber.tag(AdDebugTags.NATIVE).d("event=2f_consume_by_tag placement=${it.tagName} remainSize=${remain.size} remain=${remain.keys.joinToString(",")}")
@@ -190,11 +176,6 @@ class SingleNativePreloadAdUtils internal constructor(
         entry?.let {
             nativeAdsMap[entry.key]?.ad = null // set null after get
             retryLoadAd(native2FAd = entry.value)
-
-            // for debug
-            updateAdStatus(entry.key) { current ->
-                current.increment(NativeAdStatusType.SHOWED)
-            }
 
             val remain = nativeAdsMap.filterValues { it1 -> it1.ad != null }
             Timber.tag(AdDebugTags.NATIVE).d("event=2f_consume_first placement=${entry.key} remainSize=${remain.size} remain=${remain.keys.joinToString(",")}")
@@ -233,17 +214,5 @@ class SingleNativePreloadAdUtils internal constructor(
 
     fun isAdAvailable(tag: String): Boolean {
         return nativeAdsMap[tag]?.ad != null
-    }
-
-    fun getAllAdLoadStatus(): Map<String, NativeAdStatus> {
-        return loadedNativeAdsTagList.mapValues { (_, status) -> status.copy() }
-    }
-
-    private fun updateAdStatus(
-        tag: String,
-        updater: (NativeAdStatus) -> NativeAdStatus
-    ) {
-        val current = loadedNativeAdsTagList[tag] ?: NativeAdStatus()
-        loadedNativeAdsTagList[tag] = updater(current)
     }
 }

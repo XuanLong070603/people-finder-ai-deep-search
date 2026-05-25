@@ -4,6 +4,4 @@ import com.chibatching.kotpref.KotprefModel
 
 object AppPref: KotprefModel() {
     var isFirstContainAdClick by booleanPref(true)
-    //Debug
-    var debugToast2F by booleanPref(false)
 }

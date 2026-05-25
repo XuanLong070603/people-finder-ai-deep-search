@@ -31,14 +31,12 @@ import fxc.dev.app.extensions.setTextColorGradient
 import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.utils.AppKonfig
-import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.DeviceUtils
 import fxc.dev.app.utils.helper.IapPriceResolver
 import fxc.dev.common.Fox
 import fxc.dev.common.premium
 import fxc.dev.core.domain.model.request.UpdateDeviceAppRequest
 import fxc.dev.fox_ads.ads
-import fxc.dev.fox_ads.nativeAd.native2FAd.NativeAdStatusType
 import fxc.dev.fox_billing.billing
 import fxc.dev.fox_billing.listener.BillingClientListener
 import fxc.dev.fox_billing.listener.SubscriptionServiceListener
@@ -369,24 +367,9 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
                     finishActivityResult(PurchaseType.SUB)
                 }
 
-                "769876" -> {
-                    if (!AppPref.debugToast2F) {
-                        AppPref.debugToast2F = true
-                        Fox.ads.updateIsDebug2F(true)
-                        showShortToast("Debug Toast 2F Successful!")
-                    } else {
-                        showDialog2FStatus()
-                    }
-                }
-
-                "878787" -> {
-                    showInterstitialLogDialog()
-                }
-
                 "787878" -> {
                     DeviceUtils.showUsageDebugDialog(this)
                 }
-
             }
         }
         builder.setNegativeButton(
@@ -394,55 +377,6 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
         ) { dialog, _ -> dialog.cancel() }
 
         builder.show()
-    }
-
-    private fun showDialog2FStatus() {
-        val statusMap = Fox.ads.getNative2FLoadStatus()
-
-        if (statusMap.isEmpty()) {
-            showShortToast("No native ad status found.")
-            return
-        }
-
-        val message = buildString {
-            append("Native Ads Load Status:\n\n")
-            statusMap.forEach { (tag, status) ->
-                val lastStatusText = status.lastStatus?.name ?: "N/A"
-                append(
-                    "$tag → Loaded: ${status.getCount(NativeAdStatusType.LOADED)}, " +
-                            "Showed: ${status.getCount(NativeAdStatusType.SHOWED)}, " +
-                            "Failed: ${status.getCount(NativeAdStatusType.FAILED)}, " +
-                            "Last: $lastStatusText\n"
-                )
-            }
-        }
-
-        AlertDialog.Builder(this)
-            .setTitle("2F Native Status")
-            .setMessage(message.trim())
-            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
-            .show()
-    }
-
-    private fun showInterstitialLogDialog() {
-        val message = buildString {
-            append("Interstitial Ads Log Status:\n\n")
-            Fox.ads.getOpenInterstitialLogCounts().forEach { (tag, logCount) ->
-                val (loaded, showed, failed) = logCount
-                append(
-                    "$tag → " +
-                            "Loaded: $loaded, " +
-                            "Showed: $showed, " +
-                            "Failed: $failed\n"
-                )
-            }
-        }
-
-        AlertDialog.Builder(this)
-            .setTitle("Interstitial Debug Log")
-            .setMessage(message.trim())
-            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
-            .show()
     }
 
 

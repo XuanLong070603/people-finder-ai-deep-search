@@ -51,7 +51,6 @@ class InterstitialAdUtils internal constructor(
     private var prepareLoadingAdsDialog: PrepareLoadingAdsDialog? = null
     private var autoRetryCount = MAX_AUTO_RETRY_COUNT
     private var hasNetworkPending = false
-    private var logCount = Triple(0, 0, 0) // loaded, showed, failed
     private val debugPlacement: String
         get() = tag.ifBlank { type.name.lowercase() }
 
@@ -89,7 +88,6 @@ class InterstitialAdUtils internal constructor(
 
         mAdIsLoading = true
 
-        inc(InterstitialLogType.LOADED)
         val requestAdUnitId = AdsDebugBridge.resolveAdUnitId(debugPlacement, interstitialAdId)
         Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_START} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=$requestAdUnitId type=$type")
 
@@ -102,7 +100,6 @@ class InterstitialAdUtils internal constructor(
                     Timber.tag(AdDebugTags.INTERSTITIAL).e(
                         "${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=$requestAdUnitId type=$type code=${adError.code} message=${adError.message}"
                     )
-                    inc(InterstitialLogType.FAILED)
 
                     mInterstitialAd = null
                     mAdIsLoading = false
@@ -267,7 +264,6 @@ class InterstitialAdUtils internal constructor(
 
                 override fun onAdShowedFullScreenContent() {
                     Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_SUCCESS} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=${mInterstitialAd?.adUnitId} type=$type")
-                    inc(InterstitialLogType.SHOWED)
 
                     isStartShowingAd = false
                     onAdsShowed()
@@ -375,18 +371,6 @@ class InterstitialAdUtils internal constructor(
             Timber.tag(AdDebugTags.INTERSTITIAL).d("placement=$tag type=$type $string")
         }
     }
-
-    fun inc(type: InterstitialLogType) {
-        logCount = when (type) {
-            InterstitialLogType.LOADED -> logCount.copy(first = logCount.first + 1)
-            InterstitialLogType.SHOWED -> logCount.copy(second = logCount.second + 1)
-            InterstitialLogType.FAILED -> logCount.copy(third = logCount.third + 1)
-        }
-    }
-
-    fun getLogCount(): Triple<Int, Int, Int> = logCount
-
-    fun getTag(): String = tag
 
     companion object {
         const val MAX_AUTO_RETRY_COUNT = 10

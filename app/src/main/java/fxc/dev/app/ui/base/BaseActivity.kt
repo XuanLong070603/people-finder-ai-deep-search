@@ -23,14 +23,12 @@ import com.foxcode.android.common.nointernet.ui.NoInternetDialog
 import com.google.android.gms.ads.nativead.NativeAd
 import fxc.dev.app.R
 import fxc.dev.app.databinding.LayoutNativeInAppAdBinding
-import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.subscription.PurchaseType
 import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
 import fxc.dev.app.ui.warning.WarningActivity
 import fxc.dev.app.utils.AdsConstants.TIME_INTERVAL_LOAD_NATIVE_AD
 import fxc.dev.app.utils.AppKonfig
-import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.LanguageUtils
 import fxc.dev.app.utils.LanguageUtils.getCurrentAppLanguage
 import fxc.dev.app.utils.NativeAdIdUtils
@@ -241,11 +239,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     fun showOpenInterstitialAd(onAdFlowCompleted: () -> Unit) {
         Fox.ads.showOpenInterstitialAd(
             activity = this,
-            onAdShowed = {
-                if (AppPref.debugToast2F) {
-                    showShortToast("show all price inter")
-                }
-            },
+            onAdShowed = {},
             onAdmobOnlyFailed = { showInterstitialInAppFallback(onAdFlowCompleted) },
             callback = { wasAdShowed ->
                 handleInterstitialResult(wasAdShowed, onAdFlowCompleted)
@@ -260,9 +254,6 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             activity = this,
             onAdClosed = { isAdClosed -> onAdClosed(isAdClosed) },
             onAdShowed = {
-                if (AppPref.debugToast2F) {
-                    showShortToast("show 2f inter")
-                }
                 onAdShowed()
             })
     }
@@ -274,9 +265,6 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             activity = this,
             onAdClosed = { isAdClosed -> onAdClosed(isAdClosed) },
             onAdShowed = {
-                if (AppPref.debugToast2F) {
-                    showShortToast("show mf inter")
-                }
                 onAdShowed()
             })
     }

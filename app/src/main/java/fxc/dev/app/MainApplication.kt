@@ -7,6 +7,8 @@ import com.google.firebase.Firebase
 import com.google.firebase.messaging.messaging
 import com.instacart.library.truetime.TrueTime
 import dagger.hilt.android.HiltAndroidApp
+import fxc.dev.ads_debug_kit.AdsDebugKit
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat
 import fxc.dev.app.ui.metal.camera.CameraActivity
 import fxc.dev.app.ui.scan.ScanCoinActivity
 import fxc.dev.app.ui.scan.ScanStampActivity
@@ -20,8 +22,6 @@ import fxc.dev.app.utils.AppKonfig
 import fxc.dev.app.utils.AppUtils
 import fxc.dev.app.utils.FirebaseConstants
 import fxc.dev.app.utils.TrueTimeProvider
-import fxc.dev.ads_debug_kit.AdsDebugKit
-import fxc.dev.ads_debug_kit.AdsDebugLogFormat
 import fxc.dev.common.Fox
 import fxc.dev.common.premium
 import fxc.dev.common.timeAccess
@@ -56,6 +56,12 @@ class MainApplication : Application() {
                 registerModels(AppKonfig)
             }.addOnSuccessListener {
                 Fox.ads.updateTimeIntervalShowInterstitialAd(AppKonfig.delayShowInternalInterstitial.milliseconds)
+                Timber.tag(AdsDebugLogFormat.Tag.CUSTOM).d(
+                    "%s event=Show native open remote config status=%s enabled=%s location=oncreate_application",
+                    AdsDebugLogFormat.CUSTOM_MARKER,
+                    AdsDebugLogFormat.Status.SUCCESS,
+                    AppKonfig.isShowOpenNativeBackground
+                )
                 _isFetchedRemoteConfig.value = true
             }.addOnFailureListener {
                 Fox.ads.updateTimeIntervalShowInterstitialAd(AppKonfig.delayShowInternalInterstitial.milliseconds)
@@ -143,7 +149,8 @@ class MainApplication : Application() {
                 ScanCoinActivity::class.java,
                 ScanStampActivity::class.java,
                 CameraActivity::class.java
-            )
+            ),
+            deferAutoConsentActivities = listOf(SplashActivity::class.java)
         )
     }
 

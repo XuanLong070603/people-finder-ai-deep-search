@@ -15,7 +15,7 @@ object AppKonfig : KonfigModel {
     val isShowAdIntro by konfig("a285_is_show_ad_intro", true)
     val isShowInterstitialAd by konfig("a285_is_show_interstitial_ad", true)
     val isShowAppOpenAd by konfig("a285_is_show_app_open_ad", true)
-    val abOpenNativeBackground by konfig("a285_ab_open_native_background", false)
+    val isShowOpenNativeBackground by konfig("a285_is_show_open_native_background", false)
     val delayShowInternalInterstitial by konfig("a285_delay_show_interval_interstitial", 30000)
     val navigateReinstallingId by konfig("a285_navigate_reinstalling", "")
     val abBilling by konfig("a285_ab_billing", false)

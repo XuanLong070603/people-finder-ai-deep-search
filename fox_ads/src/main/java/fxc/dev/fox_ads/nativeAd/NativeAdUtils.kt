@@ -48,7 +48,7 @@ class NativeAdUtils internal constructor(
         @StringRes adId: Int,
         isRefreshAd: Boolean,
         onAdLoaded: ((NativeAd) -> Unit)? = null,
-        onAdFailed: ((LoadAdError) -> Unit)? = null,
+        onAdFailed: (() -> Unit)? = null,
         @StringRes admobOnlyAdId: Int? = null
     ) {
         loadAdInternal(
@@ -67,7 +67,7 @@ class NativeAdUtils internal constructor(
         @StringRes requestAdId: Int,
         isRefreshAd: Boolean,
         onAdLoaded: ((NativeAd) -> Unit)?,
-        onAdFailed: ((LoadAdError) -> Unit)?,
+        onAdFailed: (() -> Unit)?,
         @StringRes admobOnlyAdId: Int?,
         canLoadAdmobOnly: Boolean
     ) {
@@ -83,11 +83,13 @@ class NativeAdUtils internal constructor(
         )
         if (!appAllowShowAd) {
             Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=$requestPlacement adUnit=$resourceAdId reason=app_not_allow cacheAdId=$cacheAdId requestAdId=$requestAdId")
+            onAdFailed?.invoke()
             return
         }
 
         if (!googleMobileAdsConsentManager.canRequestAds) {
             Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.NATIVE} placement=$requestPlacement adUnit=$resourceAdId reason=consent_not_ready cacheAdId=$cacheAdId requestAdId=$requestAdId")
+            onAdFailed?.invoke()
             return
         }
 
@@ -124,7 +126,7 @@ class NativeAdUtils internal constructor(
                         canLoadAdmobOnly = false
                     )
                 } else {
-                    onAdFailed?.invoke(adError)
+                    onAdFailed?.invoke()
                 }
             }
 

@@ -14,7 +14,6 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import com.applovin.sdk.AppLovinPrivacySettings
 import com.bytedance.sdk.openadsdk.api.PAGConstant
 import com.google.ads.mediation.pangle.PangleMediationAdapter
-import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.initialization.AdapterStatus
 import com.google.android.gms.ads.initialization.InitializationStatus
@@ -83,19 +82,25 @@ class AdsManager private constructor(
     private val googleMobileAdsConsentManager =
         GoogleMobileAdsConsentManager.getInstance(application)
     private val isMobileAdsInitializeCalled = AtomicBoolean(false)
+    private val isConsentGathering = AtomicBoolean(false)
+    private val pendingConsentCallbacks = mutableListOf<(String?) -> Unit>()
 
     private var isAfterFlow2f = false
 
     private var onBackgroundInterstitialFallback: ((AppCompatActivity, () -> Unit) -> Unit)? = null
     private var onBackgroundOpenNativeAd: ((AppCompatActivity, BackgroundOpenNativeAdCallbacks) -> Boolean)? = null
+    private var lastConsentRequestAt = 0L
+    private lateinit var deferAutoConsentActivities: List<Class<*>>
 
     fun configure(
         adsConstants: AbstractAdsConstants,
-        disableAppOpenAdActivities: List<Class<*>> = emptyList()
+        disableAppOpenAdActivities: List<Class<*>> = emptyList(),
+        deferAutoConsentActivities: List<Class<*>> = emptyList()
     ) {
         application.registerActivityLifecycleCallbacks(activityLifecycleCallbacks)
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         this.disableAppOpenAdActivities = disableAppOpenAdActivities
+        this.deferAutoConsentActivities = deferAutoConsentActivities
 
         interstitialAdUtils = InterstitialAdUtils(
             adsConstants.ADMOB_INTERSTITIAL_ID,
@@ -213,22 +218,92 @@ class AdsManager private constructor(
         activity: Activity,
         listener: OnGatherConsentListener
     ) {
+        requestConsentUpdate(
+            activity = activity,
+            source = "explicit",
+            enforceRetryInterval = false
+        ) { error ->
+            listener.onCompletion(error)
+        }
+    }
+
+    private fun requestConsentUpdate(
+        activity: Activity,
+        source: String,
+        enforceRetryInterval: Boolean = true,
+        onCompleted: ((String?) -> Unit)? = null
+    ) {
+        if (googleMobileAdsConsentManager.canRequestAds) {
+            initializeMobileAdsSdk()
+            onCompleted?.invoke(null)
+            return
+        }
+
+        val now = System.currentTimeMillis()
+        if (enforceRetryInterval &&
+            now - lastConsentRequestAt < CONSENT_REQUEST_RETRY_INTERVAL.inWholeMilliseconds
+        ) {
+            Timber.tag(AdDebugTags.INIT).d("event=consent_request_skipped reason=retry_interval source=$source")
+            onCompleted?.invoke("Consent request retry interval has not elapsed.")
+            return
+        }
+
+        onCompleted?.let { callback ->
+            synchronized(pendingConsentCallbacks) {
+                pendingConsentCallbacks.add(callback)
+            }
+        }
+
+        if (!isConsentGathering.compareAndSet(false, true)) {
+            Timber.tag(AdDebugTags.INIT).d("event=consent_request_skipped reason=in_progress source=$source")
+            return
+        }
+
+        lastConsentRequestAt = now
+        Timber.tag(AdDebugTags.INIT).d("event=consent_request_start source=$source activity=${activity::class.java.simpleName}")
         googleMobileAdsConsentManager.gatherConsent(activity) { consentError ->
             if (consentError != null) {
                 // Consent not obtained in current session.
                 Timber.tag(AdDebugTags.INIT).w("event=consent_failed code=${consentError.errorCode} message=${consentError.message}")
             }
 
-            if (googleMobileAdsConsentManager.canRequestAds) {
+            val canRequestAds = googleMobileAdsConsentManager.canRequestAds
+            Timber.tag(AdDebugTags.INIT).d("event=consent_request_complete source=$source canRequestAds=$canRequestAds")
+            if (canRequestAds) {
                 initializeMobileAdsSdk()
             }
 
-            listener.onCompletion(consentError?.message)
+            val callbacks = synchronized(pendingConsentCallbacks) {
+                pendingConsentCallbacks.toList().also { pendingConsentCallbacks.clear() }
+            }
+            isConsentGathering.set(false)
+            callbacks.forEach { it(consentError?.message) }
         }
         // This sample attempts to load ads using consent obtained in the previous session.
         if (googleMobileAdsConsentManager.canRequestAds) {
             initializeMobileAdsSdk()
         }
+    }
+
+    private fun canRequestAdsOrBootstrapConsent(source: String): Boolean {
+        if (googleMobileAdsConsentManager.canRequestAds) {
+            initializeMobileAdsSdk()
+            return true
+        }
+
+        val activity = activityLifecycleCallbacks.currentActivity as? Activity
+        if (activity == null) {
+            Timber.tag(AdDebugTags.INIT).d("event=consent_request_skipped reason=no_activity source=$source")
+            return false
+        }
+
+        if (deferAutoConsentActivities.any { it.name == activity.javaClass.name }) {
+            Timber.tag(AdDebugTags.INIT).d("event=consent_request_deferred source=$source activity=${activity::class.java.simpleName}")
+            return false
+        }
+
+        requestConsentUpdate(activity, source)
+        return false
     }
 
     private fun initializeMobileAdsSdk() {
@@ -480,46 +555,53 @@ class AdsManager private constructor(
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
 
+        val currentActivity = activityLifecycleCallbacks.currentActivity as? AppCompatActivity ?: return
+
+        if (!premiumManager.isSubscribed() &&
+            !premiumManager.isSubscribedAds() &&
+            !canRequestAdsOrBootstrapConsent("process_foreground")
+        ) {
+            return
+        }
+
         if (checkIsShowingFullScreenAd()) {
             Timber.tag(AdDebugTags.INTERSTITIAL).d("event=background_show_skipped reason=fullscreen_overlap")
             return
         }
 
-        (activityLifecycleCallbacks.currentActivity as? AppCompatActivity)?.let { currentActivity ->
-            if (disableAppOpenAdActivities.any { it.name == currentActivity.javaClass.name } || backgroundInterstitialAdUtils.isPending()) {
-                Timber.tag(AdDebugTags.INTERSTITIAL).d("event=background_show_skipped reason=disabled_or_pending activity=${currentActivity.javaClass.name}")
-            } else {
-                val isOpenNativeHandled = onBackgroundOpenNativeAd?.invoke(
-                    currentActivity,
-                    BackgroundOpenNativeAdCallbacks(this)
-                ) == true
-                if (isOpenNativeHandled) {
-                    Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_handled activity=${currentActivity.javaClass.name}")
-                    return
-                }
+        if (disableAppOpenAdActivities.any { it.name == currentActivity.javaClass.name } || backgroundInterstitialAdUtils.isPending()) {
+            Timber.tag(AdDebugTags.INTERSTITIAL).d("event=background_show_skipped reason=disabled_or_pending activity=${currentActivity.javaClass.name}")
+        } else {
+            val isOpenNativeHandled = onBackgroundOpenNativeAd?.invoke(
+                currentActivity,
+                BackgroundOpenNativeAdCallbacks(this)
+            ) == true
+            if (isOpenNativeHandled) {
+                Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_handled activity=${currentActivity.javaClass.name}")
+                return
+            }
 
-                if (showInter2FIfAvailable(currentActivity) {}) return
-                val showAdmobOnly = {
-                    showAdmobOnlyInterstitialAd(
-                        activity = currentActivity,
-                        onAdmobOnlyFailed = {
-                            showBackgroundInterstitialInAppFallback(currentActivity)
-                        },
-                        callback = {}
-                    )
-                }
-                backgroundInterstitialAdUtils.showAd(
+            if (showInter2FIfAvailable(currentActivity) {}) return
+            val showAdmobOnly = {
+                showAdmobOnlyInterstitialAd(
                     activity = currentActivity,
-                    onAdsShowed = { markFullScreenJustShown() },
-                    onAdsClosed = { wasAdShowed ->
-                        if (!wasAdShowed) {
-                            showAdmobOnly()
-                        }
+                    onAdmobOnlyFailed = {
+                        showBackgroundInterstitialInAppFallback(currentActivity)
                     },
-                    onAdNotAvailable = showAdmobOnly,
-                    onAdFailedToShow = showAdmobOnly
+                    callback = {}
                 )
             }
+            backgroundInterstitialAdUtils.showAd(
+                activity = currentActivity,
+                onAdsShowed = { markFullScreenJustShown() },
+                onAdsClosed = { wasAdShowed ->
+                    if (!wasAdShowed) {
+                        showAdmobOnly()
+                    }
+                },
+                onAdNotAvailable = showAdmobOnly,
+                onAdFailedToShow = showAdmobOnly
+            )
         }
     }
 
@@ -620,6 +702,8 @@ class AdsManager private constructor(
     }
 
     fun preloadNative2FAd(native2FAd: Native2FAd) {
+        if (!canRequestAdsOrBootstrapConsent("preload_native_2f")) return
+
         singleNativePreloadAdUtils.loadAd(native2FAd)
     }
 
@@ -638,6 +722,11 @@ class AdsManager private constructor(
         onLoadFailed: () -> Unit,
         onAdLoaded: (NativeAd) -> Unit
     ) {
+        if (!canRequestAdsOrBootstrapConsent("load_list_native")) {
+            onLoadFailed()
+            return
+        }
+
         singleNativeAdUtils.loadAd(
             activity = activity,
             adId = adId,
@@ -654,18 +743,28 @@ class AdsManager private constructor(
     fun preloadNativeAd(
         @StringRes adId: Int,
         onAdLoaded: ((NativeAd) -> Unit)? = null,
-        onAdFailed: ((AdError) -> Unit)? = null,
+        onAdFailed: (() -> Unit)? = null,
         @StringRes admobOnlyAdId: Int? = null
     ) {
+        if (!canRequestAdsOrBootstrapConsent("preload_native")) {
+            onAdFailed?.invoke()
+            return
+        }
+
         nativeAdUtils.loadAd(adId, false, onAdLoaded, onAdFailed, admobOnlyAdId)
     }
 
     fun refreshNativeAd(
         @StringRes adId: Int,
         onAdLoaded: ((NativeAd) -> Unit)? = null,
-        onAdFailed: ((AdError) -> Unit)? = null,
+        onAdFailed: (() -> Unit)? = null,
         @StringRes admobOnlyAdId: Int? = null
     ) {
+        if (!canRequestAdsOrBootstrapConsent("refresh_native")) {
+            onAdFailed?.invoke()
+            return
+        }
+
         val native2FAd = getNative2FIfAvailable()
 
         if (native2FAd != null) {
@@ -724,6 +823,7 @@ class AdsManager private constructor(
     companion object {
         private val DEFAULT_TIME_INTERVAL_SHOW_INTERSTITIAL_AD: Duration = 30.seconds
         private val DEFAULT_TIME_INTERVAL_SHOW_FULL_AD: Duration = 60.seconds
+        private val CONSENT_REQUEST_RETRY_INTERVAL: Duration = 30.seconds
         private const val ADS_ADAPTER_HEALTH_PREFERENCES = "ads_adapter_health_preferences"
         private const val ADS_ADAPTER_HEALTH_SESSION = "ads_adapter_health_session"
         private const val ADS_INTERSTITIAL_ID = "ads_interstitial_id"

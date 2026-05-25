@@ -2,11 +2,18 @@ package fxc.dev.app.widgets.dialog
 
 import android.app.Dialog
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
+import android.os.Build
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
+import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.gms.ads.nativead.NativeAd
 import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
 import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
@@ -29,12 +36,45 @@ class OpenNativeAdDialog(
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         setCancelable(false)
         setContentView(binding.root)
-        window?.apply {
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        }
+        initWindow()
         populateNativeAd()
         initListeners()
+    }
+
+    private fun initWindow() {
+        window?.let { window ->
+            WindowCompat.setDecorFitsSystemWindows(window, false)
+
+            val decorView = window.decorView
+            ViewCompat.setOnApplyWindowInsetsListener(decorView) { _, insets ->
+                val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                binding.root.setPadding(
+                    systemBars.left,
+                    0,
+                    systemBars.right,
+                    systemBars.bottom
+                )
+                insets
+            }
+            ViewCompat.requestApplyInsets(decorView)
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                window.attributes.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+
+            val controller = WindowInsetsControllerCompat(window, window.decorView)
+            controller.isAppearanceLightStatusBars = false
+            controller.isAppearanceLightNavigationBars = false
+
+            window.setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+            window.setGravity(Gravity.CENTER)
+            window.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
+            window.decorView.setPadding(0, 0, 0, 0)
+        }
     }
 
     private fun populateNativeAd() {
@@ -43,6 +83,7 @@ class OpenNativeAdDialog(
             Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_START} unit=${AdsLog.Unit.NATIVE} placement=${metadata.placement} adUnit=${metadata.adUnitId} screen=open_native_background")
         }
         NativeAdCalculator.populateNativeAdView(nativeAd, binding.nativeView)
+        nativeAd.icon?.drawable?.let(binding.adAppIcon::setImageDrawable)
         NativeAdDebugMetadataStore.get(nativeAd)?.let { metadata ->
             Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_SUCCESS} unit=${AdsLog.Unit.NATIVE} placement=${metadata.placement} adUnit=${metadata.adUnitId} screen=open_native_background")
         }

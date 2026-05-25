@@ -334,7 +334,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     private fun handleBackgroundOpenNativeAd(
         callbacks: BackgroundOpenNativeAdCallbacks
     ): Boolean {
-        if (!AppKonfig.abOpenNativeBackground) return false
+        if (!AppKonfig.isShowOpenNativeBackground) return false
         if (viewModel.isSubscribed || viewModel.isSubscribedAds) return true
 
         if (!Fox.ads.canShowInterstitialLikeAd()) {
@@ -451,7 +451,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
     }
 
     fun preloadBackgroundOpenNativeAd() {
-        if (!AppKonfig.abOpenNativeBackground) return
+        if (!AppKonfig.isShowOpenNativeBackground) return
         if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
 
         Fox.ads.preloadNativeAd(

@@ -2,6 +2,7 @@ package fxc.dev.app.widgets.dialog
 
 import android.graphics.Color
 import android.os.Bundle
+import android.content.DialogInterface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,6 +17,7 @@ class RewardAdsChatDialog : DialogFragment() {
     private lateinit var binding: DialogRewardAdsChatBinding
     private var onPremiumClick: (() -> Unit)? = null
     private var onRewardClick: (() -> Unit)? = null
+    private var isShowRequested = false
 
     override fun onStart() {
         super.onStart()
@@ -43,17 +45,28 @@ class RewardAdsChatDialog : DialogFragment() {
         initView()
     }
 
+    override fun onDismiss(dialog: DialogInterface) {
+        isShowRequested = false
+        super.onDismiss(dialog)
+    }
+
+    override fun onDestroy() {
+        isShowRequested = false
+        super.onDestroy()
+    }
+
     fun show(manager: FragmentManager) {
         try {
-            if (isAdded || isVisible) {
+            if (isShowRequested || isAdded || isVisible) {
                 return
             }
-            if (manager.isStateSaved) {
+            if (manager.isStateSaved || manager.findFragmentByTag(TAG) != null) {
                 return
             }
+            isShowRequested = true
             show(manager, TAG)
-
         } catch (e: Exception) {
+            isShowRequested = false
             e.printStackTrace()
         }
     }
@@ -68,6 +81,7 @@ class RewardAdsChatDialog : DialogFragment() {
 
     fun safeDismiss() {
         try {
+            isShowRequested = false
             if (isAdded && !isStateSaved) {
                 dismiss()
             }
@@ -92,6 +106,6 @@ class RewardAdsChatDialog : DialogFragment() {
     }
 
     companion object {
-        const val TAG = "RewardAdsDialog"
+        const val TAG = "RewardAdsChatDialog"
     }
 }

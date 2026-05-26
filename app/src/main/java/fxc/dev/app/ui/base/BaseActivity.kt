@@ -698,7 +698,14 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         applyExtra: ((Intent) -> Unit)? = null,
         callback: (() -> Unit)? = null
     ) {
-        saleOffCallback = callback
+        if (!canLaunchSaleOffActivity()) {
+            Timber.tag(AdDebugTags.INTERSTITIAL).w("event=sale_off_launch_skipped reason=host_not_active host=${this::class.java.simpleName}")
+            saleOffCallback = null
+            saleOffDismissCallback = null
+            callback?.invoke()
+            return
+        }
+
         val dummyIntent = Intent()
         applyExtra?.invoke(dummyIntent)
         val isOpenFunction =
@@ -708,9 +715,26 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         } else {
             SubscriptionActivity::class.java
         }
-        saleOffLauncher.launch(Intent(this, targetClass).apply {
-            applyExtra?.invoke(this)
-        })
+        saleOffCallback = callback
+        runCatching {
+            saleOffLauncher.launch(Intent(this, targetClass).apply {
+                applyExtra?.invoke(this)
+            })
+        }.onFailure { throwable ->
+            saleOffCallback = null
+            saleOffDismissCallback = null
+            Timber.tag(AdDebugTags.INTERSTITIAL).w(
+                throwable,
+                "event=sale_off_launch_failed host=${this::class.java.simpleName}"
+            )
+            callback?.invoke()
+        }
+    }
+
+    private fun canLaunchSaleOffActivity(): Boolean {
+        return !isFinishing &&
+                !isDestroyed &&
+                lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)
     }
 
     fun showSaleOffDialog() {

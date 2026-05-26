@@ -11,6 +11,7 @@
         android:id="@+id/viewNativeAd"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        app:in_app_fallback_layout="@layout/layout_native_in_app_ad_full"
         app:native_ad_layout="@layout/layout_full_native_ads" />
 
     <com.google.android.material.button.MaterialButton

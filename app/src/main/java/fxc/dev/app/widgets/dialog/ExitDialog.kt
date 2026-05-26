@@ -11,7 +11,6 @@ import androidx.core.app.ActivityCompat.finishAffinity
 import androidx.core.graphics.drawable.toDrawable
 import com.google.android.gms.ads.nativead.NativeAd
 import fxc.dev.app.databinding.DialogExitBinding
-import fxc.dev.app.databinding.LayoutNativeInAppAdBinding
 import fxc.dev.app.extensions.gone
 import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.extensions.visible
@@ -19,6 +18,7 @@ import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.utils.AdsConstants
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.applyNativeInAppAdLayout
+import fxc.dev.app.utils.resolveInAppFallbackLayoutRes
 import fxc.dev.common.Fox
 import fxc.dev.common.premium
 import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
@@ -108,11 +108,15 @@ class ExitDialog(private val activity: ComponentActivity) : Dialog(activity) {
 
     private fun showNativeInAppAd() {
         Timber.tag(AdDebugTags.NATIVE).d("event=single_in_app_fallback_show host=${this::class.java.simpleName}")
-        val inAppAdBinding = LayoutNativeInAppAdBinding.inflate(layoutInflater)
-        inAppAdBinding.applyNativeInAppAdLayout()
-        inAppAdBinding.root.setOnClickListener {
+        val inAppAdView = layoutInflater.inflate(
+            binding.viewNativeAd.resolveInAppFallbackLayoutRes(),
+            binding.viewNativeAd,
+            false
+        )
+        inAppAdView.applyNativeInAppAdLayout()
+        inAppAdView.setOnClickListener {
             (activity as? BaseActivity<*, *>)?.showSaleOffInApp()
         }
-        binding.viewNativeAd.populateCustomAd(inAppAdBinding.root)
+        binding.viewNativeAd.populateCustomAd(inAppAdView)
     }
 }

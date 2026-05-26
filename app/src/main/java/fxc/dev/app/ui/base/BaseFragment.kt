@@ -13,10 +13,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewbinding.ViewBinding
 import com.google.android.gms.ads.nativead.NativeAd
-import fxc.dev.app.databinding.LayoutNativeInAppAdBinding
 import fxc.dev.app.utils.AdsConstants.TIME_INTERVAL_LOAD_NATIVE_AD
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.applyNativeInAppAdLayout
+import fxc.dev.app.utils.resolveInAppFallbackLayoutRes
 import fxc.dev.common.Fox
 import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.fox_ads.ads
@@ -127,10 +127,14 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
             Fox.ads.refreshNativeAd(
                 adId = adId,
                 onAdLoaded = {
-                    preparePopulateNativeAdView(it, viewNativeAd)
+                    if (canUseNativeAdHost()) {
+                        preparePopulateNativeAdView(it, viewNativeAd)
+                    } else {
+                        it.destroy()
+                    }
                 },
                 onAdFailed = {
-                    if (!viewNativeAd.hasNativeAd()) {
+                    if (canUseNativeAdHost() && !viewNativeAd.hasNativeAd()) {
                         showNativeInAppAd(viewNativeAd, isNativeFull)
                     }
                 },
@@ -169,14 +173,18 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
                 Fox.ads.refreshNativeAd(
                     adId = triple.second,
                     onAdLoaded = {
-                        preparePopulateNativeAdView(
-                            it,
-                            triple.first,
-                            index != listPairNative.lastIndex
-                        )
+                        if (canUseNativeAdHost()) {
+                            preparePopulateNativeAdView(
+                                it,
+                                triple.first,
+                                index != listPairNative.lastIndex
+                            )
+                        } else {
+                            it.destroy()
+                        }
                     },
                     onAdFailed = {
-                        if (!triple.first.hasNativeAd()) {
+                        if (canUseNativeAdHost() && !triple.first.hasNativeAd()) {
                             showNativeInAppAd(triple.first, false)
                         }
                     },
@@ -187,15 +195,20 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
     }
 
     private fun showNativeInAppAd(viewNativeAd: ViewNativeAd, isNativeFull: Boolean) {
+        if (!canUseNativeAdHost()) return
         if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
 
         Timber.tag(AdDebugTags.NATIVE).d("event=single_in_app_fallback_show host=${this::class.java.simpleName} isNativeFull=$isNativeFull")
-        val inAppAdBinding = LayoutNativeInAppAdBinding.inflate(layoutInflater)
-        inAppAdBinding.applyNativeInAppAdLayout(isNativeFull)
-        inAppAdBinding.root.setOnClickListener {
+        val inAppAdView = layoutInflater.inflate(
+            viewNativeAd.resolveInAppFallbackLayoutRes(),
+            viewNativeAd,
+            false
+        )
+        inAppAdView.applyNativeInAppAdLayout(isNativeFull)
+        inAppAdView.setOnClickListener {
             (activity as? BaseActivity<*, *>)?.showSaleOffInApp()
         }
-        viewNativeAd.populateCustomAd(inAppAdBinding.root)
+        viewNativeAd.populateCustomAd(inAppAdView)
     }
 
     fun startNativeAutoRefreshTimer(loadNativeCallback: () -> Unit) {
@@ -232,11 +245,25 @@ abstract class BaseFragment<ViewBindingType : ViewBinding, ViewModelType : BaseV
         viewNativeAd: ViewNativeAd,
         isNoDelay: Boolean = false
     ) {
+        if (!canUseNativeAdHost()) {
+            nativeAd.destroy()
+            return
+        }
+
         if (!isNoDelay) {
             lastTimeLoadNativeAd = System.currentTimeMillis()
         }
         Timber.tag(AdDebugTags.NATIVE).d("event=single_populate_native host=${this::class.java.simpleName} noDelay=$isNoDelay adapter=${nativeAd.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
         viewNativeAd.populate(nativeAd)
+    }
+
+    private fun canUseNativeAdHost(): Boolean {
+        val hostActivity = activity ?: return false
+        return isAdded &&
+                view != null &&
+                !hostActivity.isFinishing &&
+                !hostActivity.isDestroyed &&
+                viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)
     }
 
     fun showWarningLeaving(callback: (() -> Unit)?) {

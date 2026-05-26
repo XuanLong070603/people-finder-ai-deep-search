@@ -22,7 +22,6 @@ import com.foxcode.android.common.nointernet.callbacks.ConnectionCallback
 import com.foxcode.android.common.nointernet.ui.NoInternetDialog
 import com.google.android.gms.ads.nativead.NativeAd
 import fxc.dev.app.R
-import fxc.dev.app.databinding.LayoutNativeInAppAdBinding
 import fxc.dev.app.ui.subscription.PurchaseType
 import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
@@ -34,6 +33,7 @@ import fxc.dev.app.utils.LanguageUtils.getCurrentAppLanguage
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.app.utils.WindowUtils
 import fxc.dev.app.utils.applyNativeInAppAdLayout
+import fxc.dev.app.utils.resolveInAppFallbackLayoutRes
 import fxc.dev.app.widgets.dialog.FullscreenLoadingDialog
 import fxc.dev.app.widgets.dialog.OpenNativeAdDialog
 import fxc.dev.app.widgets.dialog.SaleOffDialog
@@ -293,10 +293,16 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             return
         }
 
+        if (!Fox.ads.canShowInterstitialLikeAd()) {
+            onAdFlowCompleted()
+            return
+        }
+
         var isCallbackCalled = false
         val continueOnce = {
             if (!isCallbackCalled) {
                 isCallbackCalled = true
+                Fox.ads.markInterstitialLikeFallbackCompleted()
                 onAdFlowCompleted()
             }
         }
@@ -574,12 +580,16 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
 
         Timber.tag(AdDebugTags.NATIVE).d("event=single_in_app_fallback_show host=${this::class.java.simpleName}")
-        val inAppAdBinding = LayoutNativeInAppAdBinding.inflate(layoutInflater)
-        inAppAdBinding.applyNativeInAppAdLayout()
-        inAppAdBinding.root.setOnClickListener {
+        val inAppAdView = layoutInflater.inflate(
+            viewNativeAd.resolveInAppFallbackLayoutRes(),
+            viewNativeAd,
+            false
+        )
+        inAppAdView.applyNativeInAppAdLayout()
+        inAppAdView.setOnClickListener {
             showSaleOffInApp()
         }
-        viewNativeAd.populateCustomAd(inAppAdBinding.root)
+        viewNativeAd.populateCustomAd(inAppAdView)
     }
 
     private fun canLoadNativeAd(): Boolean {

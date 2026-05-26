@@ -620,6 +620,10 @@ class AdsManager private constructor(
 
     fun canShowInterstitialLikeAd(): Boolean = canShowInterstitialLikeFallback()
 
+    fun markInterstitialLikeFallbackCompleted() {
+        updateLastTimeShowInterstitialAd(System.currentTimeMillis())
+    }
+
     internal fun markFullScreenJustShown() {
         isShowingFullScreenAd.set(true)
     }

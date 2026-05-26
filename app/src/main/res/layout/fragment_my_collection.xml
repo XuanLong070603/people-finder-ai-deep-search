@@ -216,6 +216,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:in_app_fallback_layout="@layout/layout_native_in_app_ad_compact"
         app:native_ad_layout="@layout/layout_large_native_ads2" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

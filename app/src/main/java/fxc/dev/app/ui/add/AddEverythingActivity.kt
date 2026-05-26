@@ -129,34 +129,34 @@ class AddEverythingActivity : BaseActivity<ActivityAddEverythingBinding, AddEver
     }
 
     private fun showRewardAdsDialog() {
-        if (rewardAdsDialog?.isVisible == true) {
+        if (supportFragmentManager.isStateSaved ||
+            supportFragmentManager.findFragmentByTag(RewardAdsDialog.TAG) != null
+        ) {
             return
         }
-        if (rewardAdsDialog == null || rewardAdsDialog?.isAdded == true) {
-            rewardAdsDialog = RewardAdsDialog().apply {
-                type = ScanObject.EVERYTHING
+        rewardAdsDialog = RewardAdsDialog().apply {
+            type = ScanObject.EVERYTHING
 
-                setOnPremiumClickListener {
-                    showSaleOffInApp {
+            setOnPremiumClickListener {
+                showSaleOffInApp {
+                    safeDismiss()
+                    detectEverything()
+                }
+            }
+
+            setOnRewardClickListener {
+                DeviceUtils.checkUsageScan(
+                    onNotAvailable = {
+                        showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
+                    },
+                    onLimit = {
+                        showShortToast(getString(R.string.limit_reached_message_premium))
+                    },
+                    onAvailable = {
                         safeDismiss()
-                        detectEverything()
+                        showRewardedAd { detectEverything() }
                     }
-                }
-
-                setOnRewardClickListener {
-                    DeviceUtils.checkUsageScan(
-                        onNotAvailable = {
-                            showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
-                        },
-                        onLimit = {
-                            showShortToast(getString(R.string.limit_reached_message_premium))
-                        },
-                        onAvailable = {
-                            safeDismiss()
-                            showRewardedAd { detectEverything() }
-                        }
-                    )
-                }
+                )
             }
         }
         rewardAdsDialog?.show(supportFragmentManager)

@@ -22,6 +22,10 @@
     <string name="remove_all_ads">Eliminar todos los anuncios</string>
     <string name="life_time">Vitalicio</string>
     <string name="continue_str">Continuar</string>
+    <string name="continue_to_app">Continuar a la app</string>
+    <string name="open_native_app_title">Coin Snap - Identificador de monedas</string>
+    <string name="open_native_app_subtitle">Toma una foto e identifica monedas al instante</string>
+    <string name="open_native_cta">Abrir</string>
     <string name="most_popular">Más popular</string>
     <string name="onetime">Única vez</string>
     <string name="week">semana</string>
@@ -116,6 +120,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">Asegúrate de que la moneda no esté demasiado borrosa o demasiado oscura</string>
     <string name="coin_scan_tips">Consejos para escanear monedas</string>
     <string name="sale_offer">Oferta de venta</string>
+    <string name="native_in_app_title">Mejora a Premium</string>
+    <string name="native_in_app_subtitle">para funciones ilimitadas</string>
+    <string name="native_in_app_feature_coin_identifier">📸 Identificador de monedas ilimitado</string>
+    <string name="native_in_app_feature_metal_detection">🔎 Detección de metales ilimitada</string>
+    <string name="native_in_app_feature_value_estimation">💰 Estimación precisa del valor</string>
+    <string name="native_in_app_feature_remove_ads">🚫 Eliminar todos los anuncios</string>
+    <string name="native_in_app_cta">Mejorar ahora</string>
     <string name="see_all">Ver todo</string>
     <string name="info_amp_description"><![CDATA[Información y descripción]]></string>
     <string name="grade">Calificación</string>

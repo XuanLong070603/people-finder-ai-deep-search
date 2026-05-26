@@ -13,6 +13,7 @@ android {
 
 dependencies {
     implementation(project(":common"))
+    implementation("io.github.kiluss2:android-ads-debug-kit:0.1.0")
 
     // Common
     implementation(libs.androidx.startup)

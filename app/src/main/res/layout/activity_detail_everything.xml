@@ -108,6 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/dimen_16"
+                app:in_app_fallback_layout="@layout/layout_native_in_app_ad_compact"
                 app:native_ad_layout="@layout/layout_large_native_ads2" />
 
             <TextView

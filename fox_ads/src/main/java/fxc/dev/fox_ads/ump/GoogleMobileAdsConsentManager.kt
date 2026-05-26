@@ -8,6 +8,7 @@ import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.FormError
 import com.google.android.ump.UserMessagingPlatform
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.fox_ads.BuildConfig
 import timber.log.Timber
 
@@ -30,7 +31,7 @@ internal class GoogleMobileAdsConsentManager private constructor(
     /** Helper variable to determine if the app can request ads. */
     val canRequestAds: Boolean
         get() = consentInformation.canRequestAds().also {
-            Timber.d("Consent information can request ads: $it")
+            Timber.tag(AdDebugTags.INIT).d("event=consent_can_request_ads value=$it")
         }
 
     /** Helper variable to determine if the privacy options form is required. */

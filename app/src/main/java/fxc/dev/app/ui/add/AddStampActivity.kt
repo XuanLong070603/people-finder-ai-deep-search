@@ -126,34 +126,34 @@ class AddStampActivity : BaseActivity<ActivityAddStampBinding, AddStampVM>() {
     }
 
     private fun showRewardAdsDialog() {
-        if (rewardAdsDialog?.isVisible == true) {
+        if (supportFragmentManager.isStateSaved ||
+            supportFragmentManager.findFragmentByTag(RewardAdsDialog.TAG) != null
+        ) {
             return
         }
-        if (rewardAdsDialog == null || rewardAdsDialog?.isAdded == true) {
-            rewardAdsDialog = RewardAdsDialog().apply {
-                type = ScanObject.STAMP
+        rewardAdsDialog = RewardAdsDialog().apply {
+            type = ScanObject.STAMP
 
-                setOnPremiumClickListener {
-                    showSaleOffInApp {
+            setOnPremiumClickListener {
+                showSaleOffInApp {
+                    safeDismiss()
+                    detectStamp()
+                }
+            }
+
+            setOnRewardClickListener {
+                DeviceUtils.checkUsageScan(
+                    onNotAvailable = {
+                        showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
+                    },
+                    onLimit = {
+                        showShortToast(getString(R.string.limit_reached_message_premium))
+                    },
+                    onAvailable = {
                         safeDismiss()
-                        detectStamp()
+                        showRewardedAd { detectStamp() }
                     }
-                }
-
-                setOnRewardClickListener {
-                    DeviceUtils.checkUsageScan(
-                        onNotAvailable = {
-                            showShortToast(getString(R.string.this_feature_is_not_available_please_restart_your_app_with_better_internet_connection))
-                        },
-                        onLimit = {
-                            showShortToast(getString(R.string.limit_reached_message_premium))
-                        },
-                        onAvailable = {
-                            safeDismiss()
-                            showRewardedAd { detectStamp() }
-                        }
-                    )
-                }
+                )
             }
         }
         rewardAdsDialog?.show(supportFragmentManager)

@@ -5,29 +5,40 @@
     <!-- Ads -->
     <string name="ads_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 
-    <string name="ads_native_has_media_view_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
-    <string name="ads_native_no_media_view_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
-    <string name="ads_native_language_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
-    <string name="ads_native_intro_first_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
-    <string name="ads_native_intro_second_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
-    <string name="ads_native_intro_full_screen_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
-    <string name="ads_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
-    <string name="ads_interstitial_backward_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
-    <string name="ads_interstitial_open_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
-    <string name="ads_interstitial_background_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
-    <string name="ads_rewarded_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
-
-    <!--  2F ids  -->
     <string name="ads_interstitial_open_2F_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
     <string name="ads_interstitial_open_MF_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="ads_interstitial_open_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+
     <string name="ads_native_language_2F_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
     <string name="ads_native_language_MF_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="ads_native_language_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+
     <string name="ads_native_intro_first_2F_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
     <string name="ads_native_intro_first_MF_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="ads_native_intro_first_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+
     <string name="ads_native_intro_second_2F_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
     <string name="ads_native_intro_second_MF_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="ads_native_intro_second_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+
     <string name="ads_native_intro_full_screen_2F_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
     <string name="ads_native_intro_full_screen_MF_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="ads_native_intro_full_screen_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+
+    <string name="ads_native_open_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+
+    <string name="ads_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="ads_interstitial_backward_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="ads_interstitial_background_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="ads_interstitial_admob_only_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+
+    <string name="ads_native_has_media_view_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="ads_native_no_media_view_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="ads_native_has_media_view_admob_only_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="ads_native_no_media_view_admob_only_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+
+    <string name="ads_rewarded_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="ads_rewarded_admob_only_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
 
     <!-- In app -->
     <string name="billing_sub_week" translatable="false">com.ledkeyboard.weekly</string>
@@ -49,12 +60,10 @@
     <string name="app_flyer_id" translatable="false">not-use</string>
 
     <!-- Facebook -->
-    <string name="facebook_app_id" translatable="false">1234</string>
-    <string name="facebook_client_token" translatable="false">56789</string>
+    <string name="facebook_app_id" translatable="false">615811834302697</string> // thay id khi submit
+    <string name="facebook_client_token" translatable="false">22ad892886320b432624742c12ad728c</string> // thay id khi submit
 
     <!-- Tiktok -->
-    <string name="tiktok_app_id" translatable="false"></string>
-    // thay id khi submit
-    <string name="tiktok_access_token" translatable="false"></string>
-    // thay id khi submit
+    <string name="tiktok_app_id" translatable="false">7366637951868010513</string> // thay id khi submit
+    <string name="tiktok_access_token" translatable="false">TTpLGzJ4AwF2jJwcKN0FwUYnzOzVTHH9</string> // thay id khi submit
 </resources>

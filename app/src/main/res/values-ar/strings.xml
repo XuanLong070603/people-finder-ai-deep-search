@@ -19,6 +19,10 @@
     <string name="remove_all_ads">إزالة كل الإعلانات</string>
     <string name="life_time">مدى الحياة</string>
     <string name="continue_str">متابعة</string>
+    <string name="continue_to_app">المتابعة إلى التطبيق</string>
+    <string name="open_native_app_title">Coin Snap - معرّف العملات</string>
+    <string name="open_native_app_subtitle">التقط صورة وتعرّف على العملات فورًا</string>
+    <string name="open_native_cta">فتح</string>
     <string name="most_popular">الأكثر شعبية</string>
     <string name="onetime">مرة واحدة</string>
     <string name="week">أسبوع</string>
@@ -110,6 +114,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">تأكد من أن العملة ليست ضبابية جدًا أو مظلمة جدًا</string>
     <string name="coin_scan_tips">نصائح مسح العملة</string>
     <string name="sale_offer">عرض البيع</string>
+    <string name="native_in_app_title">الترقية إلى Premium</string>
+    <string name="native_in_app_subtitle">للحصول على ميزات غير محدودة</string>
+    <string name="native_in_app_feature_coin_identifier">📸 تعريف عملات غير محدود</string>
+    <string name="native_in_app_feature_metal_detection">🔎 كشف معادن غير محدود</string>
+    <string name="native_in_app_feature_value_estimation">💰 تقدير دقيق للقيمة</string>
+    <string name="native_in_app_feature_remove_ads">🚫 إزالة كل الإعلانات</string>
+    <string name="native_in_app_cta">الترقية الآن</string>
     <string name="see_all">عرض الكل</string>
     <string name="info_amp_description"><![CDATA[معلومات ووصف]]></string>
     <string name="grade">الدرجة</string>

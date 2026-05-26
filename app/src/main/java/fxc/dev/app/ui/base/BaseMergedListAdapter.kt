@@ -8,15 +8,20 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
 import fxc.dev.app.R
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.fox_ads.nativeAd.ItemOrAd
 import fxc.dev.fox_ads.nativeAd.NativeAdCalculator
+import fxc.dev.fox_ads.nativeAd.NativeAdDebugMetadataStore
+import timber.log.Timber
 
 abstract class BaseMergedListAdapter<Item : ItemOrAd<*>>(
     context: Context,
     diffUtil: DiffUtil.ItemCallback<Item>,
     private val adsMargin: Margin = Margin()
 ) : ListAdapter<Item, RecyclerView.ViewHolder>(diffUtil) {
+    // DO NOT MODIFY ads_debug Timber format unless maintaining AndroidAdsDebugKit parser.
 
     private val inflater = LayoutInflater.from(context)
 
@@ -30,12 +35,21 @@ abstract class BaseMergedListAdapter<Item : ItemOrAd<*>>(
         when (val item = getItem(position)) {
             is ItemOrAd.Ad -> {
                 holder as AdsVH
-                NativeAdCalculator.populateNativeAdView(
-                    item.nativeAd,
-                    holder.view.findViewById(
-                        R.id.nativeViewSmall
-                    ),
-                )
+                holder.view.visibility = View.VISIBLE
+                runCatching {
+                    NativeAdDebugMetadataStore.get(item.nativeAd)?.let { metadata ->
+                        Timber.tag(AdDebugTags.NATIVE).d("${AdsLog.MARKER} event=${AdsLog.Event.POPULATE} unit=${AdsLog.Unit.NATIVE} placement=${metadata.placement} adUnit=${metadata.adUnitId} source=list position=$position network=${item.nativeAd.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
+                    } ?: Timber.tag(AdDebugTags.NATIVE).d("event=list_bind_native position=$position adapter=${item.nativeAd.responseInfo?.loadedAdapterResponseInfo?.adSourceName}")
+                    NativeAdCalculator.populateNativeAdView(
+                        item.nativeAd,
+                        holder.view.findViewById(
+                            R.id.nativeViewSmall
+                        ),
+                    )
+                }.onFailure {
+                    Timber.tag(AdDebugTags.NATIVE).e(it, "event=list_bind_failed position=$position")
+                    holder.view.visibility = View.GONE
+                }
             }
 
             else -> {

@@ -22,6 +22,10 @@
     <string name="remove_all_ads">Hapus semua iklan</string>
     <string name="life_time">Seumur hidup</string>
     <string name="continue_str">Lanjutkan</string>
+    <string name="continue_to_app">Lanjutkan ke aplikasi</string>
+    <string name="open_native_app_title">Coin Snap - Pengenal Koin</string>
+    <string name="open_native_app_subtitle">Ambil foto dan identifikasi koin secara instan</string>
+    <string name="open_native_cta">Buka</string>
     <string name="most_popular">Paling populer</string>
     <string name="onetime">Sekali</string>
     <string name="week">minggu</string>
@@ -116,6 +120,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">Pastikan koin tidak terlalu buram atau terlalu gelap</string>
     <string name="coin_scan_tips">Tips Pindai Koin</string>
     <string name="sale_offer">Penawaran jual</string>
+    <string name="native_in_app_title">Tingkatkan ke Premium</string>
+    <string name="native_in_app_subtitle">untuk fitur tanpa batas</string>
+    <string name="native_in_app_feature_coin_identifier">📸 Identifikasi Koin Tanpa Batas</string>
+    <string name="native_in_app_feature_metal_detection">🔎 Deteksi Logam Tanpa Batas</string>
+    <string name="native_in_app_feature_value_estimation">💰 Estimasi Nilai Akurat</string>
+    <string name="native_in_app_feature_remove_ads">🚫 Hapus semua iklan</string>
+    <string name="native_in_app_cta">Tingkatkan sekarang</string>
     <string name="see_all">Lihat Semua</string>
     <string name="info_amp_description"><![CDATA[Info & Deskripsi]]></string>
     <string name="grade">Kelas</string>

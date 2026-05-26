@@ -20,6 +20,10 @@
     <string name="remove_all_ads">すべての広告を削除</string>
     <string name="life_time">終身</string>
     <string name="continue_str">続行</string>
+    <string name="continue_to_app">アプリへ進む</string>
+    <string name="open_native_app_title">Coin Snap - コイン識別</string>
+    <string name="open_native_app_subtitle">写真を撮ってコインをすぐに識別</string>
+    <string name="open_native_cta">開く</string>
     <string name="most_popular">最も人気のある</string>
     <string name="onetime">ワンタイム</string>
     <string name="week">週</string>
@@ -113,6 +117,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">コインがぼやけすぎたり暗すぎたりしていないことを確認してください</string>
     <string name="coin_scan_tips">コインスキャンのヒント</string>
     <string name="sale_offer">販売オファー</string>
+    <string name="native_in_app_title">プレミアムにアップグレード</string>
+    <string name="native_in_app_subtitle">無制限の機能を利用</string>
+    <string name="native_in_app_feature_coin_identifier">📸 無制限のコイン識別</string>
+    <string name="native_in_app_feature_metal_detection">🔎 無制限の金属検出</string>
+    <string name="native_in_app_feature_value_estimation">💰 正確な価値推定</string>
+    <string name="native_in_app_feature_remove_ads">🚫 すべての広告を削除</string>
+    <string name="native_in_app_cta">今すぐアップグレード</string>
     <string name="see_all">すべて表示</string>
     <string name="info_amp_description"><![CDATA[情報 & 説明]]></string>
     <string name="grade">グレード</string>

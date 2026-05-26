@@ -9,5 +9,7 @@ abstract class AbstractAdsConstants {
     abstract val ADMOB_INTERSTITIAL_BACKGROUND_ID: String
     abstract val ADMOB_INTERSTITIAL_OPEN_HIGH_ID: String
     abstract val ADMOB_INTERSTITIAL_OPEN_MEDIUM_ID: String
+    abstract val ADMOB_INTERSTITIAL_ADMOB_ONLY_ID: String
     abstract val ADMOB_REWARDED_ID: String
+    abstract val ADMOB_REWARDED_ADMOB_ONLY_ID: String
 }

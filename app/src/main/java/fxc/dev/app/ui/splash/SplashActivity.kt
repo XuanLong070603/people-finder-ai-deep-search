@@ -12,6 +12,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
+import fxc.dev.ads_debug_kit.DebugComboGestureHelper
 import fxc.dev.app.MainApplication
 import fxc.dev.app.databinding.ActivitySplashBinding
 import fxc.dev.app.ui.base.BaseActivity
@@ -19,7 +20,6 @@ import fxc.dev.app.ui.language.LanguageActivity
 import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.ui.start.StartActivity
 import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
-import fxc.dev.app.utils.AppPref
 import fxc.dev.app.utils.NativeAdIdUtils
 import fxc.dev.common.Fox
 import fxc.dev.fox_ads.AdsManager
@@ -43,6 +43,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
     private var counterTimeShowAd = COUNTER_TIME_SHOW_OPEN_AD
     private var countDownTimer: CountDownTimer? = null
     private var objectAnimator: ObjectAnimator? = null
+    private val adsDebugGestureHelper = DebugComboGestureHelper()
 
     override fun setupViewBinding(inflater: LayoutInflater) =
         ActivitySplashBinding.inflate(inflater)
@@ -58,6 +59,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
             }
         }
 
+        adsDebugGestureHelper.setup(binding.ivAppIcon)
+
         objectAnimator = ObjectAnimator.ofInt(binding.progressBar, "progress", 0, 100).apply {
             duration = counterTimeShowAd.inWholeMilliseconds
             interpolator = DecelerateInterpolator()
@@ -68,8 +71,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
         MainApplication.instance.isFetchedRemoteConfig.asLiveData().observe(this) { isFetched ->
             isFetchedRemoteConfig = isFetched
         }
-
-        Fox.ads.updateIsDebug2F(AppPref.debugToast2F)
     }
 
     override fun onResume() {
@@ -161,13 +162,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
                         goToMain()
                     }
 
-                    Fox.ads.openInterstitialHighAdUtils.isLoadFail() && Fox.ads.openInterstitialMediumAdUtils.isLoadFail() -> {
+                    Fox.ads.isOpenHighInterstitialLoadFailed() && Fox.ads.isOpenMediumInterstitialLoadFailed() -> {
                         isStopTimer = true
                         cancelCountdown()
                         goToStart()
                     }
 
-                    Fox.ads.openInterstitialHighAdUtils.isAdAvailable() -> {
+                    Fox.ads.isOpenHighInterstitialAvailable() -> {
                         cancelCountdown()
                         isStopTimer = true
                         showOpenInterstitialHighAd(
@@ -179,7 +180,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
                         )
                     }
 
-                    Fox.ads.openInterstitialMediumAdUtils.isAdAvailable() && millisUntilFinished < 2.seconds.inWholeMilliseconds -> {
+                    Fox.ads.isOpenMediumInterstitialAvailable() && millisUntilFinished < 2.seconds.inWholeMilliseconds -> {
                         cancelCountdown()
                         isStopTimer = true
                         showOpenInterstitialMediumAd(
@@ -216,6 +217,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
 
     private fun preloadAds() {
         Fox.ads.preloadNativeAd(NativeAdIdUtils.hasMediaId)
+        preloadBackgroundOpenNativeAd()
 
         val nativeLanguage2FAds = listOf(
             createNative2FAd(Native2FType.NATIVE_2F, NativeAdIdUtils.languageHighId, true),

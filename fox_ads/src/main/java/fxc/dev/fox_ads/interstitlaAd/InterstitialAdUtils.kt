@@ -13,8 +13,11 @@ import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
 import fxc.dev.common.premium.IPremiumManager
 import fxc.dev.fox_ads.AdsManager
+import fxc.dev.fox_ads.AdsDebugBridge
 import fxc.dev.fox_ads.PrepareLoadingAdsDialog
 import fxc.dev.fox_ads.base.BaseAdUtils
 import fxc.dev.fox_ads.extensions.hideStatusBar
@@ -39,6 +42,7 @@ class InterstitialAdUtils internal constructor(
     private val autoReload: Boolean = false,
     private val tag: String = ""
 ) : BaseAdUtils(premiumManager, trackingManager) {
+    // DO NOT MODIFY ads_debug Timber format unless maintaining AndroidAdsDebugKit parser.
     private var mInterstitialAd: InterstitialAd? = null
     private var mAdIsLoading: Boolean = false
     private var isStartShowingAd = false
@@ -47,27 +51,35 @@ class InterstitialAdUtils internal constructor(
     private var prepareLoadingAdsDialog: PrepareLoadingAdsDialog? = null
     private var autoRetryCount = MAX_AUTO_RETRY_COUNT
     private var hasNetworkPending = false
-    private var logCount = Triple(0, 0, 0) // loaded, showed, failed
+    private val debugPlacement: String
+        get() = tag.ifBlank { type.name.lowercase() }
 
-    fun loadAd() {
+    fun loadAd(
+        onAdLoaded: (() -> Unit)? = null,
+        onAdFailed: (() -> Unit)? = null
+    ) {
         when {
             isAdAvailable() -> {
                 logTag("Interstitial ad is available.")
+                onAdLoaded?.invoke()
                 return
             }
 
             mAdIsLoading -> {
                 logTag("Interstitial ad is loading.")
+                onAdFailed?.invoke()
                 return
             }
 
             !appAllowShowAd -> {
                 logTag("App not allow to show ad.")
+                onAdFailed?.invoke()
                 return
             }
 
             !googleMobileAdsConsentManager.canRequestAds -> {
                 logTag("Mobile Ads consent manager cannot request ads.")
+                onAdFailed?.invoke()
                 return
             }
         }
@@ -76,16 +88,18 @@ class InterstitialAdUtils internal constructor(
 
         mAdIsLoading = true
 
-        inc(InterstitialLogType.LOADED)
+        val requestAdUnitId = AdsDebugBridge.resolveAdUnitId(debugPlacement, interstitialAdId)
+        Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_START} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=$requestAdUnitId type=$type")
 
         InterstitialAd.load(
             context,
-            interstitialAdId,
+            requestAdUnitId,
             defaultAdRequest,
             object : InterstitialAdLoadCallback() {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
-                    Timber.e("Ad failed to load, domain: ${adError.domain}, code: ${adError.code}, message: ${adError.message}.")
-                    inc(InterstitialLogType.FAILED)
+                    Timber.tag(AdDebugTags.INTERSTITIAL).e(
+                        "${AdsLog.MARKER} event=${AdsLog.Event.LOAD_FAIL} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=$requestAdUnitId type=$type code=${adError.code} message=${adError.message}"
+                    )
 
                     mInterstitialAd = null
                     mAdIsLoading = false
@@ -108,16 +122,44 @@ class InterstitialAdUtils internal constructor(
                             autoRetryCount--
                         }, 3000)
                     }
+                    onAdFailed?.invoke()
                 }
 
                 override fun onAdLoaded(interstitialAd: InterstitialAd) {
-                    logTag("Ad was loaded.")
+                    Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.LOAD_SUCCESS} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=$requestAdUnitId type=$type network=${interstitialAd.responseInfo.loadedAdapterResponseInfo?.adSourceName}")
                     mInterstitialAd = interstitialAd
                     mInterstitialAd?.setImmersiveMode(true)
-                    mInterstitialAd?.trackAdRevenueOnPaid(trackingManager)
+                    mInterstitialAd?.trackAdRevenueOnPaid(trackingManager, debugPlacement = debugPlacement)
                     mAdIsLoading = false
+                    onAdLoaded?.invoke()
                 }
             },
+        )
+    }
+
+    fun loadAndShowAd(
+        activity: AppCompatActivity,
+        onAdsShowed: () -> Unit,
+        onAdsClosed: (Boolean) -> Unit,
+    ) {
+        if (mAdIsLoading) {
+            logTag("Interstitial ad is loading.")
+            onAdsClosed(false)
+            return
+        }
+
+        if (isAdAvailable()) {
+            showAd(activity, onAdsShowed, onAdsClosed)
+            return
+        }
+
+        loadAd(
+            onAdLoaded = {
+                showAd(activity, onAdsShowed, onAdsClosed)
+            },
+            onAdFailed = {
+                onAdsClosed(false)
+            }
         )
     }
 
@@ -146,6 +188,8 @@ class InterstitialAdUtils internal constructor(
         activity: AppCompatActivity,
         onAdsShowed: () -> Unit,
         onAdsClosed: (Boolean) -> Unit,
+        onAdNotAvailable: (() -> Unit)? = null,
+        onAdFailedToShow: (() -> Unit)? = null,
     ) {
         /**
          * Trong 1 vài trường hợp, hàm showInterstitial được gọi liên tục khi chưa trả về callback
@@ -180,7 +224,7 @@ class InterstitialAdUtils internal constructor(
 
             mInterstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {
-                    logTag("Ad dismissed full screen content.")
+                    Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_DISMISSED} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=${mInterstitialAd?.adUnitId} type=$type")
                     mInterstitialAd = null
                     isStartShowingAd = false
                     adsManager.updateIsShowingFullScreenAd(false)
@@ -198,11 +242,10 @@ class InterstitialAdUtils internal constructor(
                 }
 
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                    Timber.e("Ad failed to show full screen content: ${adError.message}")
+                    Timber.tag(AdDebugTags.INTERSTITIAL).e("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_FAIL} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=${mInterstitialAd?.adUnitId} type=$type code=${adError.code} message=${adError.message}")
                     mInterstitialAd = null
                     isStartShowingAd = false
                     adsManager.updateIsShowingFullScreenAd(false)
-                    onAdsClosed(false)
                     if (type != InterstitialType.OPEN) {
                         loadAd()
                     } else {
@@ -211,12 +254,16 @@ class InterstitialAdUtils internal constructor(
                             loadAd()
                         }
                     }
+                    if (onAdFailedToShow != null) {
+                        onAdFailedToShow()
+                    } else {
+                        onAdsClosed(false)
+                    }
                     activity.restoreStatusBar()
                 }
 
                 override fun onAdShowedFullScreenContent() {
-                    logTag("Ad showed fullscreen content.")
-                    inc(InterstitialLogType.SHOWED)
+                    Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_SUCCESS} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=${mInterstitialAd?.adUnitId} type=$type")
 
                     isStartShowingAd = false
                     onAdsShowed()
@@ -225,6 +272,7 @@ class InterstitialAdUtils internal constructor(
 
                 override fun onAdClicked() {
                     super.onAdClicked()
+                    Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.CLICK} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=${mInterstitialAd?.adUnitId} type=$type")
                     val firebaseBundle = bundleOf(
                         firebaseConstants.SCREEN_NAME to activity::class.java.simpleName,
                         firebaseConstants.AD_TYPE to AdTypeConstants.INTERSTITIAL,
@@ -242,6 +290,7 @@ class InterstitialAdUtils internal constructor(
 
                 override fun onAdImpression() {
                     super.onAdImpression()
+                    Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.IMPRESSION} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=${mInterstitialAd?.adUnitId} type=$type")
                     val firebaseBundle = bundleOf(
                         firebaseConstants.SCREEN_NAME to activity::class.java.simpleName,
                         firebaseConstants.AD_TYPE to AdTypeConstants.INTERSTITIAL,
@@ -286,6 +335,7 @@ class InterstitialAdUtils internal constructor(
                             )
                             isStartShowingAd = true
                             if (mInterstitialAd != null) {
+                                Timber.tag(AdDebugTags.INTERSTITIAL).d("${AdsLog.MARKER} event=${AdsLog.Event.SHOW_START} unit=${AdsLog.Unit.INTERSTITIAL} placement=$debugPlacement adUnit=${mInterstitialAd?.adUnitId} type=$type")
                                 mInterstitialAd!!.show(activity)
                             } else {
                                 adsManager.updateIsShowingFullScreenAd(false)
@@ -304,7 +354,11 @@ class InterstitialAdUtils internal constructor(
         } else {
             logTag("The interstitial ad wasn't ready yet.")
             loadAd()
-            onAdsClosed(false)
+            if (onAdNotAvailable != null) {
+                onAdNotAvailable()
+            } else {
+                onAdsClosed(false)
+            }
         }
     }
 
@@ -314,21 +368,9 @@ class InterstitialAdUtils internal constructor(
 
     fun logTag(string: String) {
         if (tag.isNotBlank()) {
-            Timber.d("$tag: $string")
+            Timber.tag(AdDebugTags.INTERSTITIAL).d("placement=$tag type=$type $string")
         }
     }
-
-    fun inc(type: InterstitialLogType) {
-        logCount = when (type) {
-            InterstitialLogType.LOADED -> logCount.copy(first = logCount.first + 1)
-            InterstitialLogType.SHOWED -> logCount.copy(second = logCount.second + 1)
-            InterstitialLogType.FAILED -> logCount.copy(third = logCount.third + 1)
-        }
-    }
-
-    fun getLogCount(): Triple<Int, Int, Int> = logCount
-
-    fun getTag(): String = tag
 
     companion object {
         const val MAX_AUTO_RETRY_COUNT = 10

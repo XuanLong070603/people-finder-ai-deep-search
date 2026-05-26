@@ -20,6 +20,10 @@
     <string name="remove_all_ads">ਸਭ ਵਿਗਿਆਪਨ ਹਟਾਓ</string>
     <string name="life_time">ਜੀਵਨ</string>
     <string name="continue_str">ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="continue_to_app">ਐਪ ਤੇ ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="open_native_app_title">Coin Snap - ਸਿੱਕਾ ਪਛਾਣਕਰਤਾ</string>
+    <string name="open_native_app_subtitle">ਫੋਟੋ ਖਿੱਚੋ ਅਤੇ ਤੁਰੰਤ ਸਿੱਕਿਆਂ ਦੀ ਪਛਾਣ ਕਰੋ</string>
+    <string name="open_native_cta">ਖੋਲ੍ਹੋ</string>
     <string name="most_popular">ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ</string>
     <string name="onetime">ਇੱਕ ਵਾਰ</string>
     <string name="week">ਹਫ਼ਤਾ</string>
@@ -114,6 +118,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">ਸੁਨਿਸ਼ਚਿਤ ਕਰੋ ਕਿ ਸਿੱਕਾ ਬਹੁਤ ਧੁੰਦਲਾ ਜਾਂ ਬਹੁਤ ਅੰਧੇਰਾ ਨਾ ਹੋਵੇ</string>
     <string name="coin_scan_tips">ਸਿੱਕਾ ਸਕੈਨ ਟਿੱਪਸ</string>
     <string name="sale_offer">ਵਿਕਰੀ ਪੇਸ਼ਕਸ਼</string>
+    <string name="native_in_app_title">ਪ੍ਰੀਮੀਅਮ ਵਿੱਚ ਅੱਪਗ੍ਰੇਡ ਕਰੋ</string>
+    <string name="native_in_app_subtitle">ਅਸੀਮਿਤ ਫੀਚਰਾਂ ਲਈ</string>
+    <string name="native_in_app_feature_coin_identifier">📸 ਅਸੀਮਿਤ ਸਿੱਕਾ ਪਛਾਣ</string>
+    <string name="native_in_app_feature_metal_detection">🔎 ਅਸੀਮਿਤ ਧਾਤੂ ਪਛਾਣ</string>
+    <string name="native_in_app_feature_value_estimation">💰 ਸਹੀ ਮੁੱਲ ਅਨੁਮਾਨ</string>
+    <string name="native_in_app_feature_remove_ads">🚫 ਸਾਰੇ ਵਿਗਿਆਪਨ ਹਟਾਓ</string>
+    <string name="native_in_app_cta">ਹੁਣੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ</string>
     <string name="see_all">ਸਭ ਵੇਖੋ</string>
     <string name="info_amp_description"><![CDATA[ਸੂਚਨਾ & ਵਰਣਨ]]></string>
     <string name="grade">ਗਰੇਡ</string>

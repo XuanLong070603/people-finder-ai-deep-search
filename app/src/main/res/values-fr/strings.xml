@@ -22,6 +22,10 @@
     <string name="remove_all_ads">Supprimer toutes les publicités</string>
     <string name="life_time">Durée de vie</string>
     <string name="continue_str">Continuer</string>
+    <string name="continue_to_app">Continuer vers l\'application</string>
+    <string name="open_native_app_title">Coin Snap - Identificateur de pièces</string>
+    <string name="open_native_app_subtitle">Prenez une photo et identifiez les pièces instantanément</string>
+    <string name="open_native_cta">Ouvrir</string>
     <string name="most_popular">Le plus populaire</string>
     <string name="onetime">Unique</string>
     <string name="week">semaine</string>
@@ -116,6 +120,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">Assurez-vous que la pièce n\'est pas trop floue ni trop sombre</string>
     <string name="coin_scan_tips">Conseils de scan de pièce</string>
     <string name="sale_offer">Offre de vente</string>
+    <string name="native_in_app_title">Passer à Premium</string>
+    <string name="native_in_app_subtitle">pour des fonctionnalités illimitées</string>
+    <string name="native_in_app_feature_coin_identifier">📸 Identification illimitée des pièces</string>
+    <string name="native_in_app_feature_metal_detection">🔎 Détection de métal illimitée</string>
+    <string name="native_in_app_feature_value_estimation">💰 Estimation précise de la valeur</string>
+    <string name="native_in_app_feature_remove_ads">🚫 Supprimer toutes les publicités</string>
+    <string name="native_in_app_cta">Mettre à niveau</string>
     <string name="see_all">Voir tout</string>
     <string name="info_amp_description"><![CDATA[Infos & Description]]></string>
     <string name="grade">Grade</string>

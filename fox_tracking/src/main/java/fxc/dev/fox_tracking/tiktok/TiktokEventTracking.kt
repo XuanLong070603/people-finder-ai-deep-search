@@ -8,15 +8,20 @@ import com.tiktok.TikTokBusinessSdk
 import com.tiktok.TikTokBusinessSdk.TTConfig
 import com.tiktok.appevents.base.TTAdRevenueEvent
 import com.tiktok.appevents.base.TTBaseEvent
+import fxc.dev.ads_debug_kit.AdsDebugKit
 import fxc.dev.fox_tracking.BuildConfig
 import fxc.dev.fox_tracking.EventTracking
 import fxc.dev.fox_tracking.EventTypeConstants
+import fxc.dev.fox_tracking.ExternalDebugEvent
+import fxc.dev.fox_tracking.ExternalDebugProvider
 import fxc.dev.fox_tracking.TrackingActivityLifecycleCallbacks
 import fxc.dev.fox_tracking.entity.AdRevenueTracking
 import fxc.dev.fox_tracking.entity.PurchaseTracking
+import fxc.dev.fox_tracking.logExternalDebugTimber
+import fxc.dev.fox_tracking.logExternalRawTimber
+import fxc.dev.ads_debug_kit.AdsDebugLogFormat as AdsLog
 import org.json.JSONException
 import org.json.JSONObject
-import timber.log.Timber
 
 /**
  * AdjustEventTracking is a class that implements event tracking using the Adjust SDK.
@@ -30,6 +35,7 @@ class TiktokEventTracking internal constructor(
 ) : EventTracking {
 
     private var activityLifecycleCallbacks = TrackingActivityLifecycleCallbacks()
+    private val isExternalDebugEnabled = BuildConfig.DEBUG || AdsDebugKit.isDebugEnabled()
 
     init {
         application.registerActivityLifecycleCallbacks(activityLifecycleCallbacks)
@@ -37,7 +43,7 @@ class TiktokEventTracking internal constructor(
             .setAppId(application.packageName)
             .setTTAppId(appId)
 
-        if (BuildConfig.DEBUG) {
+        if (isExternalDebugEnabled) {
             ttConfig
                 .openDebugMode()
                 .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG)
@@ -45,8 +51,15 @@ class TiktokEventTracking internal constructor(
 
         TikTokBusinessSdk.initializeSdk(ttConfig, object : TikTokBusinessSdk.TTInitCallback {
             override fun success() {
-                Timber.d("TikTokBusinessSdk: Initialized OK")
-
+                if (isExternalDebugEnabled) {
+                    logExternalDebugTimber(
+                        provider = ExternalDebugProvider.TIKTOK,
+                        event = ExternalDebugEvent.INIT,
+                        status = AdsLog.Status.SUCCESS
+                    )
+                    logExternalRawTimber("TikTok Init success")
+                    setupTikTokExternalDebugListeners()
+                }
                 // Thường sau init (và sau khi user consent nếu app cần) thì startTrack
                 Handler(Looper.getMainLooper()).post {
                     TikTokBusinessSdk.startTrack()
@@ -54,7 +67,16 @@ class TiktokEventTracking internal constructor(
             }
 
             override fun fail(code: Int, msg: String) {
-                Timber.e("TikTokBusinessSdk: Init fail code=$code msg=$msg")
+                if (isExternalDebugEnabled) {
+                    val message = "code=$code message=${msg.replace(Regex("\\s+"), "_")}"
+                    logExternalDebugTimber(
+                        provider = ExternalDebugProvider.TIKTOK,
+                        event = ExternalDebugEvent.INIT,
+                        status = AdsLog.Status.FAILED,
+                        message = message
+                    )
+                    logExternalRawTimber("TikTok Init failed $message")
+                }
             }
         })
     }
@@ -76,6 +98,9 @@ class TiktokEventTracking internal constructor(
 
         val adRevenueInfo = TTAdRevenueEvent.newBuilder(adRevenueJson).build()
         TikTokBusinessSdk.trackTTEvent(adRevenueInfo)
+        if (isExternalDebugEnabled) {
+            logExternalRawTimber("TikTok Track submitted event=${ExternalDebugEvent.AD_REVENUE} network=${adRevenueTracking.network.replace(Regex("\\s+"), "_")}")
+        }
     }
 
     override fun logCustomEvent(event: Bundle) {
@@ -83,6 +108,31 @@ class TiktokEventTracking internal constructor(
         if (eventName?.isNotEmpty() == true) {
             val ttEvent = TTBaseEvent.newBuilder(eventName).build()
             TikTokBusinessSdk.trackTTEvent(ttEvent)
+            if (isExternalDebugEnabled) {
+                logExternalRawTimber("TikTok Track submitted event=$eventName")
+            }
         }
+    }
+
+    private fun setupTikTokExternalDebugListeners() {
+        TikTokBusinessSdk.setUpSdkListeners(
+            null,
+            null,
+            object : TikTokBusinessSdk.NetworkListener {
+                override fun onNetworkChange(
+                    toBeSentRequests: Int,
+                    successfulRequest: Int,
+                    failedRequests: Int,
+                    totalRequests: Int,
+                    totalSuccessRequests: Int
+                ) {
+                    logExternalRawTimber(
+                        "TikTok Network toSend=$toBeSentRequests success=$successfulRequest " +
+                                "failed=$failedRequests total=$totalRequests totalSuccess=$totalSuccessRequests"
+                    )
+                }
+            },
+            null
+        )
     }
 }

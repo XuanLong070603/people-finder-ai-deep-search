@@ -104,6 +104,7 @@
                 android:id="@+id/viewNativeAd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:in_app_fallback_layout="@layout/layout_native_in_app_ad_compact"
                 app:native_ad_layout="@layout/layout_large_native_ads" />
 
         </LinearLayout>

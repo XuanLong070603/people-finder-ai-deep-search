@@ -20,6 +20,10 @@
     <string name="remove_all_ads">सभी विज्ञापन हटाएं</string>
     <string name="life_time">जीवनकाल</string>
     <string name="continue_str">जारी रखें</string>
+    <string name="continue_to_app">ऐप पर जारी रखें</string>
+    <string name="open_native_app_title">Coin Snap - सिक्का पहचानकर्ता</string>
+    <string name="open_native_app_subtitle">फ़ोटो लें और तुरंत सिक्कों की पहचान करें</string>
+    <string name="open_native_cta">खोलें</string>
     <string name="most_popular">सबसे लोकप्रिय</string>
     <string name="onetime">एक बार</string>
     <string name="week">सप्ताह</string>
@@ -114,6 +118,13 @@
     <string name="make_sure_the_coin_is_not_too_blurry_and_too_dark">सुनिश्चित करें कि सिक्का बहुत धुंधला या बहुत अंधेरा न हो</string>
     <string name="coin_scan_tips">सिक्का स्कैन टिप्स</string>
     <string name="sale_offer">सेल ऑफ़र</string>
+    <string name="native_in_app_title">प्रीमियम में अपग्रेड करें</string>
+    <string name="native_in_app_subtitle">असीमित सुविधाओं के लिए</string>
+    <string name="native_in_app_feature_coin_identifier">📸 असीमित सिक्का पहचान</string>
+    <string name="native_in_app_feature_metal_detection">🔎 असीमित मेटल डिटेक्शन</string>
+    <string name="native_in_app_feature_value_estimation">💰 सटीक मूल्य अनुमान</string>
+    <string name="native_in_app_feature_remove_ads">🚫 सभी विज्ञापन हटाएं</string>
+    <string name="native_in_app_cta">अभी अपग्रेड करें</string>
     <string name="see_all">सभी देखें</string>
     <string name="info_amp_description"><![CDATA[जानकारी और विवरण]]></string>
     <string name="grade">ग्रेड</string>

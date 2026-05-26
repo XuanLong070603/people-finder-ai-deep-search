@@ -65,7 +65,7 @@ class SaleOffDialog(
         setContentView(binding.root)
         setCanceledOnTouchOutside(false)
         setCancelable(false)
-        Fox.ads.backgroundInterstitialAdUtils.setPendingShowAd(true)
+        Fox.ads.setBackgroundInterstitialPending(true)
         initView()
         initListener()
         bindVM()
@@ -76,7 +76,7 @@ class SaleOffDialog(
         if (!hasFailure && onClickDismiss == null) {
             (activity as? BaseActivity<*, *>)?.showInterstitialBackwardAd { }
         }
-        Fox.ads.backgroundInterstitialAdUtils.setPendingShowAd(false)
+        Fox.ads.setBackgroundInterstitialPending(false)
         countDownTimer?.cancel()
         countDownTimer = null
     }

@@ -4,7 +4,7 @@ import fxc.dev.fox_tracking.adjust.IAdjustTokenConstants
 
 object AdjustTokenConstants : IAdjustTokenConstants {
     // Key Adjust Token
-    override val ADJUST_TOKEN = "lx0ft226c6io"
+    override val ADJUST_TOKEN = ""
 
     // Key tracking billing event
     override val PURCHASE_KEY = ""
@@ -24,13 +24,13 @@ object AdjustTokenConstants : IAdjustTokenConstants {
     override val REWARDED_AD_IMPRESSION = ""
 
     // Key tracking in app event
-    override val WEEKLY_PURCHASED_KEY = "26yf49"
+    override val WEEKLY_PURCHASED_KEY = ""
     override val MONTHLY_PURCHASED_KEY = ""
-    override val YEARLY_PURCHASED_KEY = "tcmzve"
+    override val YEARLY_PURCHASED_KEY = ""
     override val ONETIME_PURCHASED_KEY = ""
 
     // Key custom event
     override val FIRST_OPEN_ADJUST_KEY = ""
-    override val SALE_OFF_PURCHASED_KEY = "6pb2sg"
-    const val MINIPACK_PURCHASED_KEY = "7c2jai"
+    override val SALE_OFF_PURCHASED_KEY = ""
+    const val MINIPACK_PURCHASED_KEY = ""
 }

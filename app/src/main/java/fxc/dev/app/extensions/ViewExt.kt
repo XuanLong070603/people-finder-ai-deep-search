@@ -7,23 +7,19 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
-import android.graphics.Color
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.TranslateAnimation
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
-import android.widget.FrameLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.transition.Slide
 import androidx.transition.TransitionManager
-import androidx.viewbinding.ViewBinding
 import com.google.android.material.snackbar.Snackbar
-import fxc.dev.app.databinding.SnackBarAddCoinBinding
+import fxc.dev.app.R
 
 /**
  * Visible an view.
@@ -291,37 +287,10 @@ fun View.animatePremiumFlash() {
 }
 
 fun View.showAddCoinSnackBar(duration: Int = Snackbar.LENGTH_LONG) {
-    val snackBar = Snackbar.make(this, "", duration)
-    val binding = SnackBarAddCoinBinding.inflate(LayoutInflater.from(context))
-
-    val snackBarView = snackBar.view
-    snackBarView.setBackgroundColor(Color.TRANSPARENT)
-
-    val snackBarLayout = (snackBarView as ViewGroup).getChildAt(0) as ViewGroup
-
-    snackBarLayout.removeAllViews()
-
-    snackBarLayout.layoutParams = (snackBarLayout.layoutParams as FrameLayout.LayoutParams).apply {
-        width = FrameLayout.LayoutParams.MATCH_PARENT
-        height = FrameLayout.LayoutParams.WRAP_CONTENT
-        gravity = Gravity.BOTTOM
-    }
-
-    binding.root.layoutParams = FrameLayout.LayoutParams(
-        FrameLayout.LayoutParams.MATCH_PARENT,
-        FrameLayout.LayoutParams.WRAP_CONTENT
-    ).apply {
-        gravity = Gravity.CENTER_HORIZONTAL
-        bottomMargin = 80.dpToPx(context)
-    }
-
-    binding.btnClose.setOnClickListener { snackBar.dismiss() }
-
-    snackBarLayout.addView(binding.root)
-
-    snackBar.show()
+    Snackbar.make(this, context.getString(R.string.coin_added), duration)
+        .setAction(R.string.ok) { }
+        .show()
 }
-
 
 
 

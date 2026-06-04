@@ -1,22 +1,15 @@
 package fxc.dev.app.extensions
 
-import android.app.Dialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.net.Uri
 import android.provider.Settings
-import android.view.Gravity
-import android.view.LayoutInflater
-import android.view.ViewGroup
-import android.view.Window
 import androidx.annotation.ColorRes
-import androidx.core.graphics.drawable.toDrawable
+import androidx.appcompat.app.AlertDialog
+import androidx.core.net.toUri
 import fxc.dev.app.R
 import timber.log.Timber
-import androidx.core.net.toUri
-import fxc.dev.app.databinding.DialogDeleteCollectionBinding
 
 fun Context.openAppSystemSettings() {
     startActivity(
@@ -113,39 +106,18 @@ fun Context.showDeleteCollectionDialog(
     onConfirm: () -> Unit,
     onCancel: () -> Unit = {}
 ) {
-    val dialog = Dialog(this)
-    val binding = DialogDeleteCollectionBinding.inflate(LayoutInflater.from(this))
-
-    dialog.apply {
-        requestWindowFeature(Window.FEATURE_NO_TITLE)
-        setContentView(binding.root)
-        setCancelable(true)
-        window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
-    }
-
-    binding.btnCancel.setOnClickListener {
-        onCancel.invoke()
-        dialog.dismiss()
-    }
-
-    binding.btnConfirm.setOnClickListener {
-        onConfirm.invoke()
-        dialog.dismiss()
-    }
-
-    dialog.show()
-
-    val margin = 38.dpToPx(this)
-    val displayMetrics = resources.displayMetrics
-    val screenWidth = displayMetrics.widthPixels
-
-    val width = screenWidth - margin * 2
-
-    dialog.window?.setLayout(
-        width,
-        ViewGroup.LayoutParams.WRAP_CONTENT
-    )
-    dialog.window?.setGravity(Gravity.CENTER)
+    AlertDialog.Builder(this)
+        .setTitle(R.string.delete_collection_question)
+        .setMessage(R.string.are_you_sure_you_want_to_delete_this_collection)
+        .setNegativeButton(R.string.cancel) { dialog, _ ->
+            onCancel.invoke()
+            dialog.dismiss()
+        }
+        .setPositiveButton(R.string.confirm) { dialog, _ ->
+            onConfirm.invoke()
+            dialog.dismiss()
+        }
+        .show()
 }
 
 fun Context.resourceColor(@ColorRes res: Int): Int {

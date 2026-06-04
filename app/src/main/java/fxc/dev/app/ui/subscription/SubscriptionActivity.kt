@@ -4,12 +4,8 @@ import android.content.Intent
 import android.graphics.Paint
 import android.os.Bundle
 import android.text.InputType
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.ProgressBar
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.viewModels
@@ -21,7 +17,6 @@ import androidx.lifecycle.asLiveData
 import com.android.billingclient.api.Purchase
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
-import fxc.dev.app.BuildConfig
 import fxc.dev.app.R
 import fxc.dev.app.databinding.ActivitySubscriptionBinding
 import fxc.dev.app.extensions.GradientDirection
@@ -31,19 +26,14 @@ import fxc.dev.app.extensions.setTextColorGradient
 import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.utils.AppKonfig
-import fxc.dev.app.utils.DeviceUtils
-import fxc.dev.app.utils.helper.IapPriceResolver
 import fxc.dev.common.Fox
 import fxc.dev.common.premium
-import fxc.dev.core.domain.model.request.UpdateDeviceAppRequest
-import fxc.dev.fox_ads.ads
 import fxc.dev.fox_billing.billing
 import fxc.dev.fox_billing.listener.BillingClientListener
 import fxc.dev.fox_billing.listener.SubscriptionServiceListener
 import fxc.dev.fox_billing.model.IAPProduct
 import fxc.dev.fox_billing.model.PurchaseInfo
 import fxc.dev.fox_billing.model.priceAmountMicros
-import fxc.dev.fox_tracking.entity.PurchaseTracking
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
@@ -69,7 +59,6 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
     private var selectedProduct: IAPProduct? = null
     private val selectedIndexFlow = MutableStateFlow(0)
     private var isOpenFunction = true
-    private var loadingDialog: AlertDialog? = null
 
     override fun setupViewBinding(inflater: LayoutInflater) =
         ActivitySubscriptionBinding.inflate(inflater)
@@ -221,48 +210,9 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
             .filter { it.isNotEmpty() }
             .asLiveData()
             .observe(this) { products ->
-                updateDeviceInApp {
-                    val purchaseType = detectPurchaseType(products)
-                    showUpgradeSuccessfullyDialog(purchaseType)
-                }
+                val purchaseType = detectPurchaseType(products)
+                showUpgradeSuccessfullyDialog(purchaseType)
             }
-    }
-
-    private fun updateDeviceInApp(callBack: () -> Unit = {}) {
-        showPleaseWaitDialog()
-        billingManager.getHighestPriorityOwnedIapProduct()?.let {
-            val period = when {
-                viewModel.isSubscribed -> {
-                    it.periods.value
-                }
-
-                viewModel.isSubscribedAds -> {
-                    PurchaseTracking.Periods.MINI.value
-                }
-
-                else -> {
-                    callBack()
-                    return@let
-                }
-            }
-
-            viewModel.updateDeviceInApp(
-                this, UpdateDeviceAppRequest(
-                    appID = BuildConfig.APPLICATION_ID,
-                    purchaseType = period,
-                    packageAmount = IapPriceResolver.resolveUsd(this, it.productId) ?: run {
-                        callBack()
-                        return@let
-                    }
-                )
-            ) {
-                hidePleaseWaitDialog()
-                callBack()
-            }
-        } ?: run {
-            hidePleaseWaitDialog()
-            callBack()
-        }
     }
 
 
@@ -315,40 +265,6 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
 
     override fun onSubscriptionPurchasePending(purchaseInfo: PurchaseInfo) {}
 
-    private fun showPleaseWaitDialog() {
-        if (loadingDialog?.isShowing == true) return
-
-        val container = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(48, 48, 48, 48)
-            gravity = Gravity.CENTER_VERTICAL
-        }
-
-        val progressBar = ProgressBar(this).apply {
-            isIndeterminate = true
-        }
-
-        val textView = TextView(this).apply {
-            text = getString(R.string.please_wait)
-            setPadding(32, 0, 0, 0)
-        }
-
-        container.addView(progressBar)
-        container.addView(textView)
-
-        loadingDialog = AlertDialog.Builder(this)
-            .setView(container)
-            .setCancelable(false)
-            .create()
-
-        loadingDialog?.show()
-    }
-
-    private fun hidePleaseWaitDialog() {
-        loadingDialog?.dismiss()
-        loadingDialog = null
-    }
-
     private fun showDialogInputBackDoorCode() {
         val builder: AlertDialog.Builder = AlertDialog.Builder(this)
         builder.setTitle("Input backdoor code:")
@@ -365,10 +281,6 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
                     Fox.premium.updateUnlockByCodeState(isUnlocked = true)
                     showShortToast("Active Backdoor Code Successful!")
                     finishActivityResult(PurchaseType.SUB)
-                }
-
-                "787878" -> {
-                    DeviceUtils.showUsageDebugDialog(this)
                 }
             }
         }

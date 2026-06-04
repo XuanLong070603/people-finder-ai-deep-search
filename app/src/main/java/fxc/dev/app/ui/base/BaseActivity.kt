@@ -24,10 +24,7 @@ import com.google.android.gms.ads.nativead.NativeAd
 import fxc.dev.app.R
 import fxc.dev.app.ui.subscription.PurchaseType
 import fxc.dev.app.ui.subscription.SubscriptionActivity
-import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
-import fxc.dev.app.ui.warning.WarningActivity
 import fxc.dev.app.utils.AdsConstants.TIME_INTERVAL_LOAD_NATIVE_AD
-import fxc.dev.app.utils.AppKonfig
 import fxc.dev.app.utils.LanguageUtils
 import fxc.dev.app.utils.LanguageUtils.getCurrentAppLanguage
 import fxc.dev.app.utils.NativeAdIdUtils
@@ -35,12 +32,9 @@ import fxc.dev.app.utils.WindowUtils
 import fxc.dev.app.utils.applyNativeInAppAdLayout
 import fxc.dev.app.utils.resolveInAppFallbackLayoutRes
 import fxc.dev.app.widgets.dialog.FullscreenLoadingDialog
-import fxc.dev.app.widgets.dialog.OpenNativeAdDialog
 import fxc.dev.app.widgets.dialog.SaleOffDialog
-import fxc.dev.app.widgets.dialog.SearchDialog
 import fxc.dev.common.Fox
 import fxc.dev.ads_debug_kit.AdsDebugLogFormat.Tag as AdDebugTags
-import fxc.dev.fox_ads.BackgroundOpenNativeAdCallbacks
 import fxc.dev.fox_ads.ads
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FAd
 import fxc.dev.fox_ads.nativeAd.native2FAd.Native2FType
@@ -63,25 +57,13 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         get() = requireBinding()
 
     private var fullScreenLoadingDialog: FullscreenLoadingDialog? = null
-    private var openNativeAdDialog: OpenNativeAdDialog? = null
-    private var isLoadingBackgroundOpenNativeAd = false
-    private var backgroundOpenNativeLoadJob: Job? = null
 
     private var noInternetDialog: NoInternetDialog? = null
-
-    private var dialogSearch: SearchDialog? = null
 
     private var lastTimeLoadNativeAd = 0L
 
     private var nativeAutoRefreshJob: Job? = null
 
-    private val warningLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == RESULT_OK) {
-                warningCallback?.invoke()
-            }
-            warningCallback = null
-        }
     private val saleOffLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             lifecycleScope.launch {
@@ -102,7 +84,6 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
                 }
             }
         }
-    private var warningCallback: (() -> Unit)? = null
     private var saleOffCallback: (() -> Unit)? = null
     private var saleOffDialog: SaleOffDialog? = null
     private var saleOffDismissCallback: (() -> Unit)? = null
@@ -146,11 +127,6 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
 
     override fun onDestroy() {
         super.onDestroy()
-        backgroundOpenNativeLoadJob?.cancel()
-        backgroundOpenNativeLoadJob = null
-        isLoadingBackgroundOpenNativeAd = false
-        openNativeAdDialog?.dismiss()
-        openNativeAdDialog = null
         dismissFullScreenLoadingDialog()
         stopNativeAutoRefreshTimer()
     }
@@ -317,8 +293,8 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
                 onFallbackCompleted
             )
         }
-        Fox.ads.setOnBackgroundOpenNativeAdListener { activity, callbacks ->
-            (activity as? BaseActivity<*, *>)?.handleBackgroundOpenNativeAd(callbacks) == true
+        Fox.ads.setOnBackgroundOpenNativeAdListener { _, _ ->
+            false
         }
     }
 
@@ -337,134 +313,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         showSaleOffInApp(callback = completeOnce)
     }
 
-    private fun handleBackgroundOpenNativeAd(
-        callbacks: BackgroundOpenNativeAdCallbacks
-    ): Boolean {
-        if (!AppKonfig.isShowOpenNativeBackground) return false
-        if (viewModel.isSubscribed || viewModel.isSubscribedAds) return true
-
-        if (!Fox.ads.canShowInterstitialLikeAd()) {
-            Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_skipped reason=interval host=${this::class.java.simpleName}")
-            return true
-        }
-
-        if (openNativeAdDialog?.isShowing == true || isLoadingBackgroundOpenNativeAd || isFullDialogShowing()) {
-            Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_skipped reason=busy host=${this::class.java.simpleName}")
-            return true
-        }
-
-        val cachedNativeAd = Fox.ads.consumePreloadNativeAd(NativeAdIdUtils.openId)
-        if (cachedNativeAd != null) {
-            showBackgroundOpenNativeAd(cachedNativeAd, callbacks)
-        } else {
-            loadBackgroundOpenNativeAd(callbacks)
-        }
-        return true
-    }
-
-    private fun loadBackgroundOpenNativeAd(callbacks: BackgroundOpenNativeAdCallbacks) {
-        isLoadingBackgroundOpenNativeAd = true
-        backgroundOpenNativeLoadJob?.cancel()
-        backgroundOpenNativeLoadJob = lifecycleScope.launch {
-            delay(BACKGROUND_OPEN_NATIVE_LOAD_TIMEOUT)
-            if (isLoadingBackgroundOpenNativeAd) {
-                isLoadingBackgroundOpenNativeAd = false
-                Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_fallback_in_app reason=timeout host=${this@BaseActivity::class.java.simpleName}")
-                showBackgroundOpenNativeInAppFallback(callbacks)
-            }
-        }
-        Fox.ads.refreshNativeAd(
-            adId = NativeAdIdUtils.openId,
-            onAdLoaded = { nativeAd ->
-                if (!isLoadingBackgroundOpenNativeAd) {
-                    nativeAd.destroy()
-                    return@refreshNativeAd
-                }
-                backgroundOpenNativeLoadJob?.cancel()
-                backgroundOpenNativeLoadJob = null
-                isLoadingBackgroundOpenNativeAd = false
-                if (isFinishing || isDestroyed) {
-                    nativeAd.destroy()
-                    callbacks.onAdFlowCancelled()
-                    return@refreshNativeAd
-                }
-                showBackgroundOpenNativeAd(nativeAd, callbacks)
-            },
-            onAdFailed = {
-                if (!isLoadingBackgroundOpenNativeAd) return@refreshNativeAd
-                backgroundOpenNativeLoadJob?.cancel()
-                backgroundOpenNativeLoadJob = null
-                isLoadingBackgroundOpenNativeAd = false
-                if (isFinishing || isDestroyed) {
-                    callbacks.onAdFlowCancelled()
-                    return@refreshNativeAd
-                }
-                Timber.tag(AdDebugTags.NATIVE).d("event=background_open_native_fallback_in_app reason=load_failed host=${this::class.java.simpleName}")
-                showBackgroundOpenNativeInAppFallback(callbacks)
-            },
-            admobOnlyAdId = NativeAdIdUtils.hasMediaAdmobOnlyId
-        )
-    }
-
-    private fun showBackgroundOpenNativeInAppFallback(callbacks: BackgroundOpenNativeAdCallbacks) {
-        showBackgroundInterstitialInAppFallback {
-            callbacks.onAdFlowCompleted()
-            preloadBackgroundOpenNativeAd()
-        }
-    }
-
-    private fun showBackgroundOpenNativeAd(
-        nativeAd: NativeAd,
-        callbacks: BackgroundOpenNativeAdCallbacks
-    ) {
-        if (isFinishing || isDestroyed) {
-            nativeAd.destroy()
-            callbacks.onAdFlowCancelled()
-            return
-        }
-
-        lifecycleScope.launch {
-            while (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && isActive) {
-                delay(100)
-            }
-
-            if (isFinishing || isDestroyed || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                nativeAd.destroy()
-                callbacks.onAdFlowCancelled()
-                preloadBackgroundOpenNativeAd()
-                return@launch
-            }
-
-            callbacks.onAdShown()
-            runCatching {
-                openNativeAdDialog = OpenNativeAdDialog(
-                    activity = this@BaseActivity,
-                    nativeAd = nativeAd,
-                    onDismissed = {
-                        openNativeAdDialog = null
-                        callbacks.onAdFlowCompleted()
-                        preloadBackgroundOpenNativeAd()
-                    }
-                )
-                openNativeAdDialog?.show()
-            }.onFailure {
-                nativeAd.destroy()
-                openNativeAdDialog = null
-                callbacks.onAdFlowCancelled()
-                preloadBackgroundOpenNativeAd()
-            }
-        }
-    }
-
-    fun preloadBackgroundOpenNativeAd() {
-        if (!AppKonfig.isShowOpenNativeBackground) return
-        if (viewModel.isSubscribed || viewModel.isSubscribedAds) return
-
-        Fox.ads.preloadNativeAd(
-            adId = NativeAdIdUtils.openId,
-            admobOnlyAdId = NativeAdIdUtils.hasMediaAdmobOnlyId
-        )
-    }
+    fun preloadBackgroundOpenNativeAd() = Unit
 
     fun createNative2FAd(
         type: Native2FType,
@@ -663,24 +512,17 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         }
     }
 
-    fun showSearchDialog() {
-        if (dialogSearch == null) {
-            dialogSearch = SearchDialog(this)
-        }
-        dialogSearch?.show()
-    }
+    fun showSearchDialog() = Unit
 
     fun isFullDialogShowing(): Boolean {
         return listOf(
             noInternetDialog,
-            fullScreenLoadingDialog,
-            openNativeAdDialog
+            fullScreenLoadingDialog
         ).any { it?.isShowing == true }
     }
 
     fun showWarningLeaving(callback: (() -> Unit)?) {
-        warningCallback = callback
-        warningLauncher.launch(Intent(this, WarningActivity::class.java))
+        callback?.invoke()
     }
 
     fun View.setRtl() {
@@ -706,15 +548,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
             return
         }
 
-        val dummyIntent = Intent()
-        applyExtra?.invoke(dummyIntent)
-        val isOpenFunction =
-            dummyIntent.getBooleanExtra(SubscriptionActivity.IS_OPEN_FUNCTION, true)
-        val targetClass = if (isOpenFunction && AppKonfig.isShowInappFreeTrial) {
-            SubscriptionFreeTrialActivity::class.java
-        } else {
-            SubscriptionActivity::class.java
-        }
+        val targetClass = SubscriptionActivity::class.java
         saleOffCallback = callback
         runCatching {
             saleOffLauncher.launch(Intent(this, targetClass).apply {
@@ -760,7 +594,4 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         saleOffDismissCallback = null
     }
 
-    companion object {
-        private val BACKGROUND_OPEN_NATIVE_LOAD_TIMEOUT = 10.seconds
-    }
 }

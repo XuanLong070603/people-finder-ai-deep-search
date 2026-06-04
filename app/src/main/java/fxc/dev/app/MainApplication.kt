@@ -9,13 +9,9 @@ import com.instacart.library.truetime.TrueTime
 import dagger.hilt.android.HiltAndroidApp
 import fxc.dev.ads_debug_kit.AdsDebugKit
 import fxc.dev.ads_debug_kit.AdsDebugLogFormat
-import fxc.dev.app.ui.metal.camera.CameraActivity
-import fxc.dev.app.ui.scan.ScanCoinActivity
-import fxc.dev.app.ui.scan.ScanStampActivity
 import fxc.dev.app.ui.splash.SplashActivity
 import fxc.dev.app.ui.start.StartActivity
 import fxc.dev.app.ui.subscription.SubscriptionActivity
-import fxc.dev.app.ui.subscription_free_trial.SubscriptionFreeTrialActivity
 import fxc.dev.app.utils.AdjustTokenConstants
 import fxc.dev.app.utils.AdsConstants
 import fxc.dev.app.utils.AppKonfig
@@ -144,11 +140,7 @@ class MainApplication : Application() {
             disableAppOpenAdActivities = listOf(
                 SplashActivity::class.java,
                 SubscriptionActivity::class.java,
-                SubscriptionFreeTrialActivity::class.java,
-                StartActivity::class.java,
-                ScanCoinActivity::class.java,
-                ScanStampActivity::class.java,
-                CameraActivity::class.java
+                StartActivity::class.java
             ),
             deferAutoConsentActivities = listOf(SplashActivity::class.java)
         )

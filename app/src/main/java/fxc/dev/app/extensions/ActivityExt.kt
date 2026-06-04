@@ -1,13 +1,10 @@
 package fxc.dev.app.extensions
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import android.widget.Button
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.text.HtmlCompat
@@ -24,25 +21,18 @@ fun Activity.showMessageConfirm(
     listenerYes: () -> Unit = {},
     listenerNo: () -> Unit = {},
 ): AlertDialog {
-    val inflater = this.layoutInflater
-
-    @SuppressLint("InflateParams")
-    val view = inflater.inflate(R.layout.dialog_confirm, null)
-    val tvMsg = view.findViewById<TextView>(R.id.tv_content_mess)
-    val btnYes = view.findViewById<Button>(R.id.btnYes)
-    val btnNo = view.findViewById<Button>(R.id.btnNo)
-    tvMsg.text = HtmlCompat.fromHtml(message, HtmlCompat.FROM_HTML_MODE_LEGACY)
-    val builder = AlertDialog.Builder(this).setView(view).setCancelable(false)
-    val dialog = builder.show()
-    btnYes.safeClickListener {
-        dialog.cancel()
-        listenerYes.invoke()
-    }
-    btnNo.safeClickListener {
-        dialog.cancel()
-        listenerNo.invoke()
-    }
-    return dialog
+    return AlertDialog.Builder(this)
+        .setMessage(HtmlCompat.fromHtml(message, HtmlCompat.FROM_HTML_MODE_LEGACY))
+        .setPositiveButton(R.string.confirm) { dialog, _ ->
+            listenerYes.invoke()
+            dialog.dismiss()
+        }
+        .setNegativeButton(R.string.cancel) { dialog, _ ->
+            listenerNo.invoke()
+            dialog.dismiss()
+        }
+        .setCancelable(false)
+        .show()
 }
 
 fun Activity.fadeStartActivity(intent: Intent){
@@ -53,4 +43,3 @@ fun Activity.fadeStartActivity(intent: Intent){
     )
     startActivity(intent, options.toBundle())
 }
-

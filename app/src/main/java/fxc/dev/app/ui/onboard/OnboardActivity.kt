@@ -15,6 +15,7 @@ import fxc.dev.app.extensions.gone
 import fxc.dev.app.extensions.invisible
 import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.ui.main.MainActivity
+import fxc.dev.app.ui.onboard.adapter.OnboardPagerAdapter
 import fxc.dev.common.Fox
 import fxc.dev.fox_ads.ads
 import kotlinx.coroutines.Job

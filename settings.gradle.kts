@@ -25,7 +25,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "A-New-Coin-Identifier" // Đặt tên cho project theo mã dự án + tên app
+rootProject.name = "la036-mapxplorer-gps-navigation-app" // Đặt tên cho project theo mã dự án + tên app
 
 include(":app")
 include(":common")

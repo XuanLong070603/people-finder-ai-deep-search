@@ -9,10 +9,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import fxc.dev.core.NetworkConstant
-import fxc.dev.core.data.source.remote.AppCoinApi
-import fxc.dev.core.data.source.remote.AppDeviceApi
-import fxc.dev.core.data.source.remote.AppScanApi
-import fxc.dev.core.data.source.remote.AppStampApi
+import fxc.dev.core.data.source.remote.AppApi
 import fxc.dev.core.utils.interceptor.DecryptInterceptor
 import fxc.dev.core.utils.interceptor.NetworkInterceptor
 import fxc.dev.data.BuildConfig
@@ -79,24 +76,25 @@ object RetrofitModule {
 
     @Singleton
     @Provides
-    fun appCoinApi(@Named("CoinClient") client: OkHttpClient, builder: GsonBuilder): AppCoinApi {
+    fun appCoinApi(@Named("CoinClient") client: OkHttpClient, builder: GsonBuilder): AppApi {
         val retrofitBuilder = Retrofit.Builder()
             .baseUrl(NetworkConstant.COIN_API_SERVER)
             .addConverterFactory(GsonConverterFactory.create(builder.create()))
             .client(client)
         val retrofit = retrofitBuilder.build()
-        return retrofit.create(AppCoinApi::class.java)
+        return retrofit.create(AppApi::class.java)
     }
 
     @Singleton
     @Provides
-    fun appStampApi(@Named("StampClient") client: OkHttpClient, builder: GsonBuilder): AppStampApi {
+    @Named("StampApi")
+    fun appStampApi(@Named("StampClient") client: OkHttpClient, builder: GsonBuilder): AppApi {
         val retrofitBuilder = Retrofit.Builder()
             .baseUrl(NetworkConstant.STAMP_API_SERVER)
             .addConverterFactory(GsonConverterFactory.create(builder.create()))
             .client(client)
         val retrofit = retrofitBuilder.build()
-        return retrofit.create(AppStampApi::class.java)
+        return retrofit.create(AppApi::class.java)
     }
 
     @Singleton
@@ -161,11 +159,12 @@ object RetrofitModule {
 
     @Singleton
     @Provides
+    @Named("ScanApi")
     fun appScanApi(
         builder: GsonBuilder,
         networkInterceptor: NetworkInterceptor,
         @Named("ScanDecryptInterceptor") decryptInterceptor: DecryptInterceptor
-    ): AppScanApi {
+    ): AppApi {
         val httpLoggingInterceptor = HttpLoggingInterceptor().apply {
             level =
                 if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
@@ -189,31 +188,7 @@ object RetrofitModule {
             .addConverterFactory(GsonConverterFactory.create(builder.create()))
             .client(client)
         val retrofit = retrofitBuilder.build()
-        return retrofit.create(AppScanApi::class.java)
+        return retrofit.create(AppApi::class.java)
     }
 
-    @Singleton
-    @Provides
-    fun appDeviceApi(
-        builder: GsonBuilder,
-    ): AppDeviceApi {
-        val httpLoggingInterceptor = HttpLoggingInterceptor().apply {
-            level =
-                if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
-        }
-
-        val client = OkHttpClient.Builder()
-            .addNetworkInterceptor(httpLoggingInterceptor)
-            .connectTimeout(NetworkConstant.TIME_OUT, TimeUnit.MILLISECONDS)
-            .writeTimeout(NetworkConstant.TIME_OUT, TimeUnit.MILLISECONDS)
-            .readTimeout(NetworkConstant.TIME_OUT, TimeUnit.MILLISECONDS)
-            .build()
-
-        val retrofitBuilder = Retrofit.Builder()
-            .baseUrl(NetworkConstant.DEVICE_API_SERVER)
-            .addConverterFactory(GsonConverterFactory.create(builder.create()))
-            .client(client)
-        val retrofit = retrofitBuilder.build()
-        return retrofit.create(AppDeviceApi::class.java)
-    }
 }

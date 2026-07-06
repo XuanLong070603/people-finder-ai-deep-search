@@ -20,6 +20,7 @@ import fxc.dev.app.ui.language.LanguageActivity
 import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.ui.start.StartActivity
 import fxc.dev.app.utils.NativeAdIdUtils
+import fxc.dev.app.utils.WindowUtils
 import fxc.dev.common.Fox
 import fxc.dev.fox_ads.AdsManager
 import fxc.dev.fox_ads.ads
@@ -46,6 +47,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
 
     override fun setupViewBinding(inflater: LayoutInflater) =
         ActivitySplashBinding.inflate(inflater)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowUtils.setLightStatusBar(window, true)
+    }
 
     override fun init(savedInstanceState: Bundle?) {
         onBackPressedDispatcher.addCallback(this) {}
@@ -74,6 +80,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, SplashVM>() {
 
     override fun onResume() {
         super.onResume()
+        WindowUtils.setLightStatusBar(window, true)
         if (!isAwaitingConsent) {
             if (viewModel.isSubscribed && !viewModel.isSubscribedAds) {
                 goToMain()

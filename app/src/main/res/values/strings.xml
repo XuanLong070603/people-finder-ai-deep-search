@@ -23,6 +23,8 @@
     <string name="turn_on_mobile_data_cta">Mobile Data</string>
     <string name="please_wait">Please wait</string>
     <string name="this_action_can_contain_ads">This action can contain ads</string>
+    <string name="welcome_to_people_search">Welcome to People Search</string>
+    <string name="splash_people_search_description">Find people faster with AI search.Get organized results and key insights in seconds.</string>
     <string name="home">Home</string>
     <string name="language">Language</string>
     <string name="install">Install</string>

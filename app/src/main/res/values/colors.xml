@@ -3,10 +3,11 @@
     <color name="colorPrimary">#FAAF18</color>
     <color name="colorPrimaryVariant">#0F8760</color>
     <color name="colorSecondary">#FFC44F</color>
-    <color name="colorSecondaryVariant">#001d3d</color>
-    <color name="colorAccent">#ffc300</color>
-    <color name="colorBackgroundPrimary">#fcfbf5</color>
+    <color name="colorSecondaryVariant">#001D3D</color>
+    <color name="colorAccent">#FFC300</color>
+    <color name="colorBackgroundPrimary">#FCFBF5</color>
     <color name="transparent">#00000000</color>
+
     <color name="coin2">#FEECC8</color>
     <color name="coin3">#FDDD9C</color>
     <color name="coin5">#FBBD42</color>
@@ -14,6 +15,7 @@
     <color name="coin7">#D59514</color>
     <color name="coin8">#B27C11</color>
     <color name="coin10">#704F0B</color>
+
     <color name="neutral1">#FFFFFF</color>
     <color name="neutral3">#F6F6F6</color>
     <color name="neutral6">#C6C6C5</color>
@@ -23,10 +25,52 @@
     <color name="neutral11">#353533</color>
     <color name="neutral12">#2C2B2A</color>
     <color name="neutral13">#262626</color>
+
     <color name="grade_fr">#D2212B</color>
     <color name="grade_g">#FF611D</color>
     <color name="grade_f">#F2BA03</color>
     <color name="grade_vf">#089D39</color>
     <color name="grade_ms">#00716B</color>
     <color name="grade_na">#BDBDBD</color>
+
+    <color name="splash_primary">#EC01B1</color>
+    <color name="splash_text_primary">#1A203B</color>
+    <color name="splash_text_secondary">#696969</color>
+    <color name="splash_icon_placeholder">#E5E5E5</color>
+    <color name="splash_progress_track">#F5F5F5</color>
+
+    <color name="native_ad_surface">#FEFEFE</color>
+    <color name="native_ad_text_primary">#DE000000</color>
+    <color name="native_ad_accent">#00B4F5</color>
+    <color name="native_ad_progress_track">#F5F5F5</color>
+
+    <color name="pf_primary_color_1">#EC01B1</color>
+    <color name="pf_primary_color_2">#FFDCF6</color>
+
+    <color name="pf_secondary_blue">#267CD0</color>
+    <color name="pf_secondary_green">#006241</color>
+    <color name="pf_secondary_red">#F02409</color>
+
+    <color name="pf_neutral_color_1">#EBEEF0</color>
+    <color name="pf_neutral_color_2">#B7B9C8</color>
+    <color name="pf_neutral_color_3">#C0C0C0</color>
+    <color name="pf_neutral_color_5">#4B4949</color>
+
+    <color name="pf_text_color_1">#28303F</color>
+    <color name="pf_text_color_2">#676767</color>
+    <color name="pf_text_color_3">#737691</color>
+    <color name="pf_text_color_4">#FFFFFF</color>
+
+    <color name="pf_background_gradient_start">#FEF7FF</color>
+    <color name="pf_background_gradient_mid">#FAE2F0</color>
+    <color name="pf_background_gradient_end">#FFFCE5</color>
+    <color name="pf_background_color_2">#FFFFFF</color>
+
+    <color name="pf_gradient_1_start">#F67062</color>
+    <color name="pf_gradient_1_end">#FC5296</color>
+    <color name="pf_gradient_2_start">#FE7BB0</color>
+    <color name="pf_gradient_2_end">#EB4487</color>
+    <color name="pf_gradient_3_start">#FF6E00</color>
+    <color name="pf_gradient_3_end">#FFC34D</color>
+
 </resources>

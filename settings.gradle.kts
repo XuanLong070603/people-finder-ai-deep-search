@@ -25,7 +25,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "la036-mapxplorer-gps-navigation-app" // Đặt tên cho project theo mã dự án + tên app
+rootProject.name = "la046-people-finder-ai-deep-search"
 
 include(":app")
 include(":common")
@@ -33,6 +33,3 @@ include(":data")
 include(":fox_ads")
 include(":fox_billing")
 include(":fox_tracking")
-
-// Tạm để dành ver sau
-//include(":opencv")

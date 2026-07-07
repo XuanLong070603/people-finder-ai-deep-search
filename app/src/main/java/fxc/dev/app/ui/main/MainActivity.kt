@@ -1,6 +1,7 @@
 package fxc.dev.app.ui.main
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -11,21 +12,44 @@ import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
 import androidx.lifecycle.asLiveData
+import androidx.recyclerview.widget.GridLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
 import fxc.dev.app.databinding.ActivityMainBinding
 import fxc.dev.app.extensions.safeClickListener
-import fxc.dev.app.ui.base.BaseActivity
+import fxc.dev.app.ui.base.Native2FActivity
+import fxc.dev.app.ui.category.ExploreCategoryActivity
+import fxc.dev.app.ui.category.PeopleCategory
+import fxc.dev.app.ui.category.adapter.PeopleCategoryAdapter
+import fxc.dev.app.ui.setting.SettingActivity
 import fxc.dev.app.ui.subscription.SubscriptionActivity
+import fxc.dev.app.utils.NativeAdIdUtils
+import fxc.dev.app.widgets.bottomsheet.PeopleQuestionBottomSheet
+import fxc.dev.app.widgets.bottomsheet.SearchModeBottomSheet
+import fxc.dev.app.widgets.bottomsheet.SourcesBottomSheet
 import fxc.dev.app.widgets.dialog.ExitDialog
 import fxc.dev.common.utils.inAppUpdate.checkInAppUpdate
 
 @AndroidEntryPoint
-class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
+class MainActivity : Native2FActivity<ActivityMainBinding, MainVM>() {
 
     override val viewModel: MainVM by viewModels()
 
+    override val adIdNormal: Int = NativeAdIdUtils.hasMediaId
+
+    override fun getNativeAdContainer() = binding.viewNativeAd
+
+    override fun shouldShowNativeAd() = true
+
     private val requestPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    private val categoryAdapter by lazy {
+        PeopleCategoryAdapter { category ->
+            PeopleQuestionBottomSheet.show(supportFragmentManager, category) { question ->
+                binding.tvAskHint.text = question.text
+            }
+        }
+    }
 
     override fun setupViewBinding(inflater: LayoutInflater) = ActivityMainBinding.inflate(inflater)
 
@@ -46,6 +70,14 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
     }
 
     private fun initView() {
+        binding.layoutCategories.run {
+            itemAnimator = null
+            setHasFixedSize(true)
+            isNestedScrollingEnabled = false
+            layoutManager = GridLayoutManager(this@MainActivity, CATEGORY_SPAN_COUNT)
+            adapter = categoryAdapter
+        }
+        categoryAdapter.submitList(PeopleCategory.entries.take(MAX_VISIBLE_CATEGORIES))
     }
 
     private fun initListener() {
@@ -55,6 +87,22 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
                     it.putExtra(SubscriptionActivity.IS_OPEN_FUNCTION, false)
                 }
             )
+        }
+
+        binding.ivProfile.safeClickListener {
+            startActivity(Intent(this, SettingActivity::class.java))
+        }
+
+        binding.tvSeeAll.safeClickListener {
+            startActivity(Intent(this, ExploreCategoryActivity::class.java))
+        }
+
+        binding.ivInputAdd.safeClickListener {
+            SourcesBottomSheet.show(supportFragmentManager)
+        }
+
+        binding.ivInputMore.safeClickListener {
+            SearchModeBottomSheet.show(supportFragmentManager)
         }
     }
 
@@ -81,5 +129,10 @@ class MainActivity : BaseActivity<ActivityMainBinding, MainVM>() {
                 requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
+    }
+
+    companion object {
+        private const val CATEGORY_SPAN_COUNT = 2
+        private const val MAX_VISIBLE_CATEGORIES = 4
     }
 }

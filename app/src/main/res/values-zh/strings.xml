@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">正在等待计费连接！</string>
     <string name="loading_products">正在加载产品…</string>
     <string name="are_you_sure_you_want_to_exit">您确定要退出吗？</string>
-    <string name="txt_onboard1">扫描硬币\n立即识别</string>
-    <string name="txt_onboard2">创建您自己的\n收藏</string>
-    <string name="txt_onboard3">探索硬币信息\n及其价值</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">继续使用受限版本</string>
     <string name="upgrade_to_premium">升级到Premium</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">升级后您将获得所有功能并移除所有广告</string>

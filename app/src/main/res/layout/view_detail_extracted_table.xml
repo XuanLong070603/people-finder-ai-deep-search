@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_detail_table_border"
+    android:orientation="vertical"
+    android:padding="@dimen/dimen_1">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_45"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_field"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_value"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        android:background="@color/detail_table_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_45"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_full_name"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_elon_reeve_musk"
+            android:textColor="@color/detail_table_value"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        android:background="@color/detail_table_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_66"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_current_title"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_title_value"
+            android:textColor="@color/detail_table_value"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        android:background="@color/detail_table_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_66"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_current_company"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_company_value"
+            android:textColor="@color/detail_table_value"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        android:background="@color/detail_table_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_66"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_location"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_location_value"
+            android:textColor="@color/detail_table_value"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        android:background="@color/detail_table_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_66"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_past_positions"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_past_value"
+            android:textColor="@color/detail_table_value"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        android:background="@color/detail_table_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_126"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_education"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_education_value"
+            android:textColor="@color/detail_table_value"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        android:background="@color/detail_table_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_66"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_115"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_detail_table_field"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_experience_length"
+            android:textColor="@color/detail_table_text"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/DetailTableText"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:text="@string/detail_table_experience_value"
+            android:textColor="@color/detail_table_value"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+</LinearLayout>

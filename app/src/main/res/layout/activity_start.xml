@@ -4,43 +4,83 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_start">
+    android:background="@color/neutral1">
 
-    <LinearLayout
+    <FrameLayout
+        android:id="@+id/flHero"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/dimen_32"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@id/btnStart"
+        android:layout_height="@dimen/dimen_554"
+        android:clipToPadding="false"
+        android:importantForAccessibility="no"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
+        <ImageView
+            android:id="@+id/ivHero"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_medium"
-            android:text="@string/welcome_to"
-            android:textAlignment="center"
-            android:textColor="@color/neutral1"
-            android:textSize="@dimen/dimen_16"
-            tools:ignore="SpUsage" />
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_start_people_search"
+            tools:ignore="ContentDescription" />
 
-        <TextView
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dimen_4"
-            android:fontFamily="@font/georgiapro_bold"
-            android:text="@string/coin_identifier_coin_scan"
-            android:textAlignment="center"
-            android:textColor="@color/neutral1"
-            android:textSize="@dimen/dimen_24"
-            tools:ignore="SpUsage" />
+            android:layout_height="@dimen/dimen_180"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_start_image_fade" />
 
-    </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen_21"
+        android:layout_marginEnd="@dimen/dimen_13"
+        android:layout_marginBottom="9dp"
+        android:fontFamily="@font/inter_extra_bold"
+        android:includeFontPadding="false"
+        android:letterSpacing="0"
+        android:lineHeight="@dimen/dimen_48"
+        android:maxLines="2"
+        android:text="@string/start_people_search_title"
+        android:textColor="@color/pf_text_color_1"
+        android:textSize="40sp"
+        app:autoSizeMaxTextSize="40sp"
+        app:autoSizeMinTextSize="34sp"
+        app:autoSizeStepGranularity="1sp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintBottom_toTopOf="@+id/tvSubtitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:targetApi="p" />
+
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen_21"
+        android:layout_marginEnd="@dimen/dimen_21"
+        android:layout_marginBottom="49dp"
+        android:fontFamily="@font/poppins"
+        android:includeFontPadding="false"
+        android:letterSpacing="0"
+        android:lineHeight="@dimen/dimen_20"
+        android:text="@string/start_people_search_subtitle"
+        android:textColor="@color/pf_text_color_1"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/btnStart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:targetApi="p" />
 
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:indeterminateTint="@color/pf_primary_color_1"
         app:layout_constraintBottom_toBottomOf="@id/btnStart"
         app:layout_constraintEnd_toEndOf="@id/btnStart"
         app:layout_constraintStart_toStartOf="@id/btnStart"
@@ -48,10 +88,10 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnStart"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/dimen_48"
-        android:layout_marginHorizontal="@dimen/dimen_32"
-        android:layout_marginBottom="@dimen/dimen_28"
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="@dimen/dimen_44"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginBottom="@dimen/dimen_18"
         android:background="@drawable/bg_btn_start"
         android:fontFamily="@font/poppins_semibold"
         android:includeFontPadding="false"
@@ -60,8 +100,12 @@
         android:letterSpacing="0"
         android:text="@string/get_started"
         android:textAllCaps="false"
+        android:textColor="@color/neutral1"
+        android:textSize="16sp"
         app:backgroundTint="@null"
-        app:cornerRadius="@dimen/dimen_99"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:cornerRadius="@dimen/dimen_12"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

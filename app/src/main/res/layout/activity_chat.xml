@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_home_gradient"
+    tools:context=".ui.chat.ChatActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstHeader"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_56"
+        android:paddingHorizontal="@dimen/dimen_16"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/dimen_24"
+            android:layout_height="@dimen/dimen_24"
+            android:background="@color/transparent"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/dimen_0"
+            android:src="@drawable/ic_explore_category_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription,TouchTargetSizeCheck" />
+
+        <FrameLayout
+            android:id="@+id/btnMore"
+            android:layout_width="@dimen/dimen_28"
+            android:layout_height="@dimen/dimen_28"
+            android:background="@drawable/bg_chat_more_button"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="@dimen/dimen_16"
+                android:layout_height="@dimen/dimen_16"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chat_more"
+                tools:ignore="ContentDescription" />
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsvChat"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_0"
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toTopOf="@id/layoutAsk"
+        app:layout_constraintTop_toBottomOf="@id/cstHeader">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:paddingTop="@dimen/dimen_4"
+            android:paddingBottom="@dimen/dimen_16">
+
+            <LinearLayout
+                android:id="@+id/cardSuggestions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_detail_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/dimen_16"
+                android:paddingVertical="@dimen/dimen_16">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_64"
+                    android:background="@drawable/bg_detail_related_item"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dimen_12">
+
+                    <TextView
+                        android:layout_width="@dimen/dimen_0"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppins"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:text="@string/chat_question_early_life"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:layout_marginStart="@dimen/dimen_8"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_arrow_right"
+                        tools:ignore="ContentDescription" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_64"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:background="@drawable/bg_detail_related_item"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dimen_12">
+
+                    <TextView
+                        android:layout_width="@dimen/dimen_0"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppins"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:text="@string/chat_question_challenges"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:layout_marginStart="@dimen/dimen_8"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_arrow_right"
+                        tools:ignore="ContentDescription" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="@dimen/dimen_209"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/dimen_16"
+                android:background="@drawable/bg_chat_user_bubble"
+                android:fontFamily="@font/poppins"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_20"
+                android:paddingHorizontal="@dimen/dimen_16"
+                android:paddingVertical="@dimen/dimen_12"
+                android:text="@string/chat_question_early_life"
+                android:textColor="@color/pf_text_color_1"
+                android:textSize="14sp"
+                tools:targetApi="p" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_16"
+                android:background="@drawable/bg_analysis_public_notice"
+                android:orientation="horizontal"
+                android:padding="@dimen/dimen_16">
+
+                <ImageView
+                    android:layout_width="@dimen/dimen_20"
+                    android:layout_height="@dimen/dimen_20"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_analysis_public_info"
+                    tools:ignore="ContentDescription" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/dimen_0"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_8"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_20"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_20"
+                        android:text="@string/analysis_public_data_only"
+                        android:textColor="@color/pf_text_color_4"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_4"
+                        android:fontFamily="@font/poppins"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_16"
+                        android:text="@string/analysis_public_data_description"
+                        android:textColor="@color/pf_text_color_4"
+                        android:textSize="12sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/dimen_228"
+                android:layout_height="@dimen/dimen_163"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/dimen_52"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_chat_search_empty"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/layoutAsk"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_98"
+        android:background="@color/pf_background_color_2"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/dimen_23"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/layoutAskInput"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_48"
+            android:background="@drawable/bg_detail_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/dimen_16">
+
+            <TextView
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="@dimen/dimen_20"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_20"
+                android:maxLines="1"
+                android:text="@string/main_ask_anything"
+                android:textColor="@color/pf_text_color_2"
+                android:textSize="14sp"
+                tools:targetApi="p" />
+
+            <FrameLayout
+                android:layout_width="@dimen/dimen_24"
+                android:layout_height="@dimen/dimen_24"
+                android:background="@drawable/bg_main_send_button">
+
+                <ImageView
+                    android:layout_width="@dimen/dimen_14"
+                    android:layout_height="@dimen/dimen_14"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_main_send"
+                    tools:ignore="ContentDescription" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutMenu"
+        android:layout_width="@dimen/dimen_152"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chat_menu"
+        android:elevation="@dimen/dimen_8"
+        android:visibility="gone"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/dimen_16"
+        android:paddingVertical="@dimen/dimen_4"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/dimen_51"
+        android:layout_marginEnd="@dimen/dimen_15"
+        app:layout_constraintTop_toTopOf="@id/cstHeader">
+
+        <LinearLayout
+            android:id="@+id/layoutShare"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_44"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="@dimen/dimen_20"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_20"
+                android:text="@string/chat_menu_share"
+                android:textColor="@color/pf_text_color_1"
+                android:textSize="14sp"
+                tools:targetApi="p" />
+
+            <ImageView
+                android:layout_width="@dimen/dimen_16"
+                android:layout_height="@dimen/dimen_16"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_setting_share"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_1"
+            android:background="@color/pf_neutral_color_1" />
+
+        <LinearLayout
+            android:id="@+id/layoutReport"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_44"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="@dimen/dimen_20"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_20"
+                android:text="@string/chat_menu_report"
+                android:textColor="@color/pf_text_color_1"
+                android:textSize="14sp"
+                tools:targetApi="p" />
+
+            <ImageView
+                android:layout_width="@dimen/dimen_16"
+                android:layout_height="@dimen/dimen_16"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chat_report"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_1"
+            android:background="@color/pf_neutral_color_1" />
+
+        <LinearLayout
+            android:id="@+id/layoutDelete"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_44"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="@dimen/dimen_20"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_20"
+                android:text="@string/chat_menu_delete"
+                android:textColor="@color/pf_secondary_red"
+                android:textSize="14sp"
+                tools:targetApi="p" />
+
+            <ImageView
+                android:layout_width="@dimen/dimen_16"
+                android:layout_height="@dimen/dimen_16"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chat_delete"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,7 +1,6 @@
 package fxc.dev.app.ui.subscription
 
 import android.content.Intent
-import android.graphics.Paint
 import android.os.Bundle
 import android.text.InputType
 import android.view.LayoutInflater
@@ -25,15 +24,19 @@ import fxc.dev.app.extensions.safeClickListener
 import fxc.dev.app.extensions.setTextColorGradient
 import fxc.dev.app.extensions.showShortToast
 import fxc.dev.app.ui.base.BaseActivity
+import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.utils.AppKonfig
+import fxc.dev.app.widgets.dialog.ExitDialog
 import fxc.dev.common.Fox
 import fxc.dev.common.premium
 import fxc.dev.fox_billing.billing
 import fxc.dev.fox_billing.listener.BillingClientListener
 import fxc.dev.fox_billing.listener.SubscriptionServiceListener
 import fxc.dev.fox_billing.model.IAPProduct
+import fxc.dev.fox_billing.model.IAPProductPeriods
 import fxc.dev.fox_billing.model.PurchaseInfo
 import fxc.dev.fox_billing.model.priceAmountMicros
+import fxc.dev.fox_billing.model.periods
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
@@ -59,6 +62,9 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
     private var selectedProduct: IAPProduct? = null
     private val selectedIndexFlow = MutableStateFlow(0)
     private var isOpenFunction = true
+    private val isOpenedFromOnboard by lazy {
+        intent.getBooleanExtra(IS_OPENED_FROM_ONBOARD, false)
+    }
 
     override fun setupViewBinding(inflater: LayoutInflater) =
         ActivitySubscriptionBinding.inflate(inflater)
@@ -82,15 +88,11 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
     }
 
     private fun initView() {
-        binding.tvTitle.setTextColorGradient(
-            startColor = "#FAAF18".toColorInt(),
-            endColor = "#FCCD6D".toColorInt(),
-            direction = GradientDirection.HORIZONTAL
+        binding.tvTitleAccent.setTextColorGradient(
+            startColor = "#FE7BB0".toColorInt(),
+            endColor = "#EB4487".toColorInt(),
+            direction = GradientDirection.VERTICAL
         )
-
-        binding.tvPrivacy.paintFlags = Paint.UNDERLINE_TEXT_FLAG
-
-        binding.tvTermsOfUse.paintFlags = Paint.UNDERLINE_TEXT_FLAG
 
         binding.rvProducts.run {
             setHasFixedSize(true)
@@ -101,7 +103,7 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
 
     private fun initListener() {
         onBackPressedDispatcher.addCallback(this) {
-            finishActivityResult(PurchaseType.NONE)
+            handleBackPressed()
         }
         binding.btnContinue.safeClickListener {
             if (!binding.layoutLoading.isVisible) {
@@ -131,12 +133,45 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
             true
         }
 
+        binding.tvTitleAccent.setOnLongClickListener {
+            showDialogInputBackDoorCode()
+            true
+        }
+
         binding.ivClose.safeClickListener {
-            onBackPressedDispatcher.onBackPressed()
+            handleCloseClicked()
         }
     }
 
+    private fun handleBackPressed() {
+        if (isOpenedFromOnboard) {
+            ExitDialog(this).show()
+        } else {
+            finishActivityResult(PurchaseType.NONE)
+        }
+    }
+
+    private fun handleCloseClicked() {
+        if (isOpenedFromOnboard) {
+            openMainActivity()
+        } else {
+            finishActivityResult(PurchaseType.NONE)
+        }
+    }
+
+    private fun openMainActivity() {
+        startActivity(Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        })
+        finish()
+    }
+
     private fun finishActivityResult(type: PurchaseType) {
+        if (isOpenedFromOnboard && type == PurchaseType.SUB) {
+            openMainActivity()
+            return
+        }
+
         setResult(
             if (type == PurchaseType.SUB) RESULT_OK else RESULT_CANCELED,
             Intent().putExtra(
@@ -155,19 +190,9 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
         billingManager.addSubscriptionListener(this)
 
         val displayProductIds = buildList {
-            if (AppKonfig.isShowYear) {
-                add(resources.getString(R.string.billing_sub_year))
-            }
-
-            if (isOpenFunction || viewModel.isSubscribedAds) {
-                if (AppKonfig.isShowWeek) {
-                    add(resources.getString(R.string.billing_sub_week))
-                }
-            } else {
-                if (AppKonfig.isShowMiniPack) {
-                    add(resources.getString(R.string.billing_sub_mini_scan_pack))
-                }
-            }
+            add(resources.getString(R.string.billing_sub_week))
+            add(resources.getString(R.string.billing_sub_month))
+            add(resources.getString(R.string.billing_sub_year))
         }
 
         val iapProductsFlow = pricedProductsFlow
@@ -175,28 +200,41 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
                 products
                     .filter { displayProductIds.contains(it.productId) }
                     .sortedWith(
-                        compareByDescending<IAPProduct> { it.hasFreeTrial }
+                        compareBy<IAPProduct> { productSortOrder(it) }
+                            .thenByDescending { it.hasFreeTrial }
                             .thenByDescending { it.priceAmountMicros() }
                     )
+                    .distinctBy(::productGroupKey)
             }
 
 
-        selectedIndexFlow
+        val selectedProductsFlow = selectedIndexFlow
             .combine(iapProductsFlow) { selectedIndex, items ->
                 items.mapIndexed { index, iapProduct -> Pair(iapProduct, selectedIndex == index) }
-            }.asLiveData()
-            .observe(this) { products ->
+            }
+
+        selectedProductsFlow
+            .combine(isBillingClientConnectedFlow) { products, isConnected ->
+                Pair(products, isConnected)
+            }
+            .asLiveData()
+            .observe(this) { (products, isConnected) ->
+                val hasProducts = isConnected && products.isNotEmpty()
                 selectedProduct = products.firstOrNull { it.second }?.first
-                productAdapter.submitList(products)
-                binding.rvProducts.isVisible = products.isNotEmpty()
-                binding.layoutLoading.isVisible = products.isEmpty()
+                productAdapter.submitList(if (isConnected) products else emptyList())
+                binding.rvProducts.isVisible = hasProducts
+                binding.layoutLoading.isVisible = !hasProducts
+                binding.layoutSecure.isVisible = hasProducts
+                binding.btnContinue.isVisible = hasProducts
+                binding.lnTermAndPolicy.isVisible = hasProducts
+                binding.tvPolicy.isVisible = hasProducts
+                binding.btnContinue.text =
+                    if (isConnected) getString(R.string.subscription_start_free_trial) else ""
             }
 
         isBillingClientConnectedFlow
             .asLiveData()
             .observe(this) { isConnected ->
-                binding.layoutLoading.isVisible = !isConnected
-                binding.btnContinue.text = if (isConnected) getString(R.string.continue_str) else ""
                 if (!isConnected) {
                     Toast.makeText(
                         this,
@@ -215,6 +253,22 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
             }
     }
 
+    private fun productSortOrder(product: IAPProduct): Int {
+        return when (product.periods()) {
+            IAPProductPeriods.Weekly -> 0
+            IAPProductPeriods.Monthly -> 1
+            IAPProductPeriods.Yearly -> 2
+            else -> 3
+        }
+    }
+
+    private fun productGroupKey(product: IAPProduct): String {
+        return if (product.isConsumable || product.isOneTime) {
+            product.productId
+        } else {
+            product.periods()?.name ?: product.productId
+        }
+    }
 
     private fun detectPurchaseType(purchases: List<Purchase>): PurchaseType {
         val allProductIds = purchases.flatMap { it.products }
@@ -223,6 +277,8 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
             // SUBS
             allProductIds.any {
                 it == getString(R.string.billing_sub_week) ||
+                        it == getString(R.string.billing_sub_week_free_trial) ||
+                        it == getString(R.string.billing_sub_month_free_trial) ||
                         it == getString(R.string.billing_sub_year)
             } -> PurchaseType.SUB
 
@@ -295,5 +351,6 @@ class SubscriptionActivity : BaseActivity<ActivitySubscriptionBinding, Subscript
     companion object {
         const val PURCHASE_TYPE = "PURCHASE_TYPE"
         const val IS_OPEN_FUNCTION = "IS_OPEN_FUNCTION"
+        const val IS_OPENED_FROM_ONBOARD = "IS_OPENED_FROM_ONBOARD"
     }
 }

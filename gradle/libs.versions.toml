@@ -56,6 +56,7 @@ kotpref = "2.13.2"
 koin = "3.5.0"
 leakCanary = "2.14"
 lint = "31.7.0"
+lottie = "6.6.7"
 material = "1.12.0"
 mpandroidchart = "v3.1.0"
 multidex = "2.0.1"
@@ -83,6 +84,7 @@ skeletonlayout = "5.0.0"
 shrimer = "0.5.0"
 tiktokBusiness = "1.6.0"
 truetimeAndroid = "3.5"
+activity = "1.13.0"
 
 [libraries]
 accompanist-flowlayout = { group = "com.google.accompanist", name = "accompanist-flowlayout", version.ref = "accompanist" }
@@ -167,6 +169,7 @@ kotpref-gsonSupport = { group = "com.chibatching.kotpref", name = "gson-support"
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
 leakCanary = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakCanary" }
+lottie = { module = "com.airbnb.android:lottie", version.ref = "lottie" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "mpandroidchart" }
 multidex = { group = "androidx.multidex", name = "multidex", version.ref = "multidex" }
@@ -201,6 +204,7 @@ android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", ver
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
 navigation-safeargs-gradlePlugin = { group = "androidx.navigation", name = "navigation-safe-args-gradle-plugin", version.ref = "androidxNavigation" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }

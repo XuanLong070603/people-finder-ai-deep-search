@@ -17,6 +17,7 @@ import fxc.dev.app.ui.base.BaseActivity
 import fxc.dev.app.ui.language.LanguageActivity
 import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.utils.NativeAdIdUtils
+import fxc.dev.app.utils.WindowUtils
 import fxc.dev.app.widgets.dialog.ExitDialog
 import fxc.dev.common.Fox
 import fxc.dev.fox_ads.ads
@@ -36,6 +37,16 @@ class StartActivity : BaseActivity<ActivityStartBinding, StartVM>() {
 
     override fun setupViewBinding(inflater: LayoutInflater) =
         ActivityStartBinding.inflate(inflater)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowUtils.setLightStatusBar(window, true)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        WindowUtils.setLightStatusBar(window, true)
+    }
 
     override fun init(savedInstanceState: Bundle?) {
         onBackPressedDispatcher.addCallback(this) {

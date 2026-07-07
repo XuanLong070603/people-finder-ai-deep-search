@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_home_gradient"
+    tools:context=".ui.detail.DetailInformationActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstHeader"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_56"
+        android:paddingHorizontal="@dimen/dimen_16"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/dimen_24"
+            android:layout_height="@dimen/dimen_24"
+            android:background="@color/transparent"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/dimen_0"
+            android:src="@drawable/ic_explore_category_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription,TouchTargetSizeCheck" />
+
+        <ImageView
+            android:id="@+id/ivProfile"
+            android:layout_width="@dimen/dimen_28"
+            android:layout_height="@dimen/dimen_28"
+            android:importantForAccessibility="no"
+            android:src="@drawable/img_main_header_avatar"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
+        android:id="@+id/viewNativeAd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cstHeader"
+        app:native_ad_layout="@layout/layout_extra_small_native_ads" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsvDetail"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_0"
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toTopOf="@id/layoutAsk"
+        app:layout_constraintTop_toBottomOf="@id/viewNativeAd">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:paddingTop="@dimen/dimen_15"
+            android:paddingBottom="@dimen/dimen_16">
+
+            <LinearLayout
+                android:id="@+id/cardProfile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_detail_card"
+                android:orientation="vertical"
+                android:padding="@dimen/dimen_16">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_20"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_20"
+                    android:text="@string/main_elon_musk"
+                    android:textColor="@color/pf_text_color_1"
+                    android:textSize="16sp"
+                    tools:targetApi="p" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_145"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:layout_width="@dimen/dimen_135"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_detail_elon_1"
+                            app:shapeAppearance="@style/ShapeAppearance.MyApp.MediumSmallComponent"
+                            tools:ignore="ContentDescription" />
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:layout_width="@dimen/dimen_135"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/dimen_8"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_detail_elon_2"
+                            app:shapeAppearance="@style/ShapeAppearance.MyApp.MediumSmallComponent"
+                            tools:ignore="ContentDescription" />
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:layout_width="@dimen/dimen_135"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/dimen_8"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_detail_elon_3"
+                            app:shapeAppearance="@style/ShapeAppearance.MyApp.MediumSmallComponent"
+                            tools:ignore="ContentDescription" />
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardSources"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_14"
+                android:background="@drawable/bg_detail_card_large"
+                android:orientation="vertical"
+                android:padding="@dimen/dimen_16">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_20"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_20"
+                        android:layout_height="@dimen/dimen_20"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_link"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:layout_width="@dimen/dimen_0"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/dimen_4"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_20"
+                        android:text="@string/detail_sources"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="16sp"
+                        tools:targetApi="p" />
+
+                    <TextView
+                        android:id="@+id/tvMoreSources"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_16"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_16"
+                        android:text="@string/detail_more_sources"
+                        android:textColor="@color/pf_primary_color_1"
+                        android:textSize="12sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_8"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_52"
+                        android:orientation="horizontal">
+
+                        <include
+                            android:id="@+id/sourceBadge1"
+                            layout="@layout/view_detail_source_badge" />
+
+                        <include
+                            android:id="@+id/sourceBadge2"
+                            layout="@layout/view_detail_source_badge"
+                            android:layout_marginStart="@dimen/dimen_13" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_52"
+                        android:layout_marginTop="@dimen/dimen_8"
+                        android:orientation="horizontal">
+
+                        <include
+                            android:id="@+id/sourceBadge3"
+                            layout="@layout/view_detail_source_badge" />
+
+                        <include
+                            android:id="@+id/sourceBadge4"
+                            layout="@layout/view_detail_source_badge"
+                            android:layout_marginStart="@dimen/dimen_13" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardNotice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_14"
+                android:background="@drawable/bg_analysis_public_notice"
+                android:orientation="horizontal"
+                android:padding="@dimen/dimen_16">
+
+                <ImageView
+                    android:layout_width="@dimen/dimen_20"
+                    android:layout_height="@dimen/dimen_20"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_analysis_public_info"
+                    tools:ignore="ContentDescription" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/dimen_0"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_8"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_20"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_20"
+                        android:text="@string/analysis_public_data_only"
+                        android:textColor="@color/pf_text_color_4"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_4"
+                        android:fontFamily="@font/poppins"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_16"
+                        android:text="@string/analysis_public_data_description"
+                        android:textColor="@color/pf_text_color_4"
+                        android:textSize="12sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_14"
+                android:background="@drawable/bg_detail_card"
+                android:orientation="vertical"
+                android:padding="@dimen/dimen_16">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_40"
+                    android:background="@drawable/bg_detail_section_header"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dimen_12">
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_mode_search_plus"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_20"
+                        android:layout_marginStart="@dimen/dimen_4"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_20"
+                        android:text="@string/detail_answer"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="16sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <TextView
+                    style="@style/DetailSectionTitle"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_general_information"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailBodyText"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_general_information_body"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailSectionTitle"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_summary"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailBodyText"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_summary_body"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailSectionTitle"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_professional_roles"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailBodyText"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_roles_body"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailSectionTitle"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_achievements"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailBodyText"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_achievements_body"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailSectionTitle"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_social_links_contact"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailBodyText"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_social_body"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailSectionTitle"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_public_mentions"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailBodyText"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_mentions_body"
+                    tools:targetApi="p" />
+
+                <TextView
+                    style="@style/DetailSectionTitle"
+                    android:layout_marginTop="@dimen/dimen_12"
+                    android:text="@string/detail_extracted_data_table"
+                    tools:targetApi="p" />
+
+                <include
+                    android:id="@+id/tableExtractedData"
+                    layout="@layout/view_detail_extracted_table"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_12" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardRelated"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_14"
+                android:background="@drawable/bg_detail_card"
+                android:orientation="vertical"
+                android:padding="@dimen/dimen_16">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_40"
+                    android:background="@drawable/bg_detail_section_header"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dimen_12">
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_mode_search_plus"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_20"
+                        android:layout_marginStart="@dimen/dimen_4"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_20"
+                        android:text="@string/detail_related"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="16sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/relatedItem1"
+                    layout="@layout/view_detail_related_item"
+                    android:layout_marginTop="@dimen/dimen_12" />
+
+                <include
+                    android:id="@+id/relatedItem2"
+                    layout="@layout/view_detail_related_item"
+                    android:layout_marginTop="@dimen/dimen_12" />
+
+                <include
+                    android:id="@+id/relatedItem3"
+                    layout="@layout/view_detail_related_item"
+                    android:layout_marginTop="@dimen/dimen_12" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/layoutAsk"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_98"
+        android:background="@color/pf_background_color_2"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/dimen_23"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/layoutAskInput"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_48"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_detail_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/dimen_16">
+
+            <TextView
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="@dimen/dimen_20"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_20"
+                android:maxLines="1"
+                android:text="@string/main_ask_anything"
+                android:textColor="@color/pf_text_color_2"
+                android:textSize="14sp"
+                tools:targetApi="p" />
+
+            <FrameLayout
+                android:layout_width="@dimen/dimen_24"
+                android:layout_height="@dimen/dimen_24"
+                android:background="@drawable/bg_main_send_button">
+
+                <ImageView
+                    android:layout_width="@dimen/dimen_14"
+                    android:layout_height="@dimen/dimen_14"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_main_send"
+                    tools:ignore="ContentDescription" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

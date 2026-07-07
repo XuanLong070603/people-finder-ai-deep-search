@@ -108,7 +108,7 @@ abstract class BaseActivity<ViewBindingType : ViewBinding, ViewModelType : BaseV
         }
         init(savedInstanceState)
         setupNoInternetDialog()
-        WindowUtils.setLightStatusBar(window, false)
+        WindowUtils.setLightStatusBar(window, true)
         checkSensor()
     }
 

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_people_question_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/dimen_16"
+    android:paddingTop="@dimen/dimen_8"
+    android:paddingBottom="@dimen/dimen_32">
+
+    <View
+        android:layout_width="@dimen/dimen_60"
+        android:layout_height="@dimen/dimen_6"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_sources_sheet_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dimen_24"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_24"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/dimen_24"
+            android:text="@string/detail_more_sources"
+            android:textColor="@color/pf_text_color_1"
+            android:textSize="16sp"
+            tools:targetApi="p" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcvSources"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            tools:itemCount="5"
+            tools:listitem="@layout/view_detail_more_source_item" />
+
+    </LinearLayout>
+
+</LinearLayout>

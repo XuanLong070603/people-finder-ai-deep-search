@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">En attente de connexion à la facturation !</string>
     <string name="loading_products">Chargement des produits…</string>
     <string name="are_you_sure_you_want_to_exit">Êtes-vous sûr de vouloir quitter ?</string>
-    <string name="txt_onboard1">Scannez la pièce\ninstantanément</string>
-    <string name="txt_onboard2">Créez votre propre\ncollection</string>
-    <string name="txt_onboard3">Explorez les infos des pièces\net leur valeur</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">Continuer avec version limitée</string>
     <string name="upgrade_to_premium">Passer à Premium</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">Avec cette mise à niveau, vous obtiendrez toutes les fonctionnalités et supprimerez les publicités</string>

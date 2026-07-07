@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_people_question_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/dimen_16"
+    android:paddingTop="@dimen/dimen_8"
+    android:paddingBottom="@dimen/dimen_32">
+
+    <View
+        android:layout_width="@dimen/dimen_60"
+        android:layout_height="@dimen/dimen_6"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_sources_sheet_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dimen_24"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_24"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/dimen_24"
+            android:text="@string/search_mode_title"
+            android:textColor="@color/pf_text_color_1"
+            android:textSize="16sp"
+            tools:targetApi="p" />
+
+        <LinearLayout
+            android:id="@+id/layoutWebMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_24"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/dimen_24"
+                    android:layout_height="@dimen/dimen_24"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_mode_search_plus"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dimen_20"
+                    android:layout_marginStart="@dimen/dimen_8"
+                    android:fontFamily="@font/poppins"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_20"
+                    android:text="@string/sources_web"
+                    android:textColor="@color/pf_text_color_1"
+                    android:textSize="14sp"
+                    tools:targetApi="p" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_16"
+                android:layout_marginTop="@dimen/dimen_4"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_16"
+                android:maxLines="1"
+                android:text="@string/sources_web_description"
+                android:textColor="@color/pf_text_color_2"
+                android:textSize="12sp"
+                tools:targetApi="p" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutProSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_20"
+                    android:fontFamily="@font/poppins"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_20"
+                    android:text="@string/search_mode_try_pro_search"
+                    android:textColor="@color/pf_text_color_1"
+                    android:textSize="14sp"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_4"
+                    android:fontFamily="@font/poppins"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_16"
+                    android:text="@string/search_mode_pro_search_description"
+                    android:textColor="@color/pf_text_color_2"
+                    android:textSize="12sp"
+                    tools:targetApi="p" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/dimen_44"
+                android:layout_height="@dimen/dimen_33"
+                android:layout_marginStart="@dimen/dimen_16"
+                android:importantForAccessibility="no"
+                android:src="@drawable/img_mode_switch_off"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

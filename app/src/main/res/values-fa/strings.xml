@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">در انتظار اتصال پرداخت!</string>
     <string name="loading_products">در حال بارگذاری محصولات…</string>
     <string name="are_you_sure_you_want_to_exit">آیا مطمئن هستید که می‌خواهید خارج شوید؟</string>
-    <string name="txt_onboard1">اسکن سکه\nفوری</string>
-    <string name="txt_onboard2">ساخت مجموعه\nخودتان</string>
-    <string name="txt_onboard3">کشف اطلاعات سکه\nو ارزش آن</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">ادامه با نسخه محدود</string>
     <string name="upgrade_to_premium">ارتقا به Premium</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">با این ارتقا، همه امکانات را دریافت کرده و تبلیغات حذف می‌شود</string>

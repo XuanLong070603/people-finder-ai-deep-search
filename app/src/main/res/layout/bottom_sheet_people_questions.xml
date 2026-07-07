@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_people_question_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/dimen_16"
+    android:paddingTop="@dimen/dimen_20"
+    android:paddingBottom="@dimen/dimen_32">
+
+    <LinearLayout
+        android:id="@+id/layoutContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_24">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="@dimen/dimen_32"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_24"
+                android:maxLines="1"
+                android:textColor="@color/pf_text_color_1"
+                android:textSize="16sp"
+                tools:targetApi="p"
+                tools:text="Dating Relationships" />
+
+            <ImageButton
+                android:id="@+id/btnClose"
+                android:layout_width="@dimen/dimen_24"
+                android:layout_height="@dimen/dimen_24"
+                android:layout_gravity="end|center_vertical"
+                android:background="@color/transparent"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/dimen_0"
+                android:src="@drawable/ic_people_question_close"
+                tools:ignore="ContentDescription,TouchTargetSizeCheck" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutQuestions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/layoutMaritalStatus"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_40"
+                android:layout_marginBottom="@dimen/dimen_12"
+                android:background="@color/pf_background_color_2"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dimen_12"
+                    android:paddingVertical="@dimen/dimen_8">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_24"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:text="&#x1F60D;"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                    <TextView
+                        android:layout_width="@dimen/dimen_0"
+                        android:layout_height="@dimen/dimen_24"
+                        android:layout_marginStart="@dimen/dimen_8"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:maxLines="1"
+                        android:text="@string/people_question_marital_status"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_1"
+                    android:layout_gravity="bottom"
+                    android:background="@color/pf_neutral_color_1" />
+
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/layoutLonely"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_40"
+                android:layout_marginBottom="@dimen/dimen_12"
+                android:background="@color/pf_background_color_2"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dimen_12"
+                    android:paddingVertical="@dimen/dimen_8">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_24"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:text="&#x1F61E;"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                    <TextView
+                        android:layout_width="@dimen/dimen_0"
+                        android:layout_height="@dimen/dimen_24"
+                        android:layout_marginStart="@dimen/dimen_8"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:maxLines="1"
+                        android:text="@string/people_question_lonely"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_1"
+                    android:layout_gravity="bottom"
+                    android:background="@color/pf_neutral_color_1" />
+
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/layoutGoals"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen_40"
+                android:background="@color/pf_background_color_2"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dimen_12"
+                    android:paddingVertical="@dimen/dimen_8">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_24"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:text="&#x1F914;"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                    <TextView
+                        android:layout_width="@dimen/dimen_0"
+                        android:layout_height="@dimen/dimen_24"
+                        android:layout_marginStart="@dimen/dimen_8"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_24"
+                        android:maxLines="1"
+                        android:text="@string/people_question_goals"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_1"
+                    android:layout_gravity="bottom"
+                    android:background="@color/pf_neutral_color_1" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

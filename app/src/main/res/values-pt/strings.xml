@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">Aguardando conexão de cobrança!</string>
     <string name="loading_products">Carregando produtos…</string>
     <string name="are_you_sure_you_want_to_exit">Tem certeza de que deseja sair?</string>
-    <string name="txt_onboard1">Escaneie a moeda\ninstantaneamente</string>
-    <string name="txt_onboard2">Crie sua própria\ncoleção</string>
-    <string name="txt_onboard3">Explore informações\ne valor das moedas</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">Continuar com versão limitada</string>
     <string name="upgrade_to_premium">Atualizar para Premium</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">Com esta atualização você terá todos os recursos e removerá todos os anúncios</string>

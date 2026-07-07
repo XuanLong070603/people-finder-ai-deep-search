@@ -103,34 +103,15 @@ class MainApplication : Application() {
                 ),
                 IAPProduct(
                     productType = IAPProductType.Subscription,
-                    productId = resources.getString(R.string.billing_sub_year),
-                    adjustTrackingId = AdjustTokenConstants.YEARLY_PURCHASED_KEY,
-                    periods = PurchaseTracking.Periods.YEARLY
-                ),
-                IAPProduct(
-                    productType = IAPProductType.Subscription,
-                    productId = resources.getString(R.string.billing_sub_sale_off),
-                    adjustTrackingId = AdjustTokenConstants.SALE_OFF_PURCHASED_KEY,
-                    periods = PurchaseTracking.Periods.YEARLY
-                ),
-                IAPProduct(
-                    productType = IAPProductType.InApp,
-                    productId = getString(R.string.billing_sub_mini_scan_pack),
-                    true,
-                    adjustTrackingId = AdjustTokenConstants.MINIPACK_PURCHASED_KEY,
-                    periods = PurchaseTracking.Periods.MINI
-                ),
-                IAPProduct(
-                    productType = IAPProductType.Subscription,
-                    productId = getString(R.string.billing_sub_week_free_trial),
-                    adjustTrackingId = AdjustTokenConstants.WEEKLY_PURCHASED_KEY,
-                    periods = PurchaseTracking.Periods.WEEKLY
-                ),
-                IAPProduct(
-                    productType = IAPProductType.Subscription,
-                    productId = getString(R.string.billing_sub_month_free_trial),
+                    productId = getString(R.string.billing_sub_month),
                     adjustTrackingId = AdjustTokenConstants.MONTHLY_PURCHASED_KEY,
-                    periods = PurchaseTracking.Periods.MONTHLY,
+                    periods = PurchaseTracking.Periods.MONTHLY
+                ),
+                IAPProduct(
+                    productType = IAPProductType.Subscription,
+                    productId = getString(R.string.billing_sub_year),
+                    adjustTrackingId = AdjustTokenConstants.YEARLY_PURCHASED_KEY,
+                    periods = PurchaseTracking.Periods.YEARLY,
                 ),
             )
         )

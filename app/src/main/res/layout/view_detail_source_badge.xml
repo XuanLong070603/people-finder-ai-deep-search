@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/dimen_0"
+    android:layout_height="@dimen/dimen_52"
+    android:layout_weight="1"
+    android:background="@drawable/bg_detail_source_badge"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/dimen_8">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivSourceThumbnail"
+        android:layout_width="@dimen/dimen_32"
+        android:layout_height="@dimen/dimen_32"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        app:shapeAppearance="@style/ShapeAppearance.MyApp.SmallComponent"
+        tools:ignore="ContentDescription"
+        tools:src="@drawable/img_detail_source_1" />
+
+    <LinearLayout
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen_8"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvSourceTitle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_16"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/dimen_16"
+            android:maxLines="1"
+            android:text="@string/detail_source_title"
+            android:textColor="@color/pf_text_color_1"
+            android:textSize="12sp"
+            tools:targetApi="p" />
+
+        <TextView
+            android:id="@+id/tvSourceDomain"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_14"
+            android:layout_marginTop="@dimen/dimen_4"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/dimen_14"
+            android:maxLines="1"
+            android:text="@string/detail_source_domain"
+            android:textColor="@color/pf_secondary_blue"
+            android:textSize="10sp"
+            tools:targetApi="p" />
+
+    </LinearLayout>
+
+</LinearLayout>

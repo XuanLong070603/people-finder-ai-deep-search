@@ -6,16 +6,13 @@ import android.view.LayoutInflater
 import androidx.activity.addCallback
 import androidx.activity.viewModels
 import androidx.core.graphics.Insets
-import androidx.core.view.isInvisible
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import dagger.hilt.android.AndroidEntryPoint
 import fxc.dev.app.databinding.ActivityOnboardBinding
-import fxc.dev.app.extensions.gone
-import fxc.dev.app.extensions.invisible
 import fxc.dev.app.ui.base.BaseActivity
-import fxc.dev.app.ui.main.MainActivity
 import fxc.dev.app.ui.onboard.adapter.OnboardPagerAdapter
+import fxc.dev.app.ui.subscription.SubscriptionActivity
 import fxc.dev.common.Fox
 import fxc.dev.fox_ads.ads
 import kotlinx.coroutines.Job
@@ -31,8 +28,8 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding, OnboardVM>(), OnTab
 
     private val onboardFragmentList = listOf(
         OnboardFragment.newInstance(0),
-        OnboardFragment.newInstance(1),
         OnboardNativeFragment.newInstance(),
+        OnboardFragment.newInstance(1),
         OnboardFragment.newInstance(2)
     )
 
@@ -80,23 +77,14 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding, OnboardVM>(), OnTab
             registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
                 override fun onPageSelected(position: Int) {
                     timeoutJob?.cancel()
-                    if (position == 2) {
+                    if (position == onboardFragmentList.lastIndex) {
                         timeoutJob = lifecycleScope.launch {
                             delay(10000)
                             onChangeTab()
                         }
                     }
                     lifecycleScope.launch {
-                        binding.dotIndicator.isInvisible = position == 2
-
-                        binding.viewNativeAdDummy.apply {
-                            when (position) {
-                                1 -> gone()
-                                else -> invisible()
-                            }
-                        }
-
-                        val pendingShowBackgroundAd = position == 2
+                        val pendingShowBackgroundAd = position == onboardFragmentList.lastIndex
 
                         Fox.ads.setBackgroundInterstitialPending(
                             pendingShowBackgroundAd
@@ -111,7 +99,6 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding, OnboardVM>(), OnTab
                 }
             })
 
-            binding.dotIndicator.attachTo(binding.vpOnboard)
         }
     }
 
@@ -127,7 +114,8 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding, OnboardVM>(), OnTab
     private fun goToMain() {
         if (isFinishing || isDestroyed) return
         Fox.ads.updateIsAfterFlow2f(true)
-        startActivity(Intent(this, MainActivity::class.java).apply {
+        startActivity(Intent(this, SubscriptionActivity::class.java).apply {
+            putExtra(SubscriptionActivity.IS_OPENED_FROM_ONBOARD, true)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         })
         finish()

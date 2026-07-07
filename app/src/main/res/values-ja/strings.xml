@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">課金接続を待機中！</string>
     <string name="loading_products">商品を読み込み中…</string>
     <string name="are_you_sure_you_want_to_exit">本当に終了しますか？</string>
-    <string name="txt_onboard1">コインをスキャン\n即時</string>
-    <string name="txt_onboard2">自分の\nコレクションを作成</string>
-    <string name="txt_onboard3">コイン情報と\n価値を探索</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">制限版で続行</string>
     <string name="upgrade_to_premium">Premiumにアップグレード</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">このアップグレードで全機能が利用可能になり広告が削除されます</string>

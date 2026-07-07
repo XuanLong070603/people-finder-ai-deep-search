@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_people_question_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/dimen_8"
+    android:paddingBottom="@dimen/dimen_32">
+
+    <View
+        android:layout_width="@dimen/dimen_60"
+        android:layout_height="@dimen/dimen_6"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_sources_sheet_handle" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_24"
+        android:layout_marginTop="@dimen/dimen_18"
+        android:paddingHorizontal="@dimen/dimen_16">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/dimen_24"
+            android:layout_height="@dimen/dimen_24"
+            android:background="@color/transparent"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/dimen_0"
+            android:src="@drawable/ic_explore_category_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription,TouchTargetSizeCheck" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/dimen_24"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/dimen_24"
+            android:text="@string/detail_source_web_title"
+            android:textColor="@color/pf_text_color_1"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:targetApi="p" />
+
+        <View
+            android:layout_width="@dimen/dimen_24"
+            android:layout_height="@dimen/dimen_24"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <WebView
+        android:id="@+id/webViewSource"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_504"
+        android:layout_marginTop="@dimen/dimen_12"
+        android:overScrollMode="never" />
+
+</LinearLayout>

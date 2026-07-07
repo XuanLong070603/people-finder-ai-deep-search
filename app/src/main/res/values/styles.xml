@@ -124,4 +124,104 @@
         <item name="android:textSize">@dimen/dimen_12</item>
     </style>
 
+    <style name="AnalysisStepRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/dimen_24</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">@dimen/dimen_16</item>
+    </style>
+
+    <style name="AnalysisStepIcon">
+        <item name="android:layout_width">@dimen/dimen_24</item>
+        <item name="android:layout_height">@dimen/dimen_24</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="AnalysisStepText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/dimen_15</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/dimen_20</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/pf_text_color_1</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="AnalysisFeedbackCard">
+        <item name="android:layout_width">@dimen/dimen_285</item>
+        <item name="android:layout_height">@dimen/dimen_138</item>
+        <item name="android:background">@drawable/bg_analysis_feedback_card</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingHorizontal">@dimen/dimen_16</item>
+        <item name="android:paddingVertical">@dimen/dimen_12</item>
+    </style>
+
+    <style name="AnalysisFeedbackStars">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/dimen_14</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/dimen_14</item>
+        <item name="android:textColor">@color/pf_gradient_3_end</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="AnalysisFeedbackTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/dimen_8</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/dimen_20</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/pf_text_color_1</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="AnalysisFeedbackContent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/dimen_8</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/dimen_16</item>
+        <item name="android:maxLines">4</item>
+        <item name="android:textColor">@color/pf_text_color_1</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="DetailSectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/dimen_20</item>
+        <item name="android:textColor">@color/pf_text_color_1</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="DetailBodyText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/dimen_24</item>
+        <item name="android:textColor">@color/pf_text_color_1</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="DetailTableText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/dimen_20</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
 </resources>

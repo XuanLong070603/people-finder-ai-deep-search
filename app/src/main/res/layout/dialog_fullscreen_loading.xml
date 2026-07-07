@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000"
     android:gravity="center"
     android:orientation="vertical">
 
@@ -14,7 +13,7 @@
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:indeterminateTint="@color/colorPrimary"
+        android:indeterminateTint="@color/pf_primary_color_1"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -25,7 +24,7 @@
         android:fontFamily="@font/inter_medium"
         android:text="@string/please_wait"
         android:textAlignment="center"
-        android:textColor="@color/colorPrimary"
+        android:textColor="@color/pf_primary_color_1"
         android:textSize="@dimen/dimen_18"
         app:layout_constraintTop_toBottomOf="@id/progress_bar"
         tools:ignore="SpUsage,TextSizeCheck"

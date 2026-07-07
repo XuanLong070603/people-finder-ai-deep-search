@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dimen_56"
+    android:layout_marginHorizontal="@dimen/dimen_8"
+    android:layout_marginBottom="@dimen/dimen_12"
+    app:cardBackgroundColor="@color/pf_background_color_2"
+    app:cardCornerRadius="@dimen/dimen_12"
+    app:cardElevation="@dimen/dimen_0"
+    app:strokeWidth="@dimen/dimen_0">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/dimen_8"
+        android:paddingVertical="@dimen/dimen_12">
+
+        <ImageView
+            android:id="@+id/ivCategory"
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/img_main_category_dating" />
+
+        <TextView
+            android:id="@+id/tvCategory"
+            android:layout_width="@dimen/dimen_0"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_6"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/dimen_16"
+            android:textColor="@color/pf_text_color_1"
+            android:textSize="12sp"
+            tools:targetApi="p"
+            tools:text="Dating&#10;Relationships" />
+
+        <ImageView
+            android:layout_width="@dimen/dimen_16"
+            android:layout_height="@dimen/dimen_16"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_main_category_arrow" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

@@ -20,6 +20,7 @@ plugins {
             .get()
             .pluginId
     )
+    alias(libs.plugins.kotlin.android)
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -137,6 +138,7 @@ dependencies {
 
     // Remote Konfig
     implementation(libs.remote.konfig)
+    implementation(libs.androidx.activity)
 
     // Chucker
     debugImplementation(libs.chucker)
@@ -148,6 +150,7 @@ dependencies {
     // Others
     implementation(libs.timber)
     implementation(libs.material)
+    implementation(libs.lottie)
     implementation(libs.glide)
     implementation(libs.dotsindicator)
     implementation(libs.gson)

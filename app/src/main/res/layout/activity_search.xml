@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_home_gradient"
+    tools:context=".ui.loading.LoadingActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstHeader"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_56"
+        android:paddingHorizontal="@dimen/dimen_16"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/dimen_24"
+            android:layout_height="@dimen/dimen_24"
+            android:background="@color/transparent"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/dimen_0"
+            android:src="@drawable/ic_explore_category_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription,TouchTargetSizeCheck" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutContent"
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginTop="@dimen/dimen_8"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cstHeader">
+
+        <LinearLayout
+            android:id="@+id/layoutPublicNotice"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_120"
+            android:background="@drawable/bg_analysis_public_notice"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/dimen_16">
+
+            <ImageView
+                android:layout_width="@dimen/dimen_20"
+                android:layout_height="@dimen/dimen_20"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_analysis_public_info"
+                tools:ignore="ContentDescription" />
+
+            <LinearLayout
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dimen_8"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_medium"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_20"
+                    android:text="@string/analysis_public_data_only"
+                    android:textColor="@color/pf_text_color_4"
+                    android:textSize="14sp"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_4"
+                    android:fontFamily="@font/poppins"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_16"
+                    android:text="@string/analysis_public_data_description"
+                    android:textColor="@color/pf_text_color_4"
+                    android:textSize="12sp"
+                    tools:targetApi="p" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/layoutLoadingImage"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_163"
+            android:layout_marginTop="@dimen/dimen_14">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:layout_width="@dimen/dimen_228"
+                android:layout_height="@dimen/dimen_163"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/loading"
+                tools:ignore="ContentDescription" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

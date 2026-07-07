@@ -3,96 +3,101 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingTop="@dimen/dimen_10">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mcvAnnual"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/dimen_8"
-        app:cardBackgroundColor="#40000000"
-        app:cardCornerRadius="@dimen/dimen_12"
+        android:layout_height="@dimen/dimen_72"
+        app:cardBackgroundColor="@color/transparent"
+        app:cardCornerRadius="@dimen/dimen_16"
         app:cardElevation="@dimen/dimen_0"
         app:layout_constraintTop_toTopOf="parent"
-        app:strokeColor="#FAAF18">
+        app:strokeColor="@color/pf_neutral_color_1"
+        app:strokeWidth="@dimen/dimen_1">
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layoutPlanCard"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="horizontal"
+            android:background="@drawable/bg_subscription_plan_normal"
             android:padding="@dimen/dimen_16">
 
             <ImageView
                 android:id="@+id/ivCheck"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="@dimen/dimen_20"
+                android:layout_height="@dimen/dimen_20"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_checkbox"
+                android:src="@drawable/ic_subscription_radio_unchecked"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-
             <TextView
                 android:id="@+id/tvNameProduct"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/dimen_0"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/dimen_12"
-                android:fontFamily="@font/sf_prodisplay_bold"
-                android:gravity="start"
+                android:layout_marginEnd="@dimen/dimen_8"
+                android:fontFamily="@font/poppins_semibold"
                 android:includeFontPadding="false"
-                android:textColor="@color/neutral1"
-                android:textSize="@dimen/dimen_14"
+                android:lineHeight="@dimen/dimen_20"
+                android:textColor="@color/subscription_text_dark"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toStartOf="@id/tvMoney"
                 app:layout_constraintStart_toEndOf="@id/ivCheck"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
-                tools:text="Yearly" />
+                tools:targetApi="p"
+                tools:text="Weekly Plan" />
 
             <TextView
                 android:id="@+id/tvDescription"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/dimen_0"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dimen_2"
-                android:fontFamily="@font/sf_prodisplay_regular"
+                android:layout_marginTop="@dimen/dimen_5"
+                android:fontFamily="@font/poppins"
                 android:includeFontPadding="false"
-                android:text="@string/auto_renewable_cancel_anytime"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/dimen_12"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:lineHeight="@dimen/dimen_16"
+                android:text="@string/subscription_auto_renewable"
+                android:textColor="@color/subscription_text_dark"
+                android:textSize="12sp"
                 app:layout_constraintEnd_toStartOf="@id/tvPer"
                 app:layout_constraintStart_toStartOf="@id/tvNameProduct"
                 app:layout_constraintTop_toBottomOf="@id/tvNameProduct"
-                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck" />
+                tools:targetApi="p" />
 
             <TextView
                 android:id="@+id/tvMoney"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/sf_prodisplay_bold"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="end"
                 android:includeFontPadding="false"
-                android:textColor="@color/neutral1"
-                android:textSize="@dimen/dimen_18"
-                app:layout_constraintBottom_toBottomOf="@id/tvNameProduct"
+                android:lineHeight="@dimen/dimen_24"
+                android:textColor="@color/subscription_text_dark"
+                android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/tvNameProduct"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
-                tools:text="$4.00/month" />
+                tools:targetApi="p"
+                tools:text="$9.99" />
 
             <TextView
                 android:id="@+id/tvPer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/sf_prodisplay_regular"
+                android:fontFamily="@font/poppins"
+                android:gravity="end"
                 android:includeFontPadding="false"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/dimen_12"
-                app:layout_constraintBottom_toBottomOf="@id/tvDescription"
+                android:lineHeight="@dimen/dimen_16"
+                android:textColor="@color/subscription_text_dark"
+                android:textSize="12sp"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/tvDescription"
-                tools:ignore="SpUsage,TextSizeCheck,TextContrastCheck"
-                tools:text="per year" />
+                app:layout_constraintTop_toBottomOf="@id/tvMoney"
+                tools:targetApi="p"
+                tools:text="per week" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -101,19 +106,21 @@
     <TextView
         android:id="@+id/tvBest"
         android:layout_width="wrap_content"
-        android:layout_height="@dimen/dimen_20"
-        android:layout_marginEnd="@dimen/dimen_20"
-        android:background="@drawable/bg_best_choice"
-        android:elevation="@dimen/dimen_12"
-        android:fontFamily="@font/sf_prodisplay_regular"
+        android:layout_height="@dimen/dimen_22"
+        android:layout_marginEnd="@dimen/dimen_16"
+        android:background="@drawable/bg_subscription_trial_tag"
+        android:elevation="@dimen/dimen_4"
+        android:fontFamily="@font/inter_bold"
         android:gravity="center"
         android:includeFontPadding="false"
-        android:paddingHorizontal="@dimen/dimen_8"
-        android:text="@string/most_popular"
-        android:textColor="#000"
-        android:textSize="@dimen/dimen_12"
+        android:paddingHorizontal="@dimen/dimen_6"
+        android:text="@string/subscription_free_trial_tag_preview"
+        android:textColor="@color/pf_text_color_4"
+        android:textSize="12sp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="SpUsage,TextSizeCheck" />
+        tools:ignore="TextSizeCheck"
+        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

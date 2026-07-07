@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_detail_related_item"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/dimen_12">
+
+    <TextView
+        android:id="@+id/tvRelated"
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fontFamily="@font/poppins"
+        android:includeFontPadding="false"
+        android:lineHeight="@dimen/dimen_24"
+        android:textColor="@color/pf_text_color_1"
+        android:textSize="14sp"
+        tools:targetApi="p"
+        tools:text="What are Elon Musk's most significant achievements" />
+
+    <ImageView
+        android:layout_width="@dimen/dimen_24"
+        android:layout_height="@dimen/dimen_24"
+        android:layout_marginStart="@dimen/dimen_8"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_detail_arrow_right"
+        tools:ignore="ContentDescription" />
+
+</LinearLayout>

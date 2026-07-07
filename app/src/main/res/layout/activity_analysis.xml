@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_home_gradient"
+    tools:context=".ui.analysis.AnalysisActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstHeader"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_56"
+        android:paddingHorizontal="@dimen/dimen_16"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/dimen_24"
+            android:layout_height="@dimen/dimen_24"
+            android:background="@color/transparent"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/dimen_0"
+            android:src="@drawable/ic_explore_category_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription,TouchTargetSizeCheck" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutContent"
+        android:layout_width="@dimen/dimen_0"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dimen_16"
+        android:layout_marginTop="@dimen/dimen_8"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cstHeader">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_163">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:layout_width="@dimen/dimen_228"
+                android:layout_height="@dimen/dimen_163"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/analysis"
+                tools:ignore="ContentDescription" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutTitle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_52"
+            android:layout_marginTop="@dimen/dimen_20"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_24"
+                android:textColor="@color/pf_text_color_1"
+                android:textSize="20sp"
+                tools:targetApi="p"
+                tools:text="Deep search on Elon Muck" />
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/dimen_20"
+                android:text="@string/analysis_wait_moment"
+                android:textColor="@color/pf_text_color_2"
+                android:textSize="14sp"
+                tools:targetApi="p" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutSteps"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_168"
+            android:layout_marginTop="@dimen/dimen_20"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/rowStepStarting"
+                style="@style/AnalysisStepRow"
+                android:alpha="0.6"
+                android:layout_marginBottom="@dimen/dimen_12">
+
+                <ImageView
+                    android:id="@+id/ivStepStarting"
+                    style="@style/AnalysisStepIcon"
+                    android:src="@drawable/ic_analysis_step_pending" />
+
+                <TextView
+                    style="@style/AnalysisStepText"
+                    android:text="@string/analysis_step_starting_search" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowStepConcise"
+                style="@style/AnalysisStepRow"
+                android:alpha="0.6"
+                android:layout_marginBottom="@dimen/dimen_12">
+
+                <ImageView
+                    android:id="@+id/ivStepConcise"
+                    style="@style/AnalysisStepIcon"
+                    android:src="@drawable/ic_analysis_step_pending" />
+
+                <TextView
+                    style="@style/AnalysisStepText"
+                    android:text="@string/analysis_step_making_concise" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowStepStructuring"
+                style="@style/AnalysisStepRow"
+                android:alpha="0.6"
+                android:layout_marginBottom="@dimen/dimen_12">
+
+                <ImageView
+                    android:id="@+id/ivStepStructuring"
+                    style="@style/AnalysisStepIcon"
+                    android:src="@drawable/ic_analysis_step_pending" />
+
+                <TextView
+                    style="@style/AnalysisStepText"
+                    android:text="@string/analysis_step_structuring_answer" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowStepCompiling"
+                style="@style/AnalysisStepRow"
+                android:layout_marginBottom="@dimen/dimen_12"
+                android:alpha="0.6">
+
+                <ImageView
+                    android:id="@+id/ivStepCompiling"
+                    style="@style/AnalysisStepIcon"
+                    android:src="@drawable/ic_analysis_step_pending" />
+
+                <TextView
+                    style="@style/AnalysisStepText"
+                    android:text="@string/analysis_step_compiling_data" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowStepExporting"
+                style="@style/AnalysisStepRow"
+                android:alpha="0.6">
+
+                <ImageView
+                    android:id="@+id/ivStepExporting"
+                    style="@style/AnalysisStepIcon"
+                    android:src="@drawable/ic_analysis_step_pending" />
+
+                <TextView
+                    style="@style/AnalysisStepText"
+                    android:text="@string/analysis_step_exporting_profile" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/hsvFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_138"
+            android:layout_marginTop="@dimen/dimen_20"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/AnalysisFeedbackCard">
+
+                    <TextView
+                        style="@style/AnalysisFeedbackStars"
+                        android:text="@string/analysis_feedback_stars" />
+
+                    <TextView
+                        style="@style/AnalysisFeedbackTitle"
+                        android:text="@string/analysis_feedback_title" />
+
+                    <TextView
+                        style="@style/AnalysisFeedbackContent"
+                        android:text="@string/analysis_feedback_content" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/AnalysisFeedbackCard"
+                    android:layout_marginStart="@dimen/dimen_12">
+
+                    <TextView
+                        style="@style/AnalysisFeedbackStars"
+                        android:text="@string/analysis_feedback_stars" />
+
+                    <TextView
+                        style="@style/AnalysisFeedbackTitle"
+                        android:text="@string/analysis_feedback_title" />
+
+                    <TextView
+                        style="@style/AnalysisFeedbackContent"
+                        android:text="@string/analysis_feedback_content" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

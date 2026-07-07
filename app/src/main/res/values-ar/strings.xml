@@ -57,9 +57,9 @@
     <string name="waiting_for_billing_connection">جارٍ انتظار الاتصال بالفوترة!</string>
     <string name="loading_products">جارٍ تحميل المنتجات…</string>
     <string name="are_you_sure_you_want_to_exit">هل أنت متأكد أنك تريد الخروج؟</string>
-    <string name="txt_onboard1">التقط العملة\nفوراً</string>
-    <string name="txt_onboard2">أنشئ مجموعتك\nالخاصة</string>
-    <string name="txt_onboard3">استكشف معلومات العملة\nوقيمتها</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">المتابعة بالإصدار المحدود</string>
     <string name="upgrade_to_premium">الترقية إلى Premium</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">من خلال هذه الترقية ستحصل على جميع الميزات وإزالة جميع الإعلانات</string>

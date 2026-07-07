@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">Menunggu koneksi penagihan!</string>
     <string name="loading_products">Memuat produk…</string>
     <string name="are_you_sure_you_want_to_exit">Apakah Anda yakin ingin keluar?</string>
-    <string name="txt_onboard1">Pindai koin\nseketika</string>
-    <string name="txt_onboard2">Buat koleksi\nAnda sendiri</string>
-    <string name="txt_onboard3">Jelajahi info koin\ndan nilainya</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">Lanjutkan dengan versi terbatas</string>
     <string name="upgrade_to_premium">Upgrade ke Premium</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">Dengan upgrade ini Anda mendapatkan semua fitur dan menghapus semua iklan</string>

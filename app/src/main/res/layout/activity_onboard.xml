@@ -1,74 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101010"
+    android:background="@color/pf_background_color_2"
     tools:ignore="VisualLintBounds">
-
-    <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
-        android:id="@+id/viewNativeAdDummy"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:native_ad_layout="@layout/layout_large_native_ads" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/vpOnboard"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cstIndicator"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/dimen_16"
-        android:paddingBottom="@dimen/dimen_16"
-        app:layout_constraintBottom_toTopOf="@id/viewNativeAdDummy">
-
-        <FrameLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="@id/btnNextDummy"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/btnNextDummy">
-
-        <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
-            android:id="@+id/dotIndicator"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:dotsClickable="false"
-            app:dotsColor="@color/neutral11"
-            app:dotsSize="@dimen/dimen_6"
-            app:dotsSpacing="@dimen/dimen_4"
-            app:dotsWidthFactor="3.3"
-            app:selectedDotColor="@color/colorSecondary" />
-
-        </FrameLayout>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnNextDummy"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/dimen_29"
-            android:fontFamily="@font/poppins_medium"
-            android:includeFontPadding="false"
-            android:insetTop="@dimen/dimen_0"
-            android:insetBottom="@dimen/dimen_0"
-            android:letterSpacing="0"
-            android:text="@string/next"
-            android:textAllCaps="false"
-            android:textColor="#000000"
-            android:textSize="@dimen/dimen_14"
-            android:visibility="invisible"
-            app:backgroundTint="@color/coin5"
-            app:cornerRadius="@dimen/dimen_8"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="SpUsage,TextSizeCheck,TouchTargetSizeCheck" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

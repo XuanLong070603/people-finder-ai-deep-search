@@ -2,7 +2,6 @@ package fxc.dev.app.ui.language
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -10,7 +9,7 @@ import fxc.dev.app.R
 import fxc.dev.app.databinding.ItemLanguageBinding
 import fxc.dev.app.extensions.safeClickListener
 
-class LanguageAdapter (
+class LanguageAdapter(
     private val onClick: (LanguageModel) -> Unit,
 ) : ListAdapter<LanguageModel, LanguageAdapter.VH>(LanguageDiffCallback) {
 
@@ -29,9 +28,15 @@ class LanguageAdapter (
 
                 ivLanguage.setImageResource(data.image)
 
-                ivSelect.setImageResource(if (data.checked) R.drawable.ic_checkbox1 else R.drawable.ic_checkbox)
+                ivSelect.setImageResource(
+                    if (data.checked) {
+                        R.drawable.ic_language_radio_checked
+                    } else {
+                        R.drawable.ic_language_radio_unchecked
+                    }
+                )
 
-                root.strokeColor = if (data.checked) root.context.getColor(R.color.coin7) else "#0DFFFFFF".toColorInt()
+                root.strokeColor = root.context.getColor(R.color.pf_neutral_color_1)
 
                 root.safeClickListener {
                     onClick.invoke(data)
@@ -54,5 +59,3 @@ class LanguageAdapter (
         }
     }
 }
-
-

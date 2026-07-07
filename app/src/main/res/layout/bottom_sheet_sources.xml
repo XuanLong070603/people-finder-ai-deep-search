@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_people_question_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/dimen_16"
+    android:paddingTop="@dimen/dimen_8"
+    android:paddingBottom="@dimen/dimen_32">
+
+    <View
+        android:layout_width="@dimen/dimen_60"
+        android:layout_height="@dimen/dimen_6"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_sources_sheet_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dimen_24"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_24"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/dimen_24"
+            android:text="@string/sources_title"
+            android:textColor="@color/pf_text_color_1"
+            android:textSize="16sp"
+            tools:targetApi="p" />
+
+        <LinearLayout
+            android:id="@+id/layoutWebSource"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/dimen_44"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_24"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sources_web"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_20"
+                        android:layout_marginStart="@dimen/dimen_8"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_20"
+                        android:text="@string/sources_web"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_16"
+                    android:layout_marginTop="@dimen/dimen_4"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_16"
+                    android:maxLines="1"
+                    android:text="@string/sources_web_description"
+                    android:textColor="@color/pf_text_color_2"
+                    android:textSize="12sp"
+                    tools:targetApi="p" />
+
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/switchWeb"
+                android:layout_width="@dimen/dimen_39"
+                android:layout_height="@dimen/dimen_24"
+                android:layout_marginStart="@dimen/dimen_16"
+                android:background="@drawable/bg_sources_switch_on"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/thumbWeb"
+                    android:layout_width="@dimen/dimen_20"
+                    android:layout_height="@dimen/dimen_20"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginHorizontal="@dimen/dimen_2"
+                    android:background="@drawable/bg_sources_switch_thumb" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutSocialSource"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_12"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/dimen_44"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="@dimen/dimen_0"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_24"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sources_social"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/dimen_20"
+                        android:layout_marginStart="@dimen/dimen_8"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:lineHeight="@dimen/dimen_20"
+                        android:text="@string/sources_social"
+                        android:textColor="@color/pf_text_color_1"
+                        android:textSize="14sp"
+                        tools:targetApi="p" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_16"
+                    android:layout_marginTop="@dimen/dimen_4"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins"
+                    android:includeFontPadding="false"
+                    android:lineHeight="@dimen/dimen_16"
+                    android:maxLines="1"
+                    android:text="@string/sources_social_description"
+                    android:textColor="@color/pf_text_color_2"
+                    android:textSize="12sp"
+                    tools:targetApi="p" />
+
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/switchSocial"
+                android:layout_width="@dimen/dimen_39"
+                android:layout_height="@dimen/dimen_24"
+                android:layout_marginStart="@dimen/dimen_16"
+                android:background="@drawable/bg_sources_switch_off"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/thumbSocial"
+                    android:layout_width="@dimen/dimen_20"
+                    android:layout_height="@dimen/dimen_20"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginHorizontal="@dimen/dimen_2"
+                    android:background="@drawable/bg_sources_switch_thumb" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

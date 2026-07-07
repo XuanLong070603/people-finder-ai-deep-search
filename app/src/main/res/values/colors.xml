@@ -7,6 +7,7 @@
     <color name="colorAccent">#FFC300</color>
     <color name="colorBackgroundPrimary">#FCFBF5</color>
     <color name="transparent">#00000000</color>
+    <color name="foundation_black">#000000</color>
 
     <color name="coin2">#FEECC8</color>
     <color name="coin3">#FDDD9C</color>
@@ -43,6 +44,10 @@
     <color name="native_ad_text_primary">#DE000000</color>
     <color name="native_ad_accent">#00B4F5</color>
     <color name="native_ad_progress_track">#F5F5F5</color>
+    <color name="language_check">#FF8CC4</color>
+    <color name="language_radio_border">#DFDFDF</color>
+    <color name="subscription_text_dark">#161616</color>
+    <color name="subscription_trial_tag">#FFC727</color>
 
     <color name="pf_primary_color_1">#EC01B1</color>
     <color name="pf_primary_color_2">#FFDCF6</color>
@@ -54,6 +59,7 @@
     <color name="pf_neutral_color_1">#EBEEF0</color>
     <color name="pf_neutral_color_2">#B7B9C8</color>
     <color name="pf_neutral_color_3">#C0C0C0</color>
+    <color name="pf_neutral_color_4">#D9D9D9</color>
     <color name="pf_neutral_color_5">#4B4949</color>
 
     <color name="pf_text_color_1">#28303F</color>
@@ -72,5 +78,25 @@
     <color name="pf_gradient_2_end">#EB4487</color>
     <color name="pf_gradient_3_start">#FF6E00</color>
     <color name="pf_gradient_3_end">#FFC34D</color>
+
+    <color name="analysis_stop_research_title">#000000</color>
+    <color name="analysis_stop_research_message">#696969</color>
+    <color name="analysis_stop_research_button_dark">#161616</color>
+    <color name="analysis_stop_research_border">#D2D2D2</color>
+
+    <color name="sources_sheet_handle">#D2D2D2</color>
+    <color name="sources_switch_on">#2F73F6</color>
+    <color name="sources_switch_off">#E9E9EA</color>
+    <color name="sources_switch_thumb">#FFFFFF</color>
+    <color name="setting_premium_description">#F4F4F5</color>
+    <color name="history_title">#111827</color>
+    <color name="history_star_filled">#FFD33D</color>
+    <color name="history_delete_action">#FF3B30</color>
+    <color name="detail_input_background">#F3F4F4</color>
+    <color name="detail_table_border">#E5E7EB</color>
+    <color name="detail_table_field_background">#F9FAFB</color>
+    <color name="detail_table_text">#374151</color>
+    <color name="detail_table_value">#1F2937</color>
+    <color name="chat_user_bubble">#FAB3E8</color>
 
 </resources>

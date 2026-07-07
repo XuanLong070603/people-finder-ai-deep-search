@@ -4,88 +4,110 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101010">
+    android:background="@color/neutral1">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cstTitle"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/dimen_62"
         android:paddingHorizontal="@dimen/dimen_16"
-        android:paddingVertical="@dimen/dimen_12"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
+            android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_semibold"
+            android:fontFamily="@font/poppins_medium"
+            android:includeFontPadding="false"
             android:text="@string/language"
-            android:textColor="#FFFFFF"
-            android:textSize="@dimen/dimen_20"
+            android:textColor="@color/splash_text_primary"
+            android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="SpUsage,TextSizeCheck" />
+            tools:targetApi="p" />
 
-        <ImageButton
+        <ImageView
             android:id="@+id/btnDone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@color/transparent"
-            android:fontFamily="@font/poppins_semibold"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_check"
+            android:src="@drawable/ic_language_done"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="SpUsage,TouchTargetSizeCheck" />
+            tools:ignore="TouchTargetSizeCheck" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layoutDirection="ltr"
-        android:layout_height="@dimen/dimen_0"
-        android:layout_marginTop="@dimen/dimen_10"
-        android:layout_marginBottom="@dimen/dimen_8"
-        app:layout_constraintBottom_toTopOf="@id/viewNativeAd"
-        app:layout_constraintTop_toBottomOf="@id/cstTitle"
-        app:layout_goneMarginBottom="@dimen/dimen_0">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvLanguage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clipToPadding="false"
-                android:nestedScrollingEnabled="false"
-                android:paddingHorizontal="@dimen/dimen_16"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:listitem="@layout/item_language" />
-
-            <ImageView
-                android:id="@+id/ivGuide"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dimen_90"
-                android:layout_marginEnd="@dimen/dimen_26"
-                android:importantForAccessibility="no"
-                android:src="@drawable/img_choose_language"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.core.widget.NestedScrollView>
 
     <fxc.dev.fox_ads.nativeAd.view.ViewNativeAd
         android:id="@+id/viewNativeAd"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cstTitle"
         app:native_ad_layout="@layout/layout_large_native_ads" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewNativeAd">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:paddingHorizontal="@dimen/dimen_16"
+            android:paddingBottom="@dimen/dimen_16"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:listitem="@layout/item_language" />
+
+        <LinearLayout
+            android:id="@+id/ivGuide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_28"
+            android:layout_marginEnd="26dp"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dimen_32"
+                android:background="@drawable/bg_language_tooltip"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:paddingHorizontal="@dimen/dimen_12"
+                android:text="@string/choose_a_language"
+                android:textColor="@color/neutral1"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="@dimen/dimen_8"
+                android:layout_height="@dimen/dimen_16"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_language_tooltip_arrow" />
+
+            <ImageView
+                android:layout_width="@dimen/dimen_32"
+                android:layout_height="@dimen/dimen_32"
+                android:layout_marginStart="@dimen/dimen_4"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_language_finger" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

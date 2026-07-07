@@ -4,14 +4,13 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.constraintlayout.widget.ConstraintSet
+import android.widget.LinearLayout
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.viewModels
 import fxc.dev.app.R
 import fxc.dev.app.databinding.FragmentOnboardBinding
-import fxc.dev.app.extensions.clearConstraints
 import fxc.dev.app.extensions.safeClickListener
-import fxc.dev.app.extensions.setConstraintDimensionRatio
-import fxc.dev.app.extensions.visible
 import fxc.dev.app.ui.base.MultiNative2FFragment
 import fxc.dev.app.utils.NativeAdIdUtils
 
@@ -59,36 +58,15 @@ class OnboardFragment : MultiNative2FFragment<FragmentOnboardBinding, OnboardVM>
     }
 
     private fun initView() {
-        when (position) {
-            0 -> {
-                binding.apply {
-                    tvOnboard.text = getString(R.string.txt_onboard1)
-                    ivOnboard.setImageResource(R.drawable.img_onboard1)
-                }
-            }
+        val page = onboardPages.getOrNull(position) ?: onboardPages.first()
 
-            1 -> {
-                binding.apply {
-                    tvOnboard.text = getString(R.string.txt_onboard2)
-                    ivOnboard.setImageResource(R.drawable.img_onboard2)
-                    tvSwipe.visible()
-                    root.run {
-                        clearConstraints(binding.ivOnboard.id, listOf(ConstraintSet.BOTTOM))
-                        binding.ivOnboard.setConstraintDimensionRatio("375:497")
-                    }
-                }
-            }
-
-            2 -> {
-                binding.apply {
-                    tvOnboard.text = getString(R.string.txt_onboard3)
-                    ivOnboard.setImageResource(R.drawable.img_onboard3)
-                }
-            }
-
-            else -> {}
+        binding.apply {
+            tvOnboard.setText(page.titleRes)
+            tvOnboardDescription.setText(page.descriptionRes)
+            ivOnboard.setImageResource(page.imageRes)
+            viewNativeAd.isVisible = shouldShowNativeAd()
+            bindDots()
         }
-
     }
 
     private fun initListener() {
@@ -107,9 +85,43 @@ class OnboardFragment : MultiNative2FFragment<FragmentOnboardBinding, OnboardVM>
         )
     }
 
+    private fun bindDots() {
+        val selectedWidth = resources.getDimensionPixelSize(R.dimen.dimen_34)
+        val normalWidth = resources.getDimensionPixelSize(R.dimen.dimen_10)
+        val dots = listOf(binding.viewDot1, binding.viewDot2, binding.viewDot3)
+
+        dots.forEachIndexed { index, view ->
+            val selected = index == position
+            view.setBackgroundResource(
+                if (selected) R.drawable.bg_onboard_dot_selected
+                else R.drawable.bg_onboard_dot_unselected
+            )
+            view.updateLayoutParams<LinearLayout.LayoutParams> {
+                width = if (selected) selectedWidth else normalWidth
+            }
+        }
+    }
 
     companion object {
         private const val KEY_POSITION = "KEY_POSITION"
+
+        private val onboardPages = listOf(
+            OnboardPage(
+                titleRes = R.string.txt_onboard1,
+                descriptionRes = R.string.txt_onboard1_description,
+                imageRes = R.drawable.img_onboard_people_hero_1,
+            ),
+            OnboardPage(
+                titleRes = R.string.txt_onboard2,
+                descriptionRes = R.string.txt_onboard2_description,
+                imageRes = R.drawable.img_onboard_people_hero_2,
+            ),
+            OnboardPage(
+                titleRes = R.string.txt_onboard3,
+                descriptionRes = R.string.txt_onboard3_description,
+                imageRes = R.drawable.img_onboard_people_hero_3,
+            )
+        )
 
         @JvmStatic
         fun newInstance(param: Int) = OnboardFragment().apply {
@@ -118,4 +130,10 @@ class OnboardFragment : MultiNative2FFragment<FragmentOnboardBinding, OnboardVM>
             }
         }
     }
+
+    private data class OnboardPage(
+        val titleRes: Int,
+        val descriptionRes: Int,
+        val imageRes: Int,
+    )
 }

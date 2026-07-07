@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">ਬਿਲਿੰਗ ਕਨੈਕਸ਼ਨ ਦੀ ਉਡੀਕ ਕਰ ਰਹੇ ਹਾਂ!</string>
     <string name="loading_products">ਉਤਪਾਦ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…</string>
     <string name="are_you_sure_you_want_to_exit">ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ ਤੇ ਬਾਹਰ ਜਾਣਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
-    <string name="txt_onboard1">ਸਿੱਕਾ ਸਕੈਨ ਕਰੋ\nਤੁਰੰਤ</string>
-    <string name="txt_onboard2">ਆਪਣਾ\nਕਲੇਕਸ਼ਨ ਬਣਾਓ</string>
-    <string name="txt_onboard3">ਸਿੱਕਿਆਂ ਦੀ ਜਾਣਕਾਰੀ\nਅਤੇ ਕੀਮਤ ਵੇਖੋ</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">ਸੀਮਿਤ ਵਰਜਨ ਨਾਲ ਜਾਰੀ ਰੱਖੋ</string>
     <string name="upgrade_to_premium">Premium \'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">ਇਸ ਅੱਪਗ੍ਰੇਡ ਨਾਲ ਤੁਹਾਨੂੰ ਸਭ ਫੀਚਰ ਮਿਲਣਗੇ ਅਤੇ ਸਾਰੇ ਵਿਗਿਆਪਨ ਹਟ ਜਾਣਗੇ</string>

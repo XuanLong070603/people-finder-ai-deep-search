@@ -50,9 +50,9 @@
     <string name="waiting_for_billing_connection">Inasubiri muunganisho wa malipo!</string>
     <string name="loading_products">Inapakia bidhaa…</string>
     <string name="are_you_sure_you_want_to_exit">Una uhakika unataka kutoka?</string>
-    <string name="txt_onboard1">Changanua sarafu\nmara moja</string>
-    <string name="txt_onboard2">Unda mkusanyiko\nwako mwenyewe</string>
-    <string name="txt_onboard3">Gundua taarifa za sarafu\nna thamani</string>
+    <string name="txt_onboard1">Ask AI DeepSearch</string>
+    <string name="txt_onboard2">Trusted AI Answers</string>
+    <string name="txt_onboard3">Clear Source Links</string>
     <string name="continue_with_limited_version">Endelea na toleo lenye kikomo</string>
     <string name="upgrade_to_premium">Boresha hadi Premium</string>
     <string name="by_this_upgrade_you_will_get_all_features_and_remove_all_ads">Kwa kuboresha utapata vipengele vyote na kuondoa matangazo yote</string>
